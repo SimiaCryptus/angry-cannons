@@ -1,0 +1,20 @@
+1
+00:00:04,230 --> 00:00:14,230
+The twelve-stage campaign spans four architectural archetypes — fortresses, towers, bridges, and bunkers — each combining distinct voxel materials.
+
+2
+00:00:14,695 --> 00:00:23,415
+On Sand Berm Bastion, a Powder Keg carves a crater straight into the granular sand berm, sending dunes avalanching at forty-five degrees.
+
+3
+00:00:34,395 --> 00:00:45,035
+Twin Concrete Stacks pairs heavy, brittle concrete slabs with timber supports. Undermine a base column and watch the upper floors detach and crush everything below.
+
+4
+00:01:10,165 --> 00:01:18,645
+By stage twelve, Grand Acme Fortress adds a fierce headwind and layered steel-and-concrete walls that demand full ballistic compensation.
+
+5
+00:01:44,389 --> 00:01:53,669
+Nothing in the range is invincible. In our final episode, we open the three-D Worldbuilder, ThemeCAD palettes, and Tartlet adaptive synth.
+

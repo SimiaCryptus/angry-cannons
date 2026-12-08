@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-cannon-basics",
+  "title": "Episode 1 — Cannon Basics & Structural Collapse",
+  "projectName": "Angry Cannons",
+  "generatedAt": "2026-12-08T17:15:27.462Z",
+  "clockOriginEpochMs": 1796750027906,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 90120,
+    "rawVideoDurationMs": 89600
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 9,
+      "endMs": 2533,
+      "durationMs": 2524,
+      "label": "Cannon Basics & Structural Collapse"
+    },
+    "gameplay": {
+      "startMs": 2533,
+      "endMs": 86766,
+      "durationMs": 84233,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 86766,
+      "endMs": 90713,
+      "durationMs": 3947,
+      "label": "Explore Angry Cannons · 3D Voxel Artillery"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Cannon basics, stress heatmap, and structural collapse",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 90714,
+        "durationMs": 90755
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Cannon Basics & Structural Collapse",
+      "startMs": 9,
+      "endMs": 2533,
+      "box": {
+        "x": 165.1,
+        "y": 326.1,
+        "width": 1109.7,
+        "height": 369.8,
+        "normX": 0.1147,
+        "normY": 0.3261,
+        "normWidth": 0.7706,
+        "normHeight": 0.3698
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Cannon Basics & Structural Collapse",
+        "subtitle": "Aim the 3D artillery, inspect live load paths, and topple Timber Range.",
+        "commands": [
+          "Pitch / Yaw / Power",
+          "Stress Heatmap",
+          "FIRE (Space)",
+          "Reset (R)"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2524
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3114,
+      "endMs": 11754,
+      "durationMs": 8640,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Angry Cannons — a three-D voxel artillery game where every single block, including the ground, obeys real structural physics.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "opening",
+      "startMs": 12219,
+      "endMs": 14826,
+      "data": {
+        "slug": "opening",
+        "narrative": "Timber Range opening view with the chunky cartoon cannon, parabolic aim controls, and destructible voxel fortress.",
+        "imageRelPath": "screenshots/01-opening.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 2607
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14826,
+      "endMs": 22026,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 2,
+        "text": "Toggle the Stress heatmap at any time to inspect live compressive load paths and cantilever strain across the fortress.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-stress",
+      "startMs": 17277,
+      "endMs": 18100,
+      "point": {
+        "x": 1023.9,
+        "y": 35,
+        "normX": 0.7111,
+        "normY": 0.035
+      },
+      "box": {
+        "x": 992.7,
+        "y": 19,
+        "width": 62.5,
+        "height": 32,
+        "normX": 0.6894,
+        "normY": 0.019,
+        "normWidth": 0.0434,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-stress",
+        "className": "btn-secondary",
+        "text": "Stress"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14827
+      },
+      "id": 5,
+      "durationMs": 823
+    },
+    {
+      "kind": "screenshot",
+      "label": "stress-heatmap",
+      "startMs": 22489,
+      "endMs": 25123,
+      "data": {
+        "slug": "stress-heatmap",
+        "narrative": "Live structural stress heatmap visualizing compressive load paths and cantilever strain across the timber structure.",
+        "imageRelPath": "screenshots/02-stress-heatmap.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 2634
+    },
+    {
+      "kind": "click",
+      "label": "btn-stress",
+      "startMs": 27270,
+      "endMs": 27853,
+      "point": {
+        "x": 1023.9,
+        "y": 35,
+        "normX": 0.7111,
+        "normY": 0.035
+      },
+      "box": {
+        "x": 992.7,
+        "y": 19,
+        "width": 62.5,
+        "height": 32,
+        "normX": 0.6894,
+        "normY": 0.019,
+        "normWidth": 0.0434,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-stress",
+        "className": "btn-secondary btn-accent",
+        "text": "Stress"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25123
+      },
+      "id": 7,
+      "durationMs": 583
+    },
+    {
+      "kind": "click",
+      "label": "btn-cam",
+      "startMs": 30104,
+      "endMs": 30566,
+      "point": {
+        "x": 1089.4,
+        "y": 35,
+        "normX": 0.7565,
+        "normY": 0.035
+      },
+      "box": {
+        "x": 1063.1,
+        "y": 19,
+        "width": 52.5,
+        "height": 32,
+        "normX": 0.7383,
+        "normY": 0.019,
+        "normWidth": 0.0364,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-cam",
+        "className": "btn-secondary",
+        "text": "Cam"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27853
+      },
+      "id": 8,
+      "durationMs": 462
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 30566,
+      "endMs": 37606,
+      "durationMs": 7040,
+      "data": {
+        "cueIndex": 3,
+        "text": "Line up pitch, yaw, and power on the timber frame, select an iron cannonball, and fire into the support beams.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "IRON",
+      "startMs": 32892,
+      "endMs": 33413,
+      "point": {
+        "x": 113.8,
+        "y": 933,
+        "normX": 0.079,
+        "normY": 0.933
+      },
+      "box": {
+        "x": 87.1,
+        "y": 920,
+        "width": 53.5,
+        "height": 26,
+        "normX": 0.0605,
+        "normY": 0.92,
+        "normWidth": 0.0371,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "ammo-chip",
+        "text": "IRON"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 30574
+      },
+      "id": 10,
+      "durationMs": 521
+    },
+    {
+      "kind": "range",
+      "label": "aim-pitch",
+      "startMs": 33425,
+      "endMs": 35912,
+      "point": {
+        "x": 212.1,
+        "y": 893,
+        "normX": 0.1473,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 29,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.0201,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-pitch"
+      },
+      "data": {
+        "value": 24
+      },
+      "id": 11,
+      "durationMs": 2487
+    },
+    {
+      "kind": "range",
+      "label": "aim-yaw",
+      "startMs": 35912,
+      "endMs": 38591,
+      "point": {
+        "x": 590.2,
+        "y": 893,
+        "normX": 0.4099,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 407.1,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.2827,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-yaw"
+      },
+      "data": {
+        "value": 0
+      },
+      "id": 12,
+      "durationMs": 2679
+    },
+    {
+      "kind": "range",
+      "label": "aim-power",
+      "startMs": 38591,
+      "endMs": 40810,
+      "point": {
+        "x": 968.3,
+        "y": 893,
+        "normX": 0.6725,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 785.3,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.5453,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-power"
+      },
+      "data": {
+        "value": 22
+      },
+      "id": 13,
+      "durationMs": 2219
+    },
+    {
+      "kind": "click",
+      "label": "btn-fire",
+      "startMs": 42907,
+      "endMs": 43303,
+      "point": {
+        "x": 1211.7,
+        "y": 883.5,
+        "normX": 0.8415,
+        "normY": 0.8835
+      },
+      "box": {
+        "x": 1161.4,
+        "y": 867.5,
+        "width": 100.6,
+        "height": 32,
+        "normX": 0.8065,
+        "normY": 0.8675,
+        "normWidth": 0.0699,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-fire",
+        "className": "btn-primary",
+        "text": "FIRE (Space)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40810
+      },
+      "id": 14,
+      "durationMs": 396
+    },
+    {
+      "kind": "screenshot",
+      "label": "first-impact",
+      "startMs": 47375,
+      "endMs": 49836,
+      "data": {
+        "slug": "first-impact",
+        "narrative": "Timber beams splinter and collapse under the kinetic punch of an Iron Ball.",
+        "imageRelPath": "screenshots/03-first-impact.png",
+        "index": 3
+      },
+      "id": 15,
+      "durationMs": 2461
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 49846,
+      "endMs": 57446,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 4,
+        "text": "When a bullseye still stands, load a Powder Keg for a wide, material-occluded shockwave that brings the rest of the range down.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "BOOM",
+      "startMs": 52285,
+      "endMs": 52832,
+      "point": {
+        "x": 176.5,
+        "y": 933,
+        "normX": 0.1226,
+        "normY": 0.933
+      },
+      "box": {
+        "x": 146.5,
+        "y": 920,
+        "width": 59.9,
+        "height": 26,
+        "normX": 0.1018,
+        "normY": 0.92,
+        "normWidth": 0.0416,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "ammo-chip",
+        "text": "BOOM"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49852
+      },
+      "id": 17,
+      "durationMs": 547
+    },
+    {
+      "kind": "range",
+      "label": "aim-pitch",
+      "startMs": 52841,
+      "endMs": 55038,
+      "point": {
+        "x": 212.1,
+        "y": 893,
+        "normX": 0.1473,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 29,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.0201,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-pitch"
+      },
+      "data": {
+        "value": 48
+      },
+      "id": 18,
+      "durationMs": 2197
+    },
+    {
+      "kind": "range",
+      "label": "aim-yaw",
+      "startMs": 55038,
+      "endMs": 57598,
+      "point": {
+        "x": 590.2,
+        "y": 893,
+        "normX": 0.4099,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 407.1,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.2827,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-yaw"
+      },
+      "data": {
+        "value": -3
+      },
+      "id": 19,
+      "durationMs": 2560
+    },
+    {
+      "kind": "range",
+      "label": "aim-power",
+      "startMs": 57598,
+      "endMs": 60142,
+      "point": {
+        "x": 968.3,
+        "y": 893,
+        "normX": 0.6725,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 785.3,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.5453,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-power"
+      },
+      "data": {
+        "value": 22
+      },
+      "id": 20,
+      "durationMs": 2544
+    },
+    {
+      "kind": "click",
+      "label": "btn-fire",
+      "startMs": 62433,
+      "endMs": 62789,
+      "point": {
+        "x": 1211.7,
+        "y": 883.5,
+        "normX": 0.8415,
+        "normY": 0.8835
+      },
+      "box": {
+        "x": 1161.4,
+        "y": 867.5,
+        "width": 100.6,
+        "height": 32,
+        "normX": 0.8065,
+        "normY": 0.8675,
+        "normWidth": 0.0699,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-fire",
+        "className": "btn-primary",
+        "text": "FIRE (Space)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 60142
+      },
+      "id": 21,
+      "durationMs": 356
+    },
+    {
+      "kind": "screenshot",
+      "label": "range-cleared",
+      "startMs": 66858,
+      "endMs": 69252,
+      "data": {
+        "slug": "range-cleared",
+        "narrative": "After the Powder Keg shockwave, debris settles and the score, combo, and target counters update in real time.",
+        "imageRelPath": "screenshots/04-range-cleared.png",
+        "index": 4
+      },
+      "id": 22,
+      "durationMs": 2394
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 69252,
+      "endMs": 77172,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 5,
+        "text": "Clearing every bullseye awards up to three stars based on shots saved — and you can replay or advance straight to the next stage.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 23
+    },
+    {
+      "kind": "click",
+      "label": "btn-retry-level",
+      "startMs": 80303,
+      "endMs": 81002,
+      "point": {
+        "x": 640,
+        "y": 583,
+        "normX": 0.4444,
+        "normY": 0.583
+      },
+      "box": {
+        "x": 564,
+        "y": 567,
+        "width": 152,
+        "height": 32,
+        "normX": 0.3917,
+        "normY": 0.567,
+        "normWidth": 0.1056,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-retry-level",
+        "className": "btn-secondary",
+        "text": "Replay"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 77640
+      },
+      "id": 24,
+      "durationMs": 699
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 81002,
+      "endMs": 86282,
+      "durationMs": 5280,
+      "data": {
+        "cueIndex": 6,
+        "text": "Next up, we unleash the full cartoon arsenal and its mid-air special abilities.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 25
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Angry Cannons · 3D Voxel Artillery",
+      "startMs": 86766,
+      "endMs": 90713,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Angry Cannons · 3D Voxel Artillery",
+        "repoUrl": "https://games.cognotik.com/games/angry-cannons/",
+        "installCmd": "npx serve games/angry-cannons",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 26,
+      "durationMs": 3947
+    }
+  ]
+}

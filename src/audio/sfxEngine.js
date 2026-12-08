@@ -56,6 +56,12 @@ export class SfxEngine {
     if (this.muted) this.stopAllSustainedVoices();
   }
 
+  setVolume(volume) {
+    const v = Number(volume);
+    this.volume = Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.85;
+    if (this.volume <= 0.01) this.stopAllSustainedVoices();
+  }
+
   _nowMs() {
     return typeof performance !== 'undefined' ? performance.now() : Date.now();
   }

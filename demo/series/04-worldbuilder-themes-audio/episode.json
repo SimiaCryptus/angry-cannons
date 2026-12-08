@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-worldbuilder-themes-audio",
+  "title": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio",
+  "projectName": "Angry Cannons",
+  "generatedAt": "2026-12-08T17:13:15.061Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 97.92,
+    "cueCount": 7
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 4: 3D Worldbuilder, URL sharing, ThemeCAD palettes, and Tartlet Synth",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "3D Voxel Worldbuilder Paint tab with TNT selected, Z-mirror symmetry enabled, and Undo/Redo controls.",
+          "imageRelPath": "screenshots/01-worldbuilder-paint.png",
+          "alt": "3D Voxel Worldbuilder Paint tab with TNT selected, Z-mirror symmetry enabled, and Undo/Redo controls."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Procedural generator form inside the Worldbuilder creating a fresh multi-story voxel tower.",
+          "imageRelPath": "screenshots/02-worldbuilder-generate.png",
+          "alt": "Procedural generator form inside the Worldbuilder creating a fresh multi-story voxel tower."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Zero-backend sharing tab with local saved levels and #level= URL hash export.",
+          "imageRelPath": "screenshots/03-worldbuilder-share.png",
+          "alt": "Zero-backend sharing tab with local saved levels and #level= URL hash export."
+        },
+        {
+          "kind": "screenshot",
+          "text": "ThemeCAD perceptual palette switcher active on Acme Carnival with Lock Theme enabled.",
+          "imageRelPath": "screenshots/04-themecad-palettes.png",
+          "alt": "ThemeCAD perceptual palette switcher active on Acme Carnival with Lock Theme enabled."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player.",
+          "imageRelPath": "screenshots/05-tartlet-synth-drawer.png",
+          "alt": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player."
+        }
+      ],
+      "durationMs": 97547
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Welcome to Angry Cannons — a three-D voxel artillery game where every single block, including the ground, obeys real structural physics.",
+  "durationMs": 8640,
+  "createdAt": "2026-12-08T17:01:39.317Z"
+}

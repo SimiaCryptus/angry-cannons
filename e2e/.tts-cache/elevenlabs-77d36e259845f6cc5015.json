@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "The twelve-stage campaign spans four architectural archetypes — fortresses, towers, bridges, and bunkers — each combining distinct voxel materials.",
+  "durationMs": 10000,
+  "createdAt": "2026-12-08T17:08:48.852Z"
+}

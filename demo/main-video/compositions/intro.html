@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 22%, color-mix(in oklch, var(--brandColor, #f2b705) 22%, transparent), transparent 48%),
+        radial-gradient(circle at 80% 78%, color-mix(in oklch, var(--accentColor, #4aa8ff) 22%, transparent), transparent 50%),
+        var(--bgCanvas, #19152c);
+      font-family: Inter, sans-serif;
+      color: var(--textColor, #f3f1f8);
+    }
+    .intro-card {
+      max-width: 1380px;
+      padding: 72px 88px;
+      border-radius: 28px;
+      background: color-mix(in oklch, var(--bgSurface, #252042) 92%, transparent);
+      border: 1px solid color-mix(in oklch, var(--brandColor, #f2b705) 36%, transparent);
+    }
+    .intro-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brandColor, #f2b705);
+      margin-bottom: 20px;
+    }
+    .intro-title {
+      margin: 0 0 22px;
+      font-size: 92px;
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .intro-sub {
+      margin: 0 0 34px;
+      font-size: 34px;
+      line-height: 1.38;
+      color: var(--textMuted, #b7b3c9);
+      max-width: 1040px;
+    }
+    .intro-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .intro-badge {
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--textColor, #f3f1f8);
+      background: color-mix(in oklch, var(--accentColor, #4aa8ff) 18%, transparent);
+      border: 1px solid color-mix(in oklch, var(--accentColor, #4aa8ff) 40%, transparent);
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div class="intro-card">
+      <div class="intro-eyebrow" id="intro-eyebrow">Cognotik Games</div>
+      <h1 class="intro-title" id="intro-title">Angry Cannons</h1>
+      <p class="intro-sub" id="intro-sub"></p>
+      <div class="intro-badges" id="intro-badges"></div>
+    </div>
+  </div>
+  <script>
+    const vars = window.__hyperframes?.getVariables?.() || {};
+    if (vars.eyebrow) document.getElementById("intro-eyebrow").textContent = vars.eyebrow;
+    if (vars.title) document.getElementById("intro-title").textContent = vars.title;
+    if (vars.subtitle) document.getElementById("intro-sub").textContent = vars.subtitle;
+    if (Array.isArray(vars.badges)) {
+      const box = document.getElementById("intro-badges");
+      box.innerHTML = "";
+      for (const b of vars.badges) {
+        const span = document.createElement("span");
+        span.className = "intro-badge";
+        span.textContent = String(b);
+        box.appendChild(span);
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".intro-card", { opacity: 1, y: 12, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 0)
+      .fromTo("#intro-sub", { opacity: 0.25, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.05)
+      .fromTo("#intro-badges", { opacity: 0.25, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.15)
+      .to(".intro-card", { opacity: 0, y: -18, duration: 0.32, ease: "power2.in" }, 3.18);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

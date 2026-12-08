@@ -314,7 +314,7 @@ export class EditorController {
   async copyShareLink() {
     const lvl = this.buildExportableLevel();
     const hash = encodeLevelHash(lvl);
-    const url = `${location.origin}${location.pathname}#${hash}`;
+    const url = `${location.origin}${location.pathname}${location.search}#${hash}`;
     try {
       await navigator.clipboard.writeText(url);
       this.cb.onToast(`Share link copied (${url.length} chars)!`);

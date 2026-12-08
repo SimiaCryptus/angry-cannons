@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Angry Cannons",
+  "generatedAt": "2026-12-08T17:15:39.113Z",
+  "episodes": [
+    {
+      "slug": "01-cannon-basics",
+      "title": "Episode 1 — Cannon Basics & Structural Collapse",
+      "duration": "90.1s",
+      "durationSec": 90.12,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-cartoon-ordnance",
+      "title": "Episode 2 — Cartoon Ordnance & Mid-Air Specials",
+      "duration": "83.7s",
+      "durationSec": 83.72,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-campaign-and-physics",
+      "title": "Episode 3 — Campaign Archetypes & Material Physics",
+      "duration": "119.5s",
+      "durationSec": 119.48,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-worldbuilder-themes-audio",
+      "title": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio",
+      "duration": "97.9s",
+      "durationSec": 97.92,
+      "provider": "elevenlabs",
+      "cueCount": 7,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

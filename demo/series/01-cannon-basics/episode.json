@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-cannon-basics",
+  "title": "Episode 1 — Cannon Basics & Structural Collapse",
+  "projectName": "Angry Cannons",
+  "generatedAt": "2026-12-08T17:15:27.465Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 90.12,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: Cannon basics, stress heatmap, and structural collapse",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Timber Range opening view with the chunky cartoon cannon, parabolic aim controls, and destructible voxel fortress.",
+          "imageRelPath": "screenshots/01-opening.png",
+          "alt": "Timber Range opening view with the chunky cartoon cannon, parabolic aim controls, and destructible voxel fortress."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live structural stress heatmap visualizing compressive load paths and cantilever strain across the timber structure.",
+          "imageRelPath": "screenshots/02-stress-heatmap.png",
+          "alt": "Live structural stress heatmap visualizing compressive load paths and cantilever strain across the timber structure."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Timber beams splinter and collapse under the kinetic punch of an Iron Ball.",
+          "imageRelPath": "screenshots/03-first-impact.png",
+          "alt": "Timber beams splinter and collapse under the kinetic punch of an Iron Ball."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After the Powder Keg shockwave, debris settles and the score, combo, and target counters update in real time.",
+          "imageRelPath": "screenshots/04-range-cleared.png",
+          "alt": "After the Powder Keg shockwave, debris settles and the score, combo, and target counters update in real time."
+        }
+      ],
+      "durationMs": 90755
+    }
+  ]
+}

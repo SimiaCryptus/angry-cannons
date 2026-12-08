@@ -14,6 +14,7 @@ import { buildCampaignLevel, CAMPAIGN_SPECS } from './world/level-builder.js';
 import { decodeLevelHash, exportLevel } from './world/level-loader.js';
 import { HudController } from './ui/hud.js';
 import { EditorController } from './ui/editor.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
 
 const canvas = document.getElementById('game-canvas');
 const tartletPlayer = document.getElementById('tartlet-player');
@@ -48,11 +49,72 @@ window.addEventListener('keydown', unlockAudioOnGesture, { once: true });
 const renderer = new Renderer(canvas);
 window.addEventListener('resize', () => renderer.resize());
 
-// 4. Simulation & Level Lifecycle
+// 4. Simulation, URL Settings & Level Lifecycle
+const urlSettings = createUrlSettings({
+  schema: {
+    level: {
+      key: 'level',
+      default: 0,
+      parse: parsers.int(0, CAMPAIGN_SPECS.length - 1, 0),
+    },
+    stress: {
+      key: 'stress',
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+    lockTheme: {
+      key: 'lockTheme',
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+    editor: {
+      key: 'editor',
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+  },
+});
+
 let currentCampaignIdx = 0;
 let currentLevel = null;
 let sim = null;
 let editorSnapshotLevel = null;
+
+function clearCustomLevelHash() {
+  if (location.hash && location.hash.includes('level=')) {
+    try {
+      history.replaceState(null, '', `${location.pathname}${location.search}`);
+    } catch {
+      /* ignore restricted history API */
+    }
+  }
+}
+
+function applyStressMode(enabled, { syncUrl = true, showToast = false } = {}) {
+  const next = Boolean(enabled);
+  renderer.voxelMesh.stressMode = next;
+  renderer.voxelMesh.lastVersion = -1;
+  hud?.el.stressBtn?.classList.toggle('btn-accent', next);
+  hud?.el.stressBtn?.setAttribute('aria-pressed', next ? 'true' : 'false');
+  if (syncUrl) urlSettings.write({ stress: next });
+  if (showToast) hud?.toast(next ? 'Stress Heatmap: ON' : 'Stress Heatmap: OFF', 1600);
+}
+
+function applyLockTheme(locked, { syncUrl = true } = {}) {
+  const next = Boolean(locked);
+  chromaticGraph.setLocked(next);
+  if (hud?.el.lockTheme) hud.el.lockTheme.checked = next;
+  if (syncUrl) urlSettings.write({ lockTheme: next });
+}
+
+function syncMuteButton(muted) {
+  if (!hud?.el.muteBtn) return;
+  hud.el.muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+  hud.el.muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+}
 
 function loadLevel(level, frameCam = true) {
   currentLevel = level;
@@ -89,6 +151,8 @@ hud = new HudController({
   onSelectCampaign: (idx) => {
     audio.sfx.playUiClick();
     if (editor.open) toggleEditor(false);
+    clearCustomLevelHash();
+    urlSettings.write({ level: idx });
     loadLevel(buildCampaignLevel(idx), true);
   },
   onAimChange: (yaw, pitch, power) => {
@@ -120,25 +184,27 @@ hud = new HudController({
   },
   onToggleStress: () => {
     audio.sfx.playUiClick();
-    renderer.voxelMesh.stressMode = !renderer.voxelMesh.stressMode;
-    renderer.voxelMesh.lastVersion = -1;
-    hud.el.stressBtn?.classList.toggle('btn-accent', renderer.voxelMesh.stressMode);
-    hud.toast(renderer.voxelMesh.stressMode ? 'Stress Heatmap: ON' : 'Stress Heatmap: OFF', 1600);
+    applyStressMode(!renderer.voxelMesh.stressMode, { syncUrl: true, showToast: true });
   },
   onToggleEditor: () => toggleEditor(),
   onShare: () => editor.copyShareLink(),
   onToggleMute: () => {
-    const muted = audio.toggleMute();
-    if (hud.el.muteBtn) hud.el.muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+    audio.toggleMute();
   },
   onToggleLockTheme: (locked) => {
-    chromaticGraph.setLocked(locked);
+    applyLockTheme(locked, { syncUrl: true });
   },
   onNextLevel: () => {
     audio.sfx.playUiClick();
     const nextIdx = (currentCampaignIdx + 1) % CAMPAIGN_SPECS.length;
+    clearCustomLevelHash();
+    urlSettings.write({ level: nextIdx });
     loadLevel(buildCampaignLevel(nextIdx), true);
   },
+});
+
+audio.setOnPrefsChange((prefs) => {
+  syncMuteButton(Boolean(prefs.muted));
 });
 
 hud.buildThemePicker(themes, themeSync.getTheme(), (id) => {
@@ -146,7 +212,7 @@ hud.buildThemePicker(themes, themeSync.getTheme(), (id) => {
   themeSync.select(id);
 });
 
-function toggleEditor(forceState = null) {
+function toggleEditor(forceState = null, { syncUrl = true } = {}) {
   const next = forceState !== null ? forceState : !editor.open;
   if (next === editor.open) return;
   if (next) {
@@ -169,6 +235,7 @@ function toggleEditor(forceState = null) {
     hud.el.editorBtn?.classList.remove('btn-accent');
     loadLevel(currentLevel, false);
   }
+  if (syncUrl) urlSettings.write({ editor: editor.open });
 }
 
 // 6. Editor 3D Viewport Pointer Interaction
@@ -208,8 +275,7 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (e.code === 'KeyM') {
-    const muted = audio.toggleMute();
-    if (hud.el.muteBtn) hud.el.muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+    audio.toggleMute();
     return;
   }
   if (e.code === 'KeyR' && !editor.open) {
@@ -237,7 +303,11 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// 8. Boot Initial Level (check #level=... shared URL hash first!)
+// 8. Boot Initial Settings & Level (check #level=... shared URL hash first!)
+const initialSettings = urlSettings.read();
+applyStressMode(initialSettings.stress, { syncUrl: false });
+applyLockTheme(initialSettings.lockTheme, { syncUrl: false });
+
 let initialLevel = null;
 try {
   if (location.hash && location.hash.includes('level=')) {
@@ -247,7 +317,19 @@ try {
 } catch (err) {
   console.warn('Invalid shared level hash:', err);
 }
-loadLevel(initialLevel || buildCampaignLevel(0), true);
+loadLevel(initialLevel || buildCampaignLevel(initialSettings.level), true);
+if (initialSettings.editor) {
+  toggleEditor(true, { syncUrl: false });
+}
+
+urlSettings.onNavigate((next) => {
+  applyStressMode(next.stress, { syncUrl: false });
+  applyLockTheme(next.lockTheme, { syncUrl: false });
+  if (!location.hash.includes('level=') && next.level !== currentCampaignIdx) {
+    loadLevel(buildCampaignLevel(next.level), true);
+  }
+  toggleEditor(next.editor, { syncUrl: false });
+});
 
 // 9. Main Fixed-Timestep Loop
 let lastTime = performance.now();
@@ -314,5 +396,15 @@ function tick(now) {
   renderer.render(sim, palette, dt, now / 1000);
   hud.syncSim(sim);
 }
+
+// 10. Read-only debug / demo handle
+window.__angryCannons = {
+  getSim: () => sim,
+  renderer,
+  editor,
+  hud,
+  audio,
+  chromaticGraph,
+};
 
 requestAnimationFrame(tick);

@@ -1,5 +1,6 @@
 import { defineTartletPlayer } from '../../vendor/tartlet-player.mjs';
 import { SfxEngine } from './sfxEngine.js';
+import { createAudioSync } from './audioSync.js';
 
 const PARAM_BATCH_INTERVAL = 0.2;
 const PARAM_URGENT_DEBOUNCE = 0.06;
@@ -9,14 +10,16 @@ function quantize(val, step) {
 }
 
 export class AudioManager {
-  constructor(playerElement) {
+  constructor(playerElement, { onPrefsChange = null } = {}) {
     defineTartletPlayer();
     this.player = playerElement;
     this.sfx = new SfxEngine(playerElement);
     this.unlocked = false;
     this.muted = false;
     this.musicEnabled = true;
+    this.volume = 1;
     this._sourceLoaded = false;
+    this._onPrefsChange = onPrefsChange;
 
     this._paramAccum = 0;
     this._urgentDirty = false;
@@ -28,6 +31,39 @@ export class AudioManager {
     this._energy = 0.42;
     this._space = 0.22;
     this._tension = 0.18;
+
+    this.audioSync = createAudioSync({
+      onApply: (prefs, meta) => this._applyPrefs(prefs, meta),
+    });
+  }
+
+  setOnPrefsChange(callback) {
+    this._onPrefsChange = callback;
+    if (typeof callback === 'function') {
+      callback(this.audioSync.get(), { source: 'sync' });
+    }
+  }
+
+  _applyPrefs(prefs, meta) {
+    this.muted = Boolean(prefs.muted);
+    this.musicEnabled = !prefs.musicMuted;
+    this.volume = prefs.volume ?? 1;
+
+    this.sfx.setMuted(Boolean(prefs.muted || prefs.sfxMuted));
+    this.sfx.setVolume(0.85 * this.volume);
+
+    if (this.player) {
+      const musicSilent = this.muted || !this.musicEnabled || this.volume <= 0.01;
+      if (musicSilent) {
+        if (this.player.playing) this.player.stop();
+      } else if (this.unlocked && !this.player.playing) {
+        this.player.play().catch(() => {});
+      }
+    }
+
+    if (typeof this._onPrefsChange === 'function') {
+      this._onPrefsChange(prefs, meta);
+    }
   }
 
   async loadSoundtrack(url = './audio/soundtrack.tartlet') {
@@ -49,7 +85,12 @@ export class AudioManager {
     if (!this._sourceLoaded) {
       await this.loadSoundtrack();
     }
-    if (!this.muted && this.musicEnabled && this.player && !this.player.playing) {
+    if (
+      !this.audioSync.isMusicMuted() &&
+      this.audioSync.getVolume() > 0.01 &&
+      this.player &&
+      !this.player.playing
+    ) {
       try {
         await this.player.play();
       } catch (err) {
@@ -59,23 +100,16 @@ export class AudioManager {
   }
 
   toggleMute() {
-    this.setMuted(!this.muted);
-    return this.muted;
+    this.audioSync.toggleMute();
+    return this.audioSync.isMuted();
   }
 
   setMuted(muted) {
-    this.muted = Boolean(muted);
-    this.sfx.setMuted(this.muted);
-    if (!this.player) return;
-    if (this.muted) {
-      if (this.player.playing) this.player.stop();
-    } else if (this.unlocked && this.musicEnabled && !this.player.playing) {
-      this.player.play().catch(() => {});
-    }
+    this.audioSync.set({ muted: Boolean(muted) });
   }
 
   update(dt, { combo = 0, tension = 0, inFlight = false, apex = 0, discreteKey = '' } = {}) {
-    if (!this.unlocked || this.muted) return;
+    if (!this.unlocked || this.audioSync.isMusicMuted() || this.volume <= 0.01) return;
 
     const dk = `${inFlight ? 1 : 0}|${discreteKey}`;
     if (dk !== this._prevDiscreteKey) {

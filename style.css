@@ -48,9 +48,9 @@ body {
 /* --- Top HUD --- */
 .hud-top {
   position: fixed;
-  top: 10px;
-  left: 12px;
-  right: 12px;
+  top: calc(var(--cognotik-bar-height, 0px) + 10px + env(safe-area-inset-top, 0px));
+  left: max(12px, var(--cognotik-safe-left, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -69,13 +69,6 @@ body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-}
-
-.brand-title {
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  font-size: 0.92rem;
-  color: var(--color-brand);
 }
 
 .hud-select {
@@ -150,6 +143,13 @@ button:disabled {
   cursor: not-allowed;
 }
 
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
 .btn-primary {
   background: var(--color-brand);
   color: var(--color-on-brand);
@@ -181,9 +181,9 @@ button:disabled {
 /* --- Bottom Cannon Dock --- */
 .hud-bottom {
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -315,9 +315,9 @@ button:disabled {
 /* --- 3D Voxel Editor Drawer --- */
 .editor-panel {
   position: fixed;
-  top: 66px;
-  right: 12px;
-  bottom: 128px;
+  top: calc(var(--cognotik-bar-height, 0px) + 66px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(128px + env(safe-area-inset-bottom, 0px));
   width: 300px;
   display: none;
   flex-direction: column;
@@ -458,10 +458,11 @@ button:disabled {
 /* --- Tartlet Synth Drawer --- */
 .audio-drawer {
   position: fixed;
-  top: 66px;
-  left: 12px;
+  top: calc(var(--cognotik-bar-height, 0px) + 66px + env(safe-area-inset-top, 0px));
+  left: calc(12px + env(safe-area-inset-left, 0px));
   width: min(460px, calc(100vw - 24px));
   max-height: 60vh;
+  max-height: 60dvh;
   overflow: auto;
   display: none;
   padding: 10px;
@@ -516,7 +517,7 @@ button:disabled {
 
 .toast {
   position: fixed;
-  top: 68px;
+  top: calc(var(--cognotik-bar-height, 0px) + 68px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(-10px);
   opacity: 0;
@@ -534,4 +535,11 @@ button:disabled {
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .toast {
+    transition: none;
+  }
 }

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Switch to the Generate tab to dial in procedural towers, bridges, or bunkers with any deterministic seed.",
+  "durationMs": 6720,
+  "createdAt": "2026-12-08T17:11:15.026Z"
+}

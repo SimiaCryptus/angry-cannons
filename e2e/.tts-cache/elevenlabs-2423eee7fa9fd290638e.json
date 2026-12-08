@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Toggle the Stress heatmap at any time to inspect live compressive load paths and cantilever strain across the fortress.",
+  "durationMs": 7200,
+  "createdAt": "2026-12-08T17:01:41.638Z"
+}
