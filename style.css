@@ -1,0 +1,537 @@
+/* Angry Cannons — 100% ThemeCAD token-driven styles (zero hardcoded palette literals) */
+
+:root {
+  color-scheme: dark;
+  --tt-accent: var(--color-brand);
+  --tt-bg: var(--color-surface-1);
+  --tt-fg: var(--color-text);
+  --tt-muted: var(--color-text-muted);
+  --tt-border: var(--color-border);
+  --tt-error: var(--color-danger);
+  --tt-warning: var(--color-warning);
+  --tt-info: var(--color-accent);
+}
+
+:root[data-theme-scheme='light'] {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+}
+
+#stage-wrap {
+  position: fixed;
+  inset: 0;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* --- Top HUD --- */
+.hud-top {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: color-mix(in oklab, var(--color-surface-1) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+  border-radius: 14px;
+  z-index: 20;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  font-size: 0.92rem;
+  color: var(--color-brand);
+}
+
+.hud-select {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.briefing-pill {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  border: 1px solid color-mix(in oklab, var(--color-border) 40%, transparent);
+  font-size: 0.8rem;
+}
+
+.stat-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
+}
+
+.combo-badge {
+  display: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 900;
+  font-size: 0.78rem;
+}
+
+.combo-badge.visible {
+  display: inline-flex;
+}
+
+/* --- Buttons --- */
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-brand-hover);
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-accent.pulse {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+.btn-secondary {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border-color: color-mix(in oklab, var(--color-border) 50%, transparent);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-brand);
+}
+
+/* --- Bottom Cannon Dock --- */
+.hud-bottom {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+  border-radius: 14px;
+  z-index: 20;
+}
+
+.aim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 130px;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+.slider-wrap strong {
+  color: var(--color-text);
+}
+
+.slider-wrap input[type='range'] {
+  accent-color: var(--color-brand);
+  width: 100%;
+}
+
+.fire-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dock-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid color-mix(in oklab, var(--color-border) 35%, transparent);
+  padding-top: 8px;
+}
+
+.ammo-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ammo-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
+  font-size: 0.74rem;
+}
+
+.ammo-chip.active {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  border-color: var(--color-brand);
+}
+
+.theme-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.lock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  border: 1px solid color-mix(in oklab, var(--color-border) 40%, transparent);
+  font-size: 0.68rem;
+}
+
+.theme-chip.active {
+  border-color: var(--color-brand);
+  color: var(--color-text);
+}
+
+.swatch-dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.swatch-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid color-mix(in oklab, var(--color-text) 25%, transparent);
+}
+
+/* --- 3D Voxel Editor Drawer --- */
+.editor-panel {
+  position: fixed;
+  top: 66px;
+  right: 12px;
+  bottom: 128px;
+  width: 300px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: color-mix(in oklab, var(--color-surface-1) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
+  border-radius: 14px;
+  overflow-y: auto;
+  z-index: 25;
+}
+
+.editor-panel.open {
+  display: flex;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editor-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.editor-tab-btn {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  padding: 5px;
+}
+
+.editor-tab-btn.active {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.editor-tab-pane {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editor-tab-pane.active {
+  display: flex;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.tool-btn {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid color-mix(in oklab, var(--color-border) 45%, transparent);
+  padding: 7px 4px;
+  font-size: 0.74rem;
+}
+
+.tool-btn.active {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.gen-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gen-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.gen-field input[type='number'],
+.gen-field input[type='text'],
+.gen-field select {
+  width: 130px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-row > button {
+  flex: 1;
+}
+
+.btn-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.muted-note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.saved-row > button {
+  width: 100%;
+  text-align: left;
+}
+
+/* --- Tartlet Synth Drawer --- */
+.audio-drawer {
+  position: fixed;
+  top: 66px;
+  left: 12px;
+  width: min(460px, calc(100vw - 24px));
+  max-height: 60vh;
+  overflow: auto;
+  display: none;
+  padding: 10px;
+  background: color-mix(in oklab, var(--color-surface-1) 94%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
+  border-radius: 14px;
+  z-index: 26;
+}
+
+.audio-drawer.open {
+  display: block;
+}
+
+/* --- Result Overlay --- */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklab, var(--color-canvas) 62%, transparent);
+  backdrop-filter: blur(6px);
+  z-index: 40;
+}
+
+.result-overlay.open {
+  display: flex;
+}
+
+.result-card {
+  width: min(360px, 90vw);
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--color-surface-1);
+  border: 2px solid var(--color-brand);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-card h2 {
+  margin: 0;
+  color: var(--color-brand);
+}
+
+.result-stars {
+  font-size: 2rem;
+  letter-spacing: 0.14em;
+  color: var(--color-warning);
+}
+
+.toast {
+  position: fixed;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

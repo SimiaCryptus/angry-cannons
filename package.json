@@ -1,0 +1,18 @@
+{
+  "name": "angry-cannons",
+  "private": true,
+  "version": "0.1.0",
+  "description": "3D voxel structural artillery destruction game with ThemeCAD living colors, Tartlet procedural audio, and shareable voxel worlds.",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test test/*.test.js",
+    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json",
+    "solve:paths": "node scripts/build-theme-paths.mjs",
+    "check:audio": "node .tartlet/tartlet.mjs check audio/soundtrack.tartlet --json && node .tartlet/tartlet.mjs sanity audio/soundtrack.tartlet --cycles 8",
+    "levels:check": "node scripts/level-tool.mjs --campaign --strict"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
