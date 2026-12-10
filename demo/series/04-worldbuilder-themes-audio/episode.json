@@ -3,7 +3,7 @@
   "slug": "04-worldbuilder-themes-audio",
   "title": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-08T17:13:15.061Z",
+  "generatedAt": "2026-12-10T19:02:36.925Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 97.92,
+    "durationSec": 102.64,
     "cueCount": 7
   },
   "timelineRelPath": "timeline.json",
@@ -58,7 +58,7 @@
           "alt": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player."
         }
       ],
-      "durationMs": 97547
+      "durationMs": 102313
     }
   ]
 }

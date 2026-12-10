@@ -3,7 +3,7 @@
   "slug": "01-cannon-basics",
   "title": "Episode 1 — Cannon Basics & Structural Collapse",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-08T17:15:27.465Z",
+  "generatedAt": "2026-12-10T18:56:59.481Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 90.12,
+    "durationSec": 90.4,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "After the Powder Keg shockwave, debris settles and the score, combo, and target counters update in real time."
         }
       ],
-      "durationMs": 90755
+      "durationMs": 89952
     }
   ]
 }

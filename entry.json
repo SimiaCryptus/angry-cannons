@@ -4,9 +4,10 @@
   "category": "game",
   "href": "index.html",
   "readme": "README.md",
+  "video": "demo/demo.mp4",
   "thumbnail": "logo.svg",
   "section": "games",
   "icon": "AC",
   "launchLabel": "Play Angry Cannons",
-  "pitch": "A 3D voxel artillery game where nothing is invincible. Blast sand berms, timber trusses, concrete bunkers, and steel towers with cartoon ordnance, collapse fortresses onto bullseye targets, and share custom worlds via URL."
+  "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link."
 }

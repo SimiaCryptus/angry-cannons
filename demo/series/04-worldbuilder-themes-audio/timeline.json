@@ -3,8 +3,8 @@
   "slug": "04-worldbuilder-themes-audio",
   "title": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-08T17:13:15.057Z",
-  "clockOriginEpochMs": 1796749884871,
+  "generatedAt": "2026-12-10T19:02:36.921Z",
+  "clockOriginEpochMs": 1796929240009,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 97920,
-    "rawVideoDurationMs": 97400
+    "durationMs": 102640,
+    "rawVideoDurationMs": 102120
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2502,
-      "durationMs": 2500,
+      "startMs": 3,
+      "endMs": 2530,
+      "durationMs": 2527,
       "label": "3D Worldbuilder, Themes & Adaptive Audio"
     },
     "gameplay": {
-      "startMs": 2502,
-      "endMs": 93588,
-      "durationMs": 91086,
+      "startMs": 2530,
+      "endMs": 98308,
+      "durationMs": 95778,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 93588,
-      "endMs": 97481,
-      "durationMs": 3893,
+      "startMs": 98308,
+      "endMs": 102234,
+      "durationMs": 3926,
       "label": "Explore Angry Cannons · 3D Voxel Artillery"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: 3D Worldbuilder, URL sharing, ThemeCAD palettes, and Tartlet Synth",
         "status": "passed",
         "startMs": 0,
-        "endMs": 97483,
-        "durationMs": 97547
+        "endMs": 102236,
+        "durationMs": 102313
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "3D Worldbuilder, Themes & Adaptive Audio",
-      "startMs": 2,
-      "endMs": 2502,
+      "startMs": 3,
+      "endMs": 2530,
       "box": {
         "x": 164.3,
         "y": 275.2,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2500
+      "durationMs": 2527
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3949,
-      "endMs": 13789,
+      "startMs": 4163,
+      "endMs": 14003,
       "durationMs": 9840,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "click",
       "label": "btn-editor",
-      "startMs": 6530,
-      "endMs": 7172,
+      "startMs": 6858,
+      "endMs": 7524,
       "point": {
         "x": 1152.1,
         "y": 35,
@@ -119,16 +119,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3949
+        "glideStartMs": 4163
       },
       "id": 3,
-      "durationMs": 642
+      "durationMs": 666
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14246,
-      "endMs": 23446,
+      "startMs": 14461,
+      "endMs": 23661,
       "durationMs": 9200,
       "data": {
         "cueIndex": 2,
@@ -141,8 +141,8 @@
     {
       "kind": "click",
       "label": "TNT",
-      "startMs": 16997,
-      "endMs": 17619,
+      "startMs": 17368,
+      "endMs": 18054,
       "point": {
         "x": 1371.3,
         "y": 257,
@@ -166,16 +166,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14246
+        "glideStartMs": 14461
       },
       "id": 5,
-      "durationMs": 622
+      "durationMs": 686
     },
     {
       "kind": "click",
       "label": "editor-mirror",
-      "startMs": 20422,
-      "endMs": 21044,
+      "startMs": 21003,
+      "endMs": 21681,
       "point": {
         "x": 1151.5,
         "y": 330.5,
@@ -198,16 +198,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17619
+        "glideStartMs": 18054
       },
       "id": 6,
-      "durationMs": 622
+      "durationMs": 678
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 23355,
-      "endMs": 23738,
+      "startMs": 24100,
+      "endMs": 24485,
       "point": {
         "x": 806,
         "y": 480,
@@ -216,16 +216,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21066
+        "glideStartMs": 21704
       },
       "id": 7,
-      "durationMs": 383
+      "durationMs": 385
     },
     {
       "kind": "click",
       "label": "btn-undo",
-      "startMs": 26484,
-      "endMs": 27112,
+      "startMs": 27396,
+      "endMs": 28065,
       "point": {
         "x": 1207.5,
         "y": 366,
@@ -250,16 +250,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23738
+        "glideStartMs": 24485
       },
       "id": 8,
-      "durationMs": 628
+      "durationMs": 669
     },
     {
       "kind": "click",
       "label": "btn-redo",
-      "startMs": 29885,
-      "endMs": 30503,
+      "startMs": 31011,
+      "endMs": 31683,
       "point": {
         "x": 1348.5,
         "y": 366,
@@ -284,16 +284,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27112
+        "glideStartMs": 28065
       },
       "id": 9,
-      "durationMs": 618
+      "durationMs": 672
     },
     {
       "kind": "screenshot",
       "label": "worldbuilder-paint",
-      "startMs": 30518,
-      "endMs": 31585,
+      "startMs": 31701,
+      "endMs": 32832,
       "data": {
         "slug": "worldbuilder-paint",
         "narrative": "3D Voxel Worldbuilder Paint tab with TNT selected, Z-mirror symmetry enabled, and Undo/Redo controls.",
@@ -301,13 +301,13 @@
         "index": 1
       },
       "id": 10,
-      "durationMs": 1067
+      "durationMs": 1131
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 31585,
-      "endMs": 38305,
+      "startMs": 32832,
+      "endMs": 39552,
       "durationMs": 6720,
       "data": {
         "cueIndex": 3,
@@ -320,8 +320,8 @@
     {
       "kind": "click",
       "label": "Generate",
-      "startMs": 33974,
-      "endMs": 34571,
+      "startMs": 35449,
+      "endMs": 36110,
       "point": {
         "x": 1278,
         "y": 136,
@@ -345,16 +345,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31586
+        "glideStartMs": 32833
       },
       "id": 12,
-      "durationMs": 597
+      "durationMs": 661
     },
     {
       "kind": "select",
       "label": "gen-select",
-      "startMs": 34571,
-      "endMs": 37349,
+      "startMs": 36110,
+      "endMs": 39081,
       "point": {
         "x": 1350,
         "y": 174,
@@ -380,13 +380,13 @@
         "value": "tower"
       },
       "id": 13,
-      "durationMs": 2778
+      "durationMs": 2971
     },
     {
       "kind": "click",
       "label": "btn-generate",
-      "startMs": 39793,
-      "endMs": 40537,
+      "startMs": 41701,
+      "endMs": 42483,
       "point": {
         "x": 1348.5,
         "y": 419,
@@ -411,16 +411,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37350
+        "glideStartMs": 39081
       },
       "id": 14,
-      "durationMs": 744
+      "durationMs": 782
     },
     {
       "kind": "screenshot",
       "label": "worldbuilder-generate",
-      "startMs": 40542,
-      "endMs": 41365,
+      "startMs": 42490,
+      "endMs": 43349,
       "data": {
         "slug": "worldbuilder-generate",
         "narrative": "Procedural generator form inside the Worldbuilder creating a fresh multi-story voxel tower.",
@@ -428,13 +428,13 @@
         "index": 2
       },
       "id": 15,
-      "durationMs": 823
+      "durationMs": 859
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 41365,
-      "endMs": 50085,
+      "startMs": 43349,
+      "endMs": 52069,
       "durationMs": 8720,
       "data": {
         "cueIndex": 4,
@@ -447,8 +447,8 @@
     {
       "kind": "click",
       "label": "Share",
-      "startMs": 43797,
-      "endMs": 44387,
+      "startMs": 46033,
+      "endMs": 46725,
       "point": {
         "x": 1370.7,
         "y": 136,
@@ -472,16 +472,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41366
+        "glideStartMs": 43349
       },
       "id": 17,
-      "durationMs": 590
+      "durationMs": 692
     },
     {
       "kind": "click",
       "label": "editor-level-name",
-      "startMs": 46879,
-      "endMs": 47299,
+      "startMs": 49643,
+      "endMs": 50174,
       "point": {
         "x": 1350,
         "y": 173,
@@ -504,16 +504,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44430
+        "glideStartMs": 46748
       },
       "id": 18,
-      "durationMs": 420
+      "durationMs": 531
     },
     {
       "kind": "type",
       "label": "editor-level-name",
-      "startMs": 47299,
-      "endMs": 47739,
+      "startMs": 50174,
+      "endMs": 50627,
       "point": {
         "x": 1350,
         "y": 173,
@@ -538,13 +538,13 @@
         "text": "Demo Citadel"
       },
       "id": 19,
-      "durationMs": 440
+      "durationMs": 453
     },
     {
       "kind": "click",
       "label": "btn-save-local",
-      "startMs": 50170,
-      "endMs": 50823,
+      "startMs": 53309,
+      "endMs": 54052,
       "point": {
         "x": 1278,
         "y": 251,
@@ -569,16 +569,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47739
+        "glideStartMs": 50627
       },
       "id": 20,
-      "durationMs": 653
+      "durationMs": 743
     },
     {
       "kind": "click",
       "label": "btn-copy-link",
-      "startMs": 53264,
-      "endMs": 53914,
+      "startMs": 56751,
+      "endMs": 57455,
       "point": {
         "x": 1278,
         "y": 211,
@@ -603,16 +603,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 50831
+        "glideStartMs": 54066
       },
       "id": 21,
-      "durationMs": 650
+      "durationMs": 704
     },
     {
       "kind": "screenshot",
       "label": "worldbuilder-share",
-      "startMs": 53920,
-      "endMs": 54834,
+      "startMs": 57462,
+      "endMs": 58277,
       "data": {
         "slug": "worldbuilder-share",
         "narrative": "Zero-backend sharing tab with local saved levels and #level= URL hash export.",
@@ -620,13 +620,13 @@
         "index": 3
       },
       "id": 22,
-      "durationMs": 914
+      "durationMs": 815
     },
     {
       "kind": "click",
       "label": "btn-playtest",
-      "startMs": 57258,
-      "endMs": 57928,
+      "startMs": 60892,
+      "endMs": 61601,
       "point": {
         "x": 1389.5,
         "y": 95,
@@ -651,16 +651,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54834
+        "glideStartMs": 58277
       },
       "id": 23,
-      "durationMs": 670
+      "durationMs": 709
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 57937,
-      "endMs": 67377,
+      "startMs": 61612,
+      "endMs": 71052,
       "durationMs": 9440,
       "data": {
         "cueIndex": 5,
@@ -673,8 +673,8 @@
     {
       "kind": "click",
       "label": "canyonPop",
-      "startMs": 60281,
-      "endMs": 61061,
+      "startMs": 64149,
+      "endMs": 64963,
       "point": {
         "x": 1082.8,
         "y": 967.5,
@@ -698,16 +698,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57937
+        "glideStartMs": 61612
       },
       "id": 25,
-      "durationMs": 780
+      "durationMs": 814
     },
     {
       "kind": "click",
       "label": "synthwave",
-      "startMs": 63416,
-      "endMs": 64189,
+      "startMs": 67513,
+      "endMs": 68336,
       "point": {
         "x": 531.8,
         "y": 967.5,
@@ -731,16 +731,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 61070
+        "glideStartMs": 64972
       },
       "id": 26,
-      "durationMs": 773
+      "durationMs": 823
     },
     {
       "kind": "click",
       "label": "acmeCarnival",
-      "startMs": 66579,
-      "endMs": 67363,
+      "startMs": 70920,
+      "endMs": 71738,
       "point": {
         "x": 1202.8,
         "y": 967.5,
@@ -764,16 +764,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 64197
+        "glideStartMs": 68357
       },
       "id": 27,
-      "durationMs": 784
+      "durationMs": 818
     },
     {
       "kind": "click",
       "label": "lock-theme",
-      "startMs": 69712,
-      "endMs": 70269,
+      "startMs": 74275,
+      "endMs": 74901,
       "point": {
         "x": 37.5,
         "y": 967.5,
@@ -796,16 +796,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 67371
+        "glideStartMs": 71753
       },
       "id": 28,
-      "durationMs": 557
+      "durationMs": 626
     },
     {
       "kind": "screenshot",
       "label": "themecad-palettes",
-      "startMs": 70276,
-      "endMs": 71177,
+      "startMs": 74907,
+      "endMs": 75530,
       "data": {
         "slug": "themecad-palettes",
         "narrative": "ThemeCAD perceptual palette switcher active on Acme Carnival with Lock Theme enabled.",
@@ -813,13 +813,13 @@
         "index": 4
       },
       "id": 29,
-      "durationMs": 901
+      "durationMs": 623
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 71177,
-      "endMs": 79977,
+      "startMs": 75530,
+      "endMs": 84330,
       "durationMs": 8800,
       "data": {
         "cueIndex": 6,
@@ -832,8 +832,8 @@
     {
       "kind": "click",
       "label": "btn-synth",
-      "startMs": 73372,
-      "endMs": 74123,
+      "startMs": 77943,
+      "endMs": 78735,
       "point": {
         "x": 1384.6,
         "y": 35,
@@ -858,16 +858,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 71178
+        "glideStartMs": 75530
       },
       "id": 31,
-      "durationMs": 751
+      "durationMs": 792
     },
     {
       "kind": "screenshot",
       "label": "tartlet-synth-drawer",
-      "startMs": 80440,
-      "endMs": 81041,
+      "startMs": 84793,
+      "endMs": 85522,
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player.",
@@ -875,13 +875,13 @@
         "index": 5
       },
       "id": 32,
-      "durationMs": 601
+      "durationMs": 729
     },
     {
       "kind": "click",
       "label": "btn-synth",
-      "startMs": 83218,
-      "endMs": 83685,
+      "startMs": 87882,
+      "endMs": 88401,
       "point": {
         "x": 1384.6,
         "y": 35,
@@ -906,16 +906,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 81041
+        "glideStartMs": 85522
       },
       "id": 33,
-      "durationMs": 467
+      "durationMs": 519
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 83685,
-      "endMs": 93125,
+      "startMs": 88401,
+      "endMs": 97841,
       "durationMs": 9440,
       "data": {
         "cueIndex": 7,
@@ -928,8 +928,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Angry Cannons · 3D Voxel Artillery",
-      "startMs": 93588,
-      "endMs": 97481,
+      "startMs": 98308,
+      "endMs": 102234,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -957,7 +957,7 @@
         }
       },
       "id": 35,
-      "durationMs": 3893
+      "durationMs": 3926
     }
   ]
 }

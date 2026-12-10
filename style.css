@@ -36,6 +36,10 @@ body {
 #stage-wrap {
   position: fixed;
   inset: 0;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
 }
 
 #game-canvas {
@@ -43,6 +47,8 @@ body {
   width: 100%;
   height: 100%;
   cursor: crosshair;
+  touch-action: none;
+  -webkit-touch-callout: none;
 }
 
 /* --- Top HUD --- */
@@ -122,6 +128,28 @@ body {
   display: inline-flex;
 }
 
+.classic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.classic-badge[hidden] {
+  display: none;
+}
+
+.icon-btn {
+  min-width: 34px;
+  padding: 6px 9px;
+  text-align: center;
+}
+
 /* --- Buttons --- */
 button {
   font: inherit;
@@ -155,8 +183,10 @@ input:focus-visible {
   color: var(--color-on-brand);
 }
 
-.btn-primary:hover:not(:disabled) {
-  background: var(--color-brand-hover);
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-brand-hover);
+  }
 }
 
 .btn-accent {
@@ -174,8 +204,10 @@ input:focus-visible {
   border-color: color-mix(in oklab, var(--color-border) 50%, transparent);
 }
 
-.btn-secondary:hover:not(:disabled) {
-  border-color: var(--color-brand);
+@media (hover: hover) {
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-brand);
+  }
 }
 
 /* --- Bottom Cannon Dock --- */
@@ -328,6 +360,7 @@ input:focus-visible {
   border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
   border-radius: 14px;
   overflow-y: auto;
+  touch-action: pan-y;
   z-index: 25;
 }
 
@@ -464,6 +497,7 @@ input:focus-visible {
   max-height: 60vh;
   max-height: 60dvh;
   overflow: auto;
+  touch-action: pan-y;
   display: none;
   padding: 10px;
   background: color-mix(in oklab, var(--color-surface-1) 94%, transparent);
@@ -476,6 +510,151 @@ input:focus-visible {
   display: block;
 }
 
+/* --- Canonical Modal Overlays (Welcome, Pause, Help) --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px))
+    calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+  background: color-mix(in oklab, var(--color-canvas) 66%, transparent);
+  backdrop-filter: blur(8px);
+  z-index: 45;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-card {
+  width: min(420px, 94vw);
+  max-height: 86vh;
+  max-height: 86dvh;
+  overflow-y: auto;
+  touch-action: pan-y;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--color-surface-1);
+  border: 2px solid color-mix(in oklab, var(--color-brand) 75%, var(--color-border));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.modal-card h1,
+.modal-card h2 {
+  margin: 0;
+  color: var(--color-brand);
+}
+
+.welcome-card h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.welcome-hook {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.mode-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--color-surface-2);
+  border: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
+}
+
+.mode-btn {
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mode-btn.active {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.mode-desc {
+  min-height: 2.2em;
+}
+
+.welcome-best {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  min-height: 1.1em;
+}
+
+.btn-play-cta {
+  min-height: 46px;
+  font-size: 1rem;
+  padding: 10px 18px;
+}
+
+.help-card {
+  text-align: left;
+  width: min(460px, 94vw);
+}
+
+.help-card h2 {
+  text-align: center;
+}
+
+.shortcuts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shortcuts-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--color-surface-2);
+  font-size: 0.78rem;
+}
+
+.shortcuts-list kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--color-surface-1);
+  border: 1px solid color-mix(in oklab, var(--color-border) 65%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.pause-card .btn-col > button {
+  min-height: 44px;
+}
+
+/* --- Classic Mode HUD Simplification --- */
+body.classic-mode #yaw-slider-wrap,
+body.classic-mode #btn-special {
+  display: none;
+}
+
 /* --- Result Overlay --- */
 .result-overlay {
   position: fixed;
@@ -483,6 +662,8 @@ input:focus-visible {
   display: none;
   align-items: center;
   justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px))
+    calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
   background: color-mix(in oklab, var(--color-canvas) 62%, transparent);
   backdrop-filter: blur(6px);
   z-index: 40;
@@ -494,6 +675,10 @@ input:focus-visible {
 
 .result-card {
   width: min(360px, 90vw);
+  max-height: 86vh;
+  max-height: 86dvh;
+  overflow-y: auto;
+  touch-action: pan-y;
   padding: 22px;
   border-radius: 16px;
   background: var(--color-surface-1);
@@ -535,6 +720,103 @@ input:focus-visible {
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* --- Responsive Mobile & Touch Layouts --- */
+@media (pointer: coarse) {
+  .hud-actions button,
+  .fire-actions button,
+  .ammo-chip,
+  .modal-card button,
+  .result-card button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .slider-wrap input[type='range'] {
+    height: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hud-top {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .briefing-pill,
+  .hide-sm,
+  .stat-best {
+    display: none;
+  }
+
+  .hud-select {
+    max-width: 140px;
+    font-size: 0.76rem;
+    min-height: 36px;
+  }
+
+  .stat-pill {
+    padding: 3px 7px;
+    font-size: 0.74rem;
+  }
+
+  .hud-bottom {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .aim-row {
+    gap: 8px;
+  }
+
+  .slider-wrap {
+    flex: 1 1 110px;
+    font-size: 0.72rem;
+  }
+
+  .fire-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .fire-actions > button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  .dock-footer {
+    padding-top: 6px;
+    gap: 6px;
+  }
+
+  .theme-bar {
+    display: none;
+  }
+
+  .editor-panel {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    width: auto;
+  }
+}
+
+@media (max-height: 500px) and (pointer: coarse) {
+  .hud-top {
+    top: calc(var(--cognotik-bar-height, 0px) + 4px + env(safe-area-inset-top, 0px));
+    padding: 4px 8px;
+  }
+
+  .briefing-pill,
+  .hide-sm,
+  .dock-footer {
+    display: none;
+  }
+
+  .hud-bottom {
+    bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

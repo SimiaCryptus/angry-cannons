@@ -3,7 +3,7 @@
   "slug": "03-campaign-and-physics",
   "title": "Episode 3 — Campaign Archetypes & Material Physics",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-08T17:11:07.255Z",
+  "generatedAt": "2026-12-10T19:00:39.885Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 119.48,
+    "durationSec": 114.04,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -46,7 +46,7 @@
           "alt": "Level 12 — Grand Acme Fortress under headwind conditions after a wind-compensated Bunker Drill strike."
         }
       ],
-      "durationMs": 118083
+      "durationMs": 112469
     }
   ]
 }

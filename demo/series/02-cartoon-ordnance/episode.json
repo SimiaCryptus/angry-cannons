@@ -3,7 +3,7 @@
   "slug": "02-cartoon-ordnance",
   "title": "Episode 2 — Cartoon Ordnance & Mid-Air Specials",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-08T17:08:45.888Z",
+  "generatedAt": "2026-12-10T18:58:36.609Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 83.72,
+    "durationSec": 89.6,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Level 8 — Steel Viaduct pierced by a high-velocity Bunker Drill shell."
         }
       ],
-      "durationMs": 82816
+      "durationMs": 88238
     }
   ]
 }

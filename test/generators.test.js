@@ -52,3 +52,26 @@ test('All 12 campaign levels are structurally stable for 60 ticks before firing'
     );
   }
 });
+
+test('All 12 Classic 2D campaign levels are depth=1, iron-only, yaw-locked, and stable for 60 ticks', () => {
+  for (let i = 0; i < CAMPAIGN_SPECS.length; i++) {
+    const level = buildCampaignLevel(i, { classic: true });
+    assert.equal(level.size[2], 1, `${level.name} classic depth must be 1`);
+    assert.equal(level.classic, true, `${level.name} must set classic=true`);
+    assert.ok(level.targets.length > 0, `${level.name} classic must have targets`);
+    assert.ok(
+      level.ammo.every((a) => a === 'iron'),
+      `${level.name} classic ammo must be iron cannonballs only`
+    );
+    const sim = new Simulation(level, 1337);
+    assert.equal(sim.classicMode, true);
+    sim.setAim(25, 35, 26);
+    assert.equal(sim.cannon.yaw, 0, 'Classic mode must lock yaw to 0');
+    for (let t = 0; t < 60; t++) sim.step(FIXED_DT);
+    assert.equal(
+      sim.getRemainingTargets(),
+      level.targets.length,
+      `Classic campaign level ${level.name} lost targets before firing`
+    );
+  }
+});

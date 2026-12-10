@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' blob: https://unpkg.com 'sha256-lptZYk4dz6PAHznY3GQsnQ4sXJ/9pioWhAeOv8ViXzI='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://unpkg.com; object-src 'none'; base-uri 'self'"
@@ -39,10 +39,15 @@
         <span id="level-briefing" class="briefing-pill"></span>
       </div>
 
-      <div class="hud-group hud-stats">
+      <div class="hud-group hud-stats" aria-live="polite">
+        <span id="hud-classic-badge" class="classic-badge" hidden>CLASSIC</span>
         <div class="stat-pill">
           <span class="stat-label">SCORE</span>
           <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill stat-best">
+          <span class="stat-label">BEST</span>
+          <strong id="hud-best">0</strong>
         </div>
         <span id="hud-combo" class="combo-badge"></span>
         <div class="stat-pill">
@@ -56,12 +61,15 @@
       </div>
 
       <div class="hud-group hud-actions">
-        <button id="btn-stress" type="button" class="btn-secondary" title="Toggle Structural Stress Heatmap">Stress</button>
+        <button id="btn-pause" type="button" class="btn-secondary icon-btn" title="Pause (P / Esc)" aria-label="Pause">❚❚</button>
+        <button id="btn-classic-mode" type="button" class="btn-secondary" data-classic="false" aria-pressed="false" title="Toggle Classic 2D Side-View Mode">Classic 2D</button>
+        <button id="btn-stress" type="button" class="btn-secondary hide-sm" title="Toggle Structural Stress Heatmap">Stress</button>
         <button id="btn-cam" type="button" class="btn-secondary" title="Reset Camera">Cam</button>
-        <button id="btn-editor" type="button" class="btn-secondary" title="Open 3D Voxel Worldbuilder (B)">Build</button>
-        <button id="btn-share" type="button" class="btn-secondary" title="Copy Shareable Level Link">Share</button>
+        <button id="btn-editor" type="button" class="btn-secondary hide-sm" title="Open 3D Voxel Worldbuilder (B)">Build</button>
+        <button id="btn-share" type="button" class="btn-secondary hide-sm" title="Copy Shareable Level Link">Share</button>
         <button id="btn-mute" type="button" class="btn-secondary" title="Toggle Audio (M)">Sound: On</button>
-        <button id="btn-synth" type="button" class="btn-secondary" title="Open Tartlet Synth Drawer">Synth</button>
+        <button id="btn-synth" type="button" class="btn-secondary hide-sm" title="Open Tartlet Synth Drawer">Synth</button>
+        <button id="btn-help" type="button" class="btn-secondary icon-btn" title="How to Play & Keyboard Shortcuts (?)" aria-label="How to Play">?</button>
       </div>
     </header>
 
@@ -72,7 +80,7 @@
           <span>Pitch <strong id="val-pitch">30°</strong></span>
           <input id="aim-pitch" type="range" min="4" max="80" value="30" />
         </label>
-        <label class="slider-wrap">
+        <label id="yaw-slider-wrap" class="slider-wrap">
           <span>Yaw <strong id="val-yaw">0°</strong></span>
           <input id="aim-yaw" type="range" min="-55" max="55" value="0" />
         </label>
@@ -182,12 +190,70 @@
       ></tartlet-player>
     </aside>
 
+    <!-- Welcome Overlay -->
+    <section id="welcome-overlay" class="modal-overlay welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="modal-card welcome-card">
+        <h1 id="welcome-title">Angry Cannons</h1>
+        <p class="welcome-hook">Aim your cannon, topple towering fortresses, and knock down every bullseye target.</p>
+
+        <div class="mode-switcher" role="group" aria-label="Game Mode">
+          <button id="btn-mode-signature" type="button" class="mode-btn active" data-classic="false" aria-pressed="true">Signature 3D</button>
+          <button id="btn-mode-classic" type="button" class="mode-btn" data-classic="true" aria-pressed="false">Classic 2D</button>
+        </div>
+        <p id="welcome-mode-desc" class="muted-note mode-desc">3D fortresses, lateral yaw aiming, and trick cannonballs.</p>
+        <div id="welcome-best" class="welcome-best"></div>
+
+        <button id="btn-welcome-play" type="button" class="btn-primary btn-play-cta">Play</button>
+        <div class="btn-row welcome-secondary">
+          <button id="btn-welcome-help" type="button" class="btn-secondary">How to Play (?)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card pause-card">
+        <h2 id="pause-title">Paused</h2>
+        <p id="pause-summary" class="muted-note"></p>
+        <div class="btn-col">
+          <button id="btn-pause-resume" type="button" class="btn-primary">Resume</button>
+          <button id="btn-pause-restart" type="button" class="btn-secondary">Restart Level</button>
+          <button id="btn-pause-toggle-classic" type="button" class="btn-secondary">Switch to Classic 2D</button>
+          <button id="btn-pause-help" type="button" class="btn-secondary">How to Play (?)</button>
+          <button id="btn-pause-menu" type="button" class="btn-secondary">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help & Keyboard Shortcuts Modal -->
+    <section id="help-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-card help-card">
+        <h2 id="help-title">How to Play &amp; Controls</h2>
+        <p class="muted-note">Knock out every bullseye target before running out of shots. Topple supports for chain-reaction collapses and combo multipliers.</p>
+        <ul class="shortcuts-list">
+          <li><span>Pitch (Angle)</span><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>W</kbd> <kbd>S</kbd></li>
+          <li><span>Yaw (3D) / Power (Classic 2D)</span><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd></li>
+          <li><span>Adjust Power</span><kbd>Q</kbd> / <kbd>E</kbd></li>
+          <li><span>Fire / Trigger Special (3D)</span><kbd>Space</kbd></li>
+          <li><span>Quick-Select Shell</span><kbd>1</kbd>–<kbd>9</kbd></li>
+          <li><span>Pause / Close Modal</span><kbd>Esc</kbd> / <kbd>P</kbd></li>
+          <li><span>Reset Level</span><kbd>R</kbd></li>
+          <li><span>Toggle Worldbuilder</span><kbd>B</kbd></li>
+          <li><span>Toggle Mute</span><kbd>M</kbd></li>
+          <li><span>Toggle Help</span><kbd>?</kbd></li>
+        </ul>
+        <p class="muted-note"><strong>Touch / Mouse:</strong> Drag the sliders to aim, tap <strong>FIRE</strong> to shoot, drag the canvas to orbit (3D) or pan/zoom (Classic 2D), and tap <strong>Cam</strong> to reset the view.</p>
+        <button id="btn-help-close" type="button" class="btn-primary">Got It</button>
+      </div>
+    </section>
+
     <!-- Result Overlay -->
-    <div id="result-overlay" class="result-overlay" role="dialog" aria-modal="true">
+    <div id="result-overlay" class="result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
       <div class="result-card">
         <h2 id="result-title">Range Cleared!</h2>
         <div id="result-stars" class="result-stars">★★★</div>
         <p id="result-desc"></p>
+        <p id="result-best" class="muted-note"></p>
         <div class="btn-row">
           <button id="btn-retry-level" type="button" class="btn-secondary">Replay</button>
           <button id="btn-next-level" type="button" class="btn-primary">Next Level</button>

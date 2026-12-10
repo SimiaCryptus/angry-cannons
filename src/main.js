@@ -10,7 +10,7 @@ import { ChromaticGraph } from './color/chromaticGraph.js';
 import { AudioManager } from './audio/audioManager.js';
 import { Renderer } from './render/renderer.js';
 import { Simulation, FIXED_DT } from './core/simulation.js';
-import { buildCampaignLevel, CAMPAIGN_SPECS } from './world/level-builder.js';
+import { buildCampaignLevel, toClassicLevel, CAMPAIGN_SPECS } from './world/level-builder.js';
 import { decodeLevelHash, exportLevel } from './world/level-loader.js';
 import { HudController } from './ui/hud.js';
 import { EditorController } from './ui/editor.js';
@@ -48,14 +48,62 @@ window.addEventListener('keydown', unlockAudioOnGesture, { once: true });
 // 3. Three.js Renderer
 const renderer = new Renderer(canvas);
 window.addEventListener('resize', () => renderer.resize());
+const stageWrap = document.getElementById('stage-wrap');
+if (typeof ResizeObserver !== 'undefined' && stageWrap) {
+  new ResizeObserver(() => renderer.resize()).observe(stageWrap);
+}
 
-// 4. Simulation, URL Settings & Level Lifecycle
+// 4. Simulation, URL Settings, High Scores & Level Lifecycle
+const BEST_SCORE_KEYS = {
+  signature: 'cognotik:angry-cannons:best:signature',
+  classic: 'cognotik:angry-cannons:best:classic',
+};
+
+function readBestMap(isClassic) {
+  try {
+    const raw = localStorage.getItem(isClassic ? BEST_SCORE_KEYS.classic : BEST_SCORE_KEYS.signature);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function getBestForLevel(levelKey, isClassic) {
+  const map = readBestMap(isClassic);
+  return map[String(levelKey)] || null;
+}
+
+function recordBestForLevel(levelKey, isClassic, score, stars) {
+  const map = readBestMap(isClassic);
+  const k = String(levelKey);
+  const prev = map[k];
+  const isNewBest = !prev || score > (prev.score || 0);
+  const best = isNewBest
+    ? { score, stars: Math.max(stars, prev?.stars || 0) }
+    : { score: prev.score, stars: Math.max(stars, prev.stars || 0) };
+  map[k] = best;
+  try {
+    localStorage.setItem(isClassic ? BEST_SCORE_KEYS.classic : BEST_SCORE_KEYS.signature, JSON.stringify(map));
+  } catch {
+    /* ignore storage quota errors */
+  }
+  return { best, isNewBest };
+}
+
 const urlSettings = createUrlSettings({
   schema: {
     level: {
       key: 'level',
       default: 0,
       parse: parsers.int(0, CAMPAIGN_SPECS.length - 1, 0),
+    },
+    classic: {
+      key: 'classic',
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
     },
     stress: {
       key: 'stress',
@@ -79,6 +127,8 @@ const urlSettings = createUrlSettings({
 });
 
 let currentCampaignIdx = 0;
+let classicMode = false;
+let paused = false;
 let currentLevel = null;
 let sim = null;
 let editorSnapshotLevel = null;
@@ -116,6 +166,42 @@ function syncMuteButton(muted) {
   hud.el.muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
 }
 
+function getCurrentLevelBestKey() {
+  return currentLevel?.campaign ? `c${currentLevel.campaign.index}` : currentLevel?.name || 'custom';
+}
+
+function setPaused(nextPaused) {
+  const next = Boolean(nextPaused);
+  if (next && (hud?.isWelcomeOpen() || editor.open || sim?.status !== 'playing')) return;
+  paused = next;
+  if (paused) {
+    audio.sfx.stopWhistle();
+    const modeLabel = classicMode ? 'Classic 2D Artillery' : 'Signature 3D Voxel';
+    hud?.setPauseOpen(true, `${modeLabel} · ${currentLevel?.name || 'Range'}`);
+  } else {
+    hud?.setPauseOpen(false);
+  }
+}
+
+function applyClassicMode(enabled, { syncUrl = true, reload = true, showToast = false } = {}) {
+  const next = Boolean(enabled);
+  const changed = next !== classicMode;
+  classicMode = next;
+  if (syncUrl) urlSettings.write({ classic: classicMode });
+  if (reload && changed) {
+    if (editor.open) toggleEditor(false, { syncUrl });
+    if (currentLevel?.campaign) {
+      loadLevel(buildCampaignLevel(currentCampaignIdx, { classic: classicMode }), true);
+    } else if (currentLevel) {
+      loadLevel(classicMode ? toClassicLevel(currentLevel) : buildCampaignLevel(currentCampaignIdx, { classic: false }), true);
+    }
+  }
+  hud?.syncClassicMode(classicMode, getBestForLevel(getCurrentLevelBestKey(), classicMode));
+  if (showToast && changed) {
+    hud?.toast(classicMode ? 'Classic 2D Side-View Mode' : 'Signature 3D Mode', 1800);
+  }
+}
+
 function loadLevel(level, frameCam = true) {
   currentLevel = level;
   if (level.campaign && Number.isInteger(level.campaign.index)) {
@@ -125,6 +211,7 @@ function loadLevel(level, frameCam = true) {
   chromaticGraph.setBiomeIndex(level.biomeIndex || 0);
   if (frameCam) renderer.frameLevel(level);
   hud?.syncLevelMeta(level);
+  hud?.syncClassicMode(classicMode, getBestForLevel(getCurrentLevelBestKey(), classicMode));
   hud?.syncSim(sim);
   audio.sfx.stopWhistle();
 }
@@ -151,9 +238,10 @@ hud = new HudController({
   onSelectCampaign: (idx) => {
     audio.sfx.playUiClick();
     if (editor.open) toggleEditor(false);
+    setPaused(false);
     clearCustomLevelHash();
     urlSettings.write({ level: idx });
-    loadLevel(buildCampaignLevel(idx), true);
+    loadLevel(buildCampaignLevel(idx, { classic: classicMode }), true);
   },
   onAimChange: (yaw, pitch, power) => {
     sim.setAim(yaw, pitch, power);
@@ -164,18 +252,19 @@ hud = new HudController({
     hud.syncSim(sim);
   },
   onFire: () => {
-    if (editor.open) return;
+    if (editor.open || paused || hud.isWelcomeOpen()) return;
     const p = sim.fire();
     if (p) audio.sfx.playCannonFire(p.ammoId);
   },
   onSpecial: () => {
-    if (editor.open) return;
+    if (editor.open || paused || hud.isWelcomeOpen()) return;
     if (sim.triggerSpecial()) {
       audio.sfx.playSpecial();
     }
   },
   onReset: () => {
     audio.sfx.playUiClick();
+    setPaused(false);
     loadLevel(currentLevel, false);
   },
   onResetCam: () => {
@@ -194,12 +283,47 @@ hud = new HudController({
   onToggleLockTheme: (locked) => {
     applyLockTheme(locked, { syncUrl: true });
   },
+  onTogglePause: (forceState = null) => {
+    audio.sfx.playUiClick();
+    const next = forceState !== null ? forceState : !paused;
+    setPaused(next);
+  },
+  onToggleClassic: () => {
+    audio.sfx.playUiClick();
+    applyClassicMode(!classicMode, { syncUrl: true, reload: true, showToast: true });
+  },
+  onSetClassic: (enabled) => {
+    audio.sfx.playUiClick();
+    applyClassicMode(enabled, { syncUrl: true, reload: true, showToast: false });
+  },
+  onStartPlay: () => {
+    unlockAudioOnGesture();
+    audio.sfx.playUiClick();
+    hud.setWelcomeOpen(false);
+    setPaused(false);
+  },
+  onOpenWelcome: () => {
+    audio.sfx.playUiClick();
+    setPaused(false);
+    hud.setWelcomeOpen(true);
+    hud.syncClassicMode(classicMode, getBestForLevel(getCurrentLevelBestKey(), classicMode));
+  },
+  onToggleHelp: (forceState = null) => {
+    audio.sfx.playUiClick();
+    const next = forceState !== null ? forceState : !hud.isHelpOpen();
+    hud.setHelpOpen(next);
+  },
+  onRecordWin: (score, stars) => {
+    const res = recordBestForLevel(getCurrentLevelBestKey(), classicMode, score, stars);
+    hud.syncBestScore(res.best, classicMode);
+    return res;
+  },
   onNextLevel: () => {
     audio.sfx.playUiClick();
     const nextIdx = (currentCampaignIdx + 1) % CAMPAIGN_SPECS.length;
     clearCustomLevelHash();
     urlSettings.write({ level: nextIdx });
-    loadLevel(buildCampaignLevel(nextIdx), true);
+    loadLevel(buildCampaignLevel(nextIdx, { classic: classicMode }), true);
   },
 });
 
@@ -267,9 +391,72 @@ canvas.addEventListener('contextmenu', (e) => {
   if (editor.open) e.preventDefault();
 });
 
-// 7. Keyboard Controls
+// 7. Keyboard Controls & Visibility Auto-Pause
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !paused && !hud.isWelcomeOpen() && !editor.open && sim?.status === 'playing') {
+    setPaused(true);
+  }
+});
+
 window.addEventListener('keydown', (e) => {
-  if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  const target = e.target;
+  const isEditable =
+    target &&
+    (['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName) || target.isContentEditable);
+
+  // Escape always closes the topmost open modal/drawer or toggles Pause
+  if (e.key === 'Escape') {
+    if (isEditable) {
+      target.blur?.();
+      return;
+    }
+    if (hud.isHelpOpen()) {
+      hud.setHelpOpen(false);
+    } else if (hud.isPauseOpen()) {
+      setPaused(false);
+    } else if (editor.open) {
+      toggleEditor(false);
+    } else if (hud.isAudioDrawerOpen()) {
+      hud.closeAudioDrawer();
+    } else if (!hud.isWelcomeOpen() && sim?.status === 'playing') {
+      setPaused(true);
+    }
+    return;
+  }
+
+  // Never swallow browser shortcuts (Ctrl/Cmd/Alt) or fire inside inputs
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (isEditable) return;
+
+  // Help & shortcuts modal (? or F1)
+  if (e.key === '?' || e.key === 'F1') {
+    e.preventDefault();
+    hud.setHelpOpen(!hud.isHelpOpen());
+    return;
+  }
+
+  // If Help modal is open, ignore gameplay keys
+  if (hud.isHelpOpen()) return;
+
+  // Welcome overlay: Enter/Space starts play if no other button is focused
+  if (hud.isWelcomeOpen()) {
+    if (e.key === 'Enter' || e.code === 'Space') {
+      if (target && target.tagName === 'BUTTON') return;
+      e.preventDefault();
+      unlockAudioOnGesture();
+      hud.setWelcomeOpen(false);
+    }
+    return;
+  }
+
+  // Pause toggle (P)
+  if (e.code === 'KeyP' && !editor.open && sim?.status === 'playing') {
+    setPaused(!paused);
+    return;
+  }
+
+  if (paused) return;
+
   if (e.code === 'KeyB') {
     toggleEditor();
     return;
@@ -284,16 +471,38 @@ window.addEventListener('keydown', (e) => {
   }
   if (editor.open) return;
 
+  // Quick-select ammo slots (1-9)
+  if (e.key >= '1' && e.key <= '9') {
+    const slot = Number(e.key) - 1;
+    if (slot < sim.ammoQueue.length) {
+      sim.selectAmmo(slot);
+      hud.syncSim(sim);
+    }
+    return;
+  }
+
   const c = sim.cannon;
-  if (e.code === 'ArrowUp' || e.code === 'KeyW') sim.setAim(c.yaw, c.pitch + 2, c.power);
-  else if (e.code === 'ArrowDown' || e.code === 'KeyS') sim.setAim(c.yaw, c.pitch - 2, c.power);
-  else if (e.code === 'ArrowLeft' || e.code === 'KeyA') sim.setAim(c.yaw - 2, c.pitch, c.power);
-  else if (e.code === 'ArrowRight' || e.code === 'KeyD') sim.setAim(c.yaw + 2, c.pitch, c.power);
-  else if (e.code === 'KeyE') sim.setAim(c.yaw, c.pitch, c.power + 1);
-  else if (e.code === 'KeyQ') sim.setAim(c.yaw, c.pitch, c.power - 1);
-  else if (e.code === 'Space') {
+  if (e.code === 'ArrowUp' || e.code === 'KeyW') {
     e.preventDefault();
-    const hasSpecialAirborne = sim.projectiles.some((p) => p.alive && !p.specialUsed && p.def.special);
+    sim.setAim(c.yaw, c.pitch + 2, c.power);
+  } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+    e.preventDefault();
+    sim.setAim(c.yaw, c.pitch - 2, c.power);
+  } else if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+    e.preventDefault();
+    if (classicMode) sim.setAim(0, c.pitch, c.power - 1);
+    else sim.setAim(c.yaw - 2, c.pitch, c.power);
+  } else if (e.code === 'ArrowRight' || e.code === 'KeyD') {
+    e.preventDefault();
+    if (classicMode) sim.setAim(0, c.pitch, c.power + 1);
+    else sim.setAim(c.yaw + 2, c.pitch, c.power);
+  } else if (e.code === 'KeyE') {
+    sim.setAim(c.yaw, c.pitch, c.power + 1);
+  } else if (e.code === 'KeyQ') {
+    sim.setAim(c.yaw, c.pitch, c.power - 1);
+  } else if (e.code === 'Space') {
+    e.preventDefault();
+    const hasSpecialAirborne = !classicMode && sim.projectiles.some((p) => p.alive && !p.specialUsed && p.def.special);
     if (hasSpecialAirborne) {
       if (sim.triggerSpecial()) audio.sfx.playSpecial();
     } else {
@@ -304,7 +513,14 @@ window.addEventListener('keydown', (e) => {
 });
 
 // 8. Boot Initial Settings & Level (check #level=... shared URL hash first!)
+const rawSearchParams = new URLSearchParams(location.search);
 const initialSettings = urlSettings.read();
+const modeAliasClassic = rawSearchParams.get('mode') === 'classic';
+classicMode = Boolean(initialSettings.classic || modeAliasClassic);
+if (modeAliasClassic && !initialSettings.classic) {
+  urlSettings.write({ classic: true });
+}
+
 applyStressMode(initialSettings.stress, { syncUrl: false });
 applyLockTheme(initialSettings.lockTheme, { syncUrl: false });
 
@@ -312,21 +528,37 @@ let initialLevel = null;
 try {
   if (location.hash && location.hash.includes('level=')) {
     initialLevel = decodeLevelHash(location.hash);
-    if (initialLevel) hud.toast(`Loaded shared level: ${initialLevel.name}`, 3500);
+    if (initialLevel) {
+      if (initialLevel.classic || initialLevel.size?.[2] === 1) classicMode = true;
+      hud.toast(`Loaded shared level: ${initialLevel.name}`, 3500);
+    }
   }
 } catch (err) {
   console.warn('Invalid shared level hash:', err);
 }
-loadLevel(initialLevel || buildCampaignLevel(initialSettings.level), true);
+loadLevel(initialLevel || buildCampaignLevel(initialSettings.level, { classic: classicMode }), true);
 if (initialSettings.editor) {
   toggleEditor(true, { syncUrl: false });
+}
+
+// Show canonical Welcome Overlay unless bypassed by deep-link params
+const bypassWelcome =
+  rawSearchParams.get('autostart') === '1' ||
+  rawSearchParams.has('room') ||
+  Boolean(initialLevel) ||
+  initialSettings.editor;
+if (!bypassWelcome) {
+  hud.setWelcomeOpen(true);
 }
 
 urlSettings.onNavigate((next) => {
   applyStressMode(next.stress, { syncUrl: false });
   applyLockTheme(next.lockTheme, { syncUrl: false });
-  if (!location.hash.includes('level=') && next.level !== currentCampaignIdx) {
-    loadLevel(buildCampaignLevel(next.level), true);
+  const navClassic = Boolean(next.classic || new URLSearchParams(location.search).get('mode') === 'classic');
+  if (navClassic !== classicMode) {
+    applyClassicMode(navClassic, { syncUrl: false, reload: true });
+  } else if (!location.hash.includes('level=') && next.level !== currentCampaignIdx) {
+    loadLevel(buildCampaignLevel(next.level, { classic: classicMode }), true);
   }
   toggleEditor(next.editor, { syncUrl: false });
 });
@@ -340,7 +572,7 @@ function tick(now) {
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
-  if (!editor.open) {
+  if (!editor.open && !paused) {
     accum += dt;
     while (accum >= FIXED_DT) {
       const events = sim.step(FIXED_DT);

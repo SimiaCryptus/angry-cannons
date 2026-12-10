@@ -14,19 +14,31 @@ export function normalizeLevel(raw) {
   if (
     !Array.isArray(size) ||
     size.length !== 3 ||
-    size.some((n) => !Number.isInteger(n) || n < 4 || n > 128)
+    !Number.isInteger(size[0]) ||
+    size[0] < 4 ||
+    size[0] > 128 ||
+    !Number.isInteger(size[1]) ||
+    size[1] < 4 ||
+    size[1] > 128 ||
+    !Number.isInteger(size[2]) ||
+    size[2] < 1 ||
+    size[2] > 128
   ) {
-    throw new Error('"size" must be [width, height, depth] integers between 4 and 128');
+    throw new Error('"size" must be [width, height, depth] integers (w,h in 4..128, d in 1..128)');
   }
   const [w, h, d] = size;
 
   const cannonRaw = raw.cannon || {};
   const cpos = Array.isArray(cannonRaw.pos) && cannonRaw.pos.length === 3 ? cannonRaw.pos : [4, 3, Math.floor(d / 2)];
+  const cannonZ =
+    d <= 2
+      ? Math.max(0, Math.min(d - 1, Math.round(cpos[2])))
+      : Math.max(1, Math.min(d - 2, Math.round(cpos[2])));
   const cannon = {
     pos: [
       Math.max(1, Math.min(w - 2, Math.round(cpos[0]))),
       Math.max(1, Math.min(h - 2, Math.round(cpos[1]))),
-      Math.max(1, Math.min(d - 2, Math.round(cpos[2]))),
+      cannonZ,
     ],
     yaw: Number.isFinite(cannonRaw.yaw) ? cannonRaw.yaw : 0,
     pitch: Number.isFinite(cannonRaw.pitch) ? cannonRaw.pitch : 32,
@@ -107,6 +119,7 @@ export function normalizeLevel(raw) {
     fills,
   };
   if (voxels) level.voxels = voxels;
+  if (raw.classic || d === 1) level.classic = true;
   if (raw.generator && typeof raw.generator === 'object') level.generator = { ...raw.generator };
   if (raw.campaign && typeof raw.campaign === 'object') level.campaign = { ...raw.campaign };
   return level;
@@ -138,6 +151,7 @@ export function exportLevel(level, world) {
     stars: [...level.stars],
     voxels: { rle: world.encodeRle() },
   };
+  if (level.classic || world.d === 1) out.classic = true;
   if (level.generator) out.generator = { ...level.generator };
   return out;
 }

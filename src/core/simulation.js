@@ -19,6 +19,7 @@ export const FIXED_DT = 1 / 60;
 export class Simulation {
   constructor(level, seed = 1337) {
     this.level = level;
+    this.classicMode = Boolean(level.classic || (level.size && level.size[2] === 1));
     this.rng = mulberry32(seed);
     this.world = buildWorld(level);
     this.initialWorld = this.world.clone();
@@ -29,7 +30,7 @@ export class Simulation {
         y: level.cannon.pos[1] + 0.5,
         z: level.cannon.pos[2] + 0.5,
       },
-      yaw: level.cannon.yaw || 0, // degrees (-45..45 around +X)
+      yaw: this.classicMode ? 0 : level.cannon.yaw || 0, // degrees (-45..45 around +X)
       pitch: level.cannon.pitch || 32, // degrees (5..78)
       power: level.cannon.power || 24, // muzzle speed
       maxPower: level.cannon.maxPower || 38,
@@ -76,7 +77,7 @@ export class Simulation {
   }
 
   setAim(yaw, pitch, power) {
-    this.cannon.yaw = Math.max(-55, Math.min(55, yaw));
+    this.cannon.yaw = this.classicMode ? 0 : Math.max(-55, Math.min(55, yaw));
     this.cannon.pitch = Math.max(4, Math.min(80, pitch));
     this.cannon.power = Math.max(8, Math.min(this.cannon.maxPower, power));
   }
@@ -149,6 +150,7 @@ export class Simulation {
   }
 
   triggerSpecial() {
+    if (this.classicMode) return false;
     const newChildren = [];
     for (const p of this.projectiles) {
       if (p.alive && !p.specialUsed && p.def.special) {

@@ -3,8 +3,8 @@
   "slug": "03-campaign-and-physics",
   "title": "Episode 3 — Campaign Archetypes & Material Physics",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-08T17:11:07.252Z",
-  "clockOriginEpochMs": 1796749739927,
+  "generatedAt": "2026-12-10T19:00:39.883Z",
+  "clockOriginEpochMs": 1796929116725,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 119480,
-    "rawVideoDurationMs": 118960
+    "durationMs": 114040,
+    "rawVideoDurationMs": 113520
   },
   "segments": {
     "introSplash": {
-      "startMs": 19,
-      "endMs": 2523,
-      "durationMs": 2504,
+      "startMs": 2,
+      "endMs": 2504,
+      "durationMs": 2502,
       "label": "Campaign Archetypes & Material Physics"
     },
     "gameplay": {
-      "startMs": 2523,
-      "endMs": 114138,
-      "durationMs": 111615,
+      "startMs": 2504,
+      "endMs": 108496,
+      "durationMs": 105992,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 114138,
-      "endMs": 118015,
-      "durationMs": 3877,
+      "startMs": 108496,
+      "endMs": 112398,
+      "durationMs": 3902,
       "label": "Explore Angry Cannons · 3D Voxel Artillery"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Sand avalanches, concrete collapses, and wind-compensated fortresses",
         "status": "passed",
         "startMs": 0,
-        "endMs": 118016,
-        "durationMs": 118083
+        "endMs": 112399,
+        "durationMs": 112469
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Campaign Archetypes & Material Physics",
-      "startMs": 19,
-      "endMs": 2523,
+      "startMs": 2,
+      "endMs": 2504,
       "box": {
-        "x": 164.3,
-        "y": 275.2,
-        "width": 1111.5,
-        "height": 467.9,
-        "normX": 0.1141,
-        "normY": 0.2752,
-        "normWidth": 0.7718,
-        "normHeight": 0.4679
+        "x": 165.1,
+        "y": 277.4,
+        "width": 1109.7,
+        "height": 467.1,
+        "normX": 0.1147,
+        "normY": 0.2774,
+        "normWidth": 0.7706,
+        "normHeight": 0.4671
       },
       "data": {
         "badge": "Episode 3",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2504
+      "durationMs": 2502
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4230,
-      "endMs": 14230,
+      "startMs": 3952,
+      "endMs": 13952,
       "durationMs": 10000,
       "data": {
         "cueIndex": 1,
@@ -93,20 +93,20 @@
     {
       "kind": "select",
       "label": "level-select",
-      "startMs": 4230,
-      "endMs": 7219,
+      "startMs": 3952,
+      "endMs": 7217,
       "point": {
-        "x": 272.3,
+        "x": 122,
         "y": 35,
-        "normX": 0.1891,
+        "normX": 0.0847,
         "normY": 0.035
       },
       "box": {
-        "x": 175.3,
+        "x": 25,
         "y": 21.5,
         "width": 194,
         "height": 27,
-        "normX": 0.1217,
+        "normX": 0.0174,
         "normY": 0.0215,
         "normWidth": 0.1347,
         "normHeight": 0.027
@@ -122,13 +122,13 @@
         "value": "2"
       },
       "id": 3,
-      "durationMs": 2989
+      "durationMs": 3265
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14695,
-      "endMs": 23415,
+      "startMs": 14409,
+      "endMs": 23129,
       "durationMs": 8720,
       "data": {
         "cueIndex": 2,
@@ -141,8 +141,8 @@
     {
       "kind": "click",
       "label": "BOOM",
-      "startMs": 17345,
-      "endMs": 17897,
+      "startMs": 17162,
+      "endMs": 17787,
       "point": {
         "x": 57,
         "y": 933,
@@ -166,16 +166,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14706
+        "glideStartMs": 14421
       },
       "id": 5,
-      "durationMs": 552
+      "durationMs": 625
     },
     {
       "kind": "range",
       "label": "aim-pitch",
-      "startMs": 17914,
-      "endMs": 20792,
+      "startMs": 17807,
+      "endMs": 20841,
       "point": {
         "x": 212.1,
         "y": 893,
@@ -200,13 +200,13 @@
         "value": 30
       },
       "id": 6,
-      "durationMs": 2878
+      "durationMs": 3034
     },
     {
       "kind": "range",
       "label": "aim-yaw",
-      "startMs": 20792,
-      "endMs": 23583,
+      "startMs": 20841,
+      "endMs": 23805,
       "point": {
         "x": 590.2,
         "y": 893,
@@ -231,13 +231,13 @@
         "value": -2
       },
       "id": 7,
-      "durationMs": 2791
+      "durationMs": 2964
     },
     {
       "kind": "range",
       "label": "aim-power",
-      "startMs": 23583,
-      "endMs": 26350,
+      "startMs": 23805,
+      "endMs": 26803,
       "point": {
         "x": 968.3,
         "y": 893,
@@ -262,13 +262,13 @@
         "value": 20
       },
       "id": 8,
-      "durationMs": 2767
+      "durationMs": 2998
     },
     {
       "kind": "click",
       "label": "btn-fire",
-      "startMs": 29032,
-      "endMs": 29587,
+      "startMs": 29511,
+      "endMs": 30154,
       "point": {
         "x": 1211.7,
         "y": 883.5,
@@ -293,16 +293,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26350
+        "glideStartMs": 26803
       },
       "id": 9,
-      "durationMs": 555
+      "durationMs": 643
     },
     {
       "kind": "screenshot",
       "label": "sand-berm-blast",
-      "startMs": 33383,
-      "endMs": 34395,
+      "startMs": 34295,
+      "endMs": 35369,
       "data": {
         "slug": "sand-berm-blast",
         "narrative": "Level 3 — Sand Berm Bastion after a Powder Keg craters the granular sand barrier.",
@@ -310,13 +310,13 @@
         "index": 1
       },
       "id": 10,
-      "durationMs": 1012
+      "durationMs": 1074
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 34395,
-      "endMs": 45035,
+      "startMs": 35369,
+      "endMs": 46009,
       "durationMs": 10640,
       "data": {
         "cueIndex": 3,
@@ -329,21 +329,21 @@
     {
       "kind": "select",
       "label": "level-select",
-      "startMs": 34395,
-      "endMs": 37420,
+      "startMs": 35370,
+      "endMs": 38268,
       "point": {
-        "x": 272.3,
-        "y": 33,
-        "normX": 0.1891,
-        "normY": 0.033
+        "x": 122,
+        "y": 35,
+        "normX": 0.0847,
+        "normY": 0.035
       },
       "box": {
-        "x": 175.3,
-        "y": 19.5,
+        "x": 25,
+        "y": 21.5,
         "width": 194,
         "height": 27,
-        "normX": 0.1217,
-        "normY": 0.0195,
+        "normX": 0.0174,
+        "normY": 0.0215,
         "normWidth": 0.1347,
         "normHeight": 0.027
       },
@@ -358,13 +358,13 @@
         "value": "4"
       },
       "id": 12,
-      "durationMs": 3025
+      "durationMs": 2898
     },
     {
       "kind": "click",
       "label": "btn-stress",
-      "startMs": 40111,
-      "endMs": 40684,
+      "startMs": 40673,
+      "endMs": 41257,
       "point": {
         "x": 1023.9,
         "y": 35,
@@ -389,16 +389,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37420
+        "glideStartMs": 38268
       },
       "id": 13,
-      "durationMs": 573
+      "durationMs": 584
     },
     {
       "kind": "click",
       "label": "BOOM",
-      "startMs": 43451,
-      "endMs": 44022,
+      "startMs": 43716,
+      "endMs": 44309,
       "point": {
         "x": 250,
         "y": 933,
@@ -422,16 +422,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40700
+        "glideStartMs": 41265
       },
       "id": 14,
-      "durationMs": 571
+      "durationMs": 593
     },
     {
       "kind": "range",
       "label": "aim-pitch",
-      "startMs": 44038,
-      "endMs": 46879,
+      "startMs": 44320,
+      "endMs": 47082,
       "point": {
         "x": 212.1,
         "y": 893,
@@ -456,13 +456,13 @@
         "value": 28
       },
       "id": 15,
-      "durationMs": 2841
+      "durationMs": 2762
     },
     {
       "kind": "range",
       "label": "aim-yaw",
-      "startMs": 46879,
-      "endMs": 49691,
+      "startMs": 47082,
+      "endMs": 49742,
       "point": {
         "x": 590.2,
         "y": 893,
@@ -487,13 +487,13 @@
         "value": 0
       },
       "id": 16,
-      "durationMs": 2812
+      "durationMs": 2660
     },
     {
       "kind": "range",
       "label": "aim-power",
-      "startMs": 49691,
-      "endMs": 52536,
+      "startMs": 49742,
+      "endMs": 52425,
       "point": {
         "x": 968.3,
         "y": 893,
@@ -518,13 +518,13 @@
         "value": 19
       },
       "id": 17,
-      "durationMs": 2845
+      "durationMs": 2683
     },
     {
       "kind": "click",
       "label": "btn-fire",
-      "startMs": 55238,
-      "endMs": 55809,
+      "startMs": 54855,
+      "endMs": 55322,
       "point": {
         "x": 1211.7,
         "y": 883.5,
@@ -549,16 +549,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 52536
+        "glideStartMs": 52425
       },
       "id": 18,
-      "durationMs": 571
+      "durationMs": 467
     },
     {
       "kind": "screenshot",
       "label": "concrete-collapse",
-      "startMs": 66165,
-      "endMs": 66991,
+      "startMs": 65737,
+      "endMs": 66592,
       "data": {
         "slug": "concrete-collapse",
         "narrative": "Level 5 — Twin Concrete Stacks with live stress visualization showing detached slabs toppling.",
@@ -566,26 +566,26 @@
         "index": 2
       },
       "id": 19,
-      "durationMs": 826
+      "durationMs": 855
     },
     {
       "kind": "click",
       "label": "btn-stress",
-      "startMs": 69561,
-      "endMs": 70165,
+      "startMs": 69008,
+      "endMs": 69500,
       "point": {
-        "x": 56.2,
-        "y": 71,
-        "normX": 0.039,
-        "normY": 0.071
+        "x": 1023.9,
+        "y": 35,
+        "normX": 0.7111,
+        "normY": 0.035
       },
       "box": {
-        "x": 25,
-        "y": 55,
+        "x": 992.7,
+        "y": 19,
         "width": 62.5,
         "height": 32,
-        "normX": 0.0174,
-        "normY": 0.055,
+        "normX": 0.6894,
+        "normY": 0.019,
         "normWidth": 0.0434,
         "normHeight": 0.032
       },
@@ -597,16 +597,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 66991
+        "glideStartMs": 66593
       },
       "id": 20,
-      "durationMs": 604
+      "durationMs": 492
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 70165,
-      "endMs": 78645,
+      "startMs": 69500,
+      "endMs": 77980,
       "durationMs": 8480,
       "data": {
         "cueIndex": 4,
@@ -619,21 +619,21 @@
     {
       "kind": "select",
       "label": "level-select",
-      "startMs": 70166,
-      "endMs": 73328,
+      "startMs": 69500,
+      "endMs": 72346,
       "point": {
-        "x": 272.3,
-        "y": 33,
-        "normX": 0.1891,
-        "normY": 0.033
+        "x": 122,
+        "y": 35,
+        "normX": 0.0847,
+        "normY": 0.035
       },
       "box": {
-        "x": 175.3,
-        "y": 19.5,
+        "x": 25,
+        "y": 21.5,
         "width": 194,
         "height": 27,
-        "normX": 0.1217,
-        "normY": 0.0195,
+        "normX": 0.0174,
+        "normY": 0.0215,
         "normWidth": 0.1347,
         "normHeight": 0.027
       },
@@ -648,13 +648,13 @@
         "value": "11"
       },
       "id": 22,
-      "durationMs": 3162
+      "durationMs": 2846
     },
     {
       "kind": "click",
       "label": "DRILL",
-      "startMs": 84644,
-      "endMs": 85382,
+      "startMs": 79650,
+      "endMs": 80359,
       "point": {
         "x": 55.3,
         "y": 933,
@@ -678,16 +678,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 81586
+        "glideStartMs": 76906
       },
       "id": 23,
-      "durationMs": 738
+      "durationMs": 709
     },
     {
       "kind": "range",
       "label": "aim-pitch",
-      "startMs": 85401,
-      "endMs": 88747,
+      "startMs": 80370,
+      "endMs": 83427,
       "point": {
         "x": 212.1,
         "y": 893,
@@ -712,13 +712,13 @@
         "value": 30
       },
       "id": 24,
-      "durationMs": 3346
+      "durationMs": 3057
     },
     {
       "kind": "range",
       "label": "aim-yaw",
-      "startMs": 88747,
-      "endMs": 92040,
+      "startMs": 83427,
+      "endMs": 86535,
       "point": {
         "x": 590.2,
         "y": 893,
@@ -743,13 +743,13 @@
         "value": 0
       },
       "id": 25,
-      "durationMs": 3293
+      "durationMs": 3108
     },
     {
       "kind": "range",
       "label": "aim-power",
-      "startMs": 92040,
-      "endMs": 95348,
+      "startMs": 86535,
+      "endMs": 89658,
       "point": {
         "x": 968.3,
         "y": 893,
@@ -774,13 +774,13 @@
         "value": 21
       },
       "id": 26,
-      "durationMs": 3308
+      "durationMs": 3123
     },
     {
       "kind": "click",
       "label": "btn-fire",
-      "startMs": 98394,
-      "endMs": 98934,
+      "startMs": 92540,
+      "endMs": 93096,
       "point": {
         "x": 1211.7,
         "y": 883.5,
@@ -805,16 +805,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 95348
+        "glideStartMs": 89658
       },
       "id": 27,
-      "durationMs": 540
+      "durationMs": 556
     },
     {
       "kind": "screenshot",
       "label": "grand-acme-fortress",
-      "startMs": 103248,
-      "endMs": 104389,
+      "startMs": 97722,
+      "endMs": 98749,
       "data": {
         "slug": "grand-acme-fortress",
         "narrative": "Level 12 — Grand Acme Fortress under headwind conditions after a wind-compensated Bunker Drill strike.",
@@ -822,13 +822,13 @@
         "index": 3
       },
       "id": 28,
-      "durationMs": 1141
+      "durationMs": 1027
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 104389,
-      "endMs": 113669,
+      "startMs": 98749,
+      "endMs": 108029,
       "durationMs": 9280,
       "data": {
         "cueIndex": 5,
@@ -841,8 +841,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Angry Cannons · 3D Voxel Artillery",
-      "startMs": 114138,
-      "endMs": 118015,
+      "startMs": 108496,
+      "endMs": 112398,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -870,7 +870,7 @@
         }
       },
       "id": 30,
-      "durationMs": 3877
+      "durationMs": 3902
     }
   ]
 }

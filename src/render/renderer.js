@@ -27,13 +27,29 @@ export class Renderer {
     this.scene = new THREE.Scene();
     this.scene.fog = new THREE.FogExp2(0x1b1e2b, 0.0085);
 
-    this.camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.25, 260);
+    this.perspCamera = new THREE.PerspectiveCamera(46, 16 / 9, 0.25, 260);
+    this.orthoCamera = new THREE.OrthographicCamera(-24, 24, 14, -14, 0.1, 200);
+    this.camera = this.perspCamera;
+    this.classicMode = false;
+    this._orthoFrustumHeight = 26;
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.maxPolarAngle = Math.PI * 0.485;
     this.controls.minDistance = 8;
     this.controls.maxDistance = 95;
+
+    // WebGL context loss resilience
+    this.contextLost = false;
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this.contextLost = true;
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.contextLost = false;
+      this.voxelMesh.lastVersion = -1;
+      this.resize();
+    });
 
     // Lighting
     this.hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.95);
@@ -102,15 +118,54 @@ export class Renderer {
     const parent = this.canvas.parentElement;
     const w = parent ? parent.clientWidth : window.innerWidth;
     const h = parent ? parent.clientHeight : window.innerHeight;
+    const aspect = w / Math.max(1, h);
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / Math.max(1, h);
-    this.camera.updateProjectionMatrix();
+
+    this.perspCamera.aspect = aspect;
+    this.perspCamera.updateProjectionMatrix();
+
+    // Keep entire classic 2D range framed regardless of portrait or landscape aspect ratio
+    const halfH = Math.max(this._orthoFrustumHeight * 0.5, (this._orthoMinWidth || 48) / Math.max(0.5, 2 * aspect));
+    const halfW = halfH * aspect;
+    this.orthoCamera.left = -halfW;
+    this.orthoCamera.right = halfW;
+    this.orthoCamera.top = halfH;
+    this.orthoCamera.bottom = -halfH;
+    this.orthoCamera.updateProjectionMatrix();
+  }
+
+  setClassicMode(enabled) {
+    const next = Boolean(enabled);
+    this.classicMode = next;
+    this.camera = next ? this.orthoCamera : this.perspCamera;
+    this.controls.object = this.camera;
+    this.controls.enableRotate = !next;
+    this.controls.enableZoom = true;
+    this.controls.enablePan = true;
+    if (next) {
+      this.controls.minZoom = 0.7;
+      this.controls.maxZoom = 2.4;
+      this.orthoCamera.zoom = 1;
+      this.orthoCamera.updateProjectionMatrix();
+    }
+    this.resize();
   }
 
   frameLevel(level) {
     const [w, h, d] = level.size;
-    this._defaultTarget.set(w * 0.48, Math.min(8, h * 0.32), d * 0.5);
-    this._defaultCamPos.set(w * 0.36, Math.max(15, h * 0.78), d + Math.max(20, w * 0.46));
+    const isClassic = Boolean(level.classic || d === 1);
+    this.setClassicMode(isClassic);
+    if (isClassic) {
+      this._orthoFrustumHeight = Math.max(24, h + 6);
+      this._orthoMinWidth = Math.max(46, w + 4);
+      this._defaultTarget.set(w * 0.48, Math.max(8, h * 0.4), 0.5);
+      this._defaultCamPos.set(w * 0.48, Math.max(8, h * 0.4), 48);
+      this.orthoCamera.zoom = 1;
+      this.resize();
+    } else {
+      this._defaultTarget.set(w * 0.48, Math.min(8, h * 0.32), d * 0.5);
+      this._defaultCamPos.set(w * 0.36, Math.max(15, h * 0.78), d + Math.max(20, w * 0.46));
+    }
     this.camera.position.copy(this._defaultCamPos);
     this.controls.target.copy(this._defaultTarget);
     this.controls.update();
@@ -119,6 +174,10 @@ export class Renderer {
   }
 
   resetCamera() {
+    if (this.classicMode) {
+      this.orthoCamera.zoom = 1;
+      this.orthoCamera.updateProjectionMatrix();
+    }
     this.camera.position.copy(this._defaultCamPos);
     this.controls.target.copy(this._defaultTarget);
     this.controls.update();
@@ -196,6 +255,7 @@ export class Renderer {
   }
 
   render(sim, palette, dt, time) {
+    if (this.contextLost) return;
     // 1. Apply living ThemeCAD palette to Three.js scene
     this.sceneTheme.apply(palette);
     this.projMat.color.copy(this.sceneTheme.colors.projectile);
@@ -256,7 +316,7 @@ export class Renderer {
 
     // 5. Update particle effects & optional follow-cam
     this.effects.update(dt);
-    if (this.followCam && !this.editorMode && sim.projectiles.length > 0) {
+    if (this.followCam && !this.editorMode && !this.classicMode && !this.effects.reducedMotion && sim.projectiles.length > 0) {
       const lead = sim.projectiles[0];
       const desired = new THREE.Vector3(lead.pos.x, Math.max(4, lead.pos.y), lead.pos.z);
       this.controls.target.lerp(desired, Math.min(1, dt * 4.2));

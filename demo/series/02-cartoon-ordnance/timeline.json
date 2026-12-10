@@ -3,8 +3,8 @@
   "slug": "02-cartoon-ordnance",
   "title": "Episode 2 — Cartoon Ordnance & Mid-Air Specials",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-08T17:08:45.886Z",
-  "clockOriginEpochMs": 1796749636104,
+  "generatedAt": "2026-12-10T18:58:36.607Z",
+  "clockOriginEpochMs": 1796929019606,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 83720,
-    "rawVideoDurationMs": 83200
+    "durationMs": 89600,
+    "rawVideoDurationMs": 89080
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2521,
-      "durationMs": 2512,
+      "startMs": 3,
+      "endMs": 2511,
+      "durationMs": 2508,
       "label": "Cartoon Ordnance & Mid-Air Specials"
     },
     "gameplay": {
-      "startMs": 2521,
-      "endMs": 78824,
-      "durationMs": 76303,
+      "startMs": 2511,
+      "endMs": 84274,
+      "durationMs": 81763,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 78824,
-      "endMs": 82708,
-      "durationMs": 3884,
+      "startMs": 84274,
+      "endMs": 88160,
+      "durationMs": 3886,
       "label": "Explore Angry Cannons · 3D Voxel Artillery"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Cluster Shot, Cartoon Anvil, and Bunker Drill specials",
         "status": "passed",
         "startMs": 0,
-        "endMs": 82710,
-        "durationMs": 82816
+        "endMs": 88161,
+        "durationMs": 88238
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Cartoon Ordnance & Mid-Air Specials",
-      "startMs": 9,
-      "endMs": 2521,
+      "startMs": 3,
+      "endMs": 2511,
       "box": {
-        "x": 168.4,
-        "y": 303.3,
-        "width": 1103.2,
-        "height": 429.4,
-        "normX": 0.1169,
-        "normY": 0.3033,
-        "normWidth": 0.7661,
-        "normHeight": 0.4294
+        "x": 165.1,
+        "y": 295,
+        "width": 1109.7,
+        "height": 432,
+        "normX": 0.1147,
+        "normY": 0.295,
+        "normWidth": 0.7706,
+        "normHeight": 0.432
       },
       "data": {
         "badge": "Episode 2",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2512
+      "durationMs": 2508
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4454,
-      "endMs": 12054,
+      "startMs": 4019,
+      "endMs": 11619,
       "durationMs": 7600,
       "data": {
         "cueIndex": 1,
@@ -93,20 +93,20 @@
     {
       "kind": "select",
       "label": "level-select",
-      "startMs": 4454,
-      "endMs": 7577,
+      "startMs": 4019,
+      "endMs": 7228,
       "point": {
-        "x": 272.3,
+        "x": 122,
         "y": 35,
-        "normX": 0.1891,
+        "normX": 0.0847,
         "normY": 0.035
       },
       "box": {
-        "x": 175.3,
+        "x": 25,
         "y": 21.5,
         "width": 194,
         "height": 27,
-        "normX": 0.1217,
+        "normX": 0.0174,
         "normY": 0.0215,
         "normWidth": 0.1347,
         "normHeight": 0.027
@@ -122,13 +122,13 @@
         "value": "3"
       },
       "id": 3,
-      "durationMs": 3123
+      "durationMs": 3209
     },
     {
       "kind": "screenshot",
       "label": "timber-trestle",
-      "startMs": 14793,
-      "endMs": 15783,
+      "startMs": 14642,
+      "endMs": 15695,
       "data": {
         "slug": "timber-trestle",
         "narrative": "Level 4 — Timber Trestle with a multi-span wooden bridge and four bullseye targets.",
@@ -136,13 +136,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 990
+      "durationMs": 1053
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15783,
-      "endMs": 23623,
+      "startMs": 15695,
+      "endMs": 23535,
       "durationMs": 7840,
       "data": {
         "cueIndex": 2,
@@ -155,8 +155,8 @@
     {
       "kind": "click",
       "label": "SPLIT",
-      "startMs": 18048,
-      "endMs": 18606,
+      "startMs": 18362,
+      "endMs": 18975,
       "point": {
         "x": 118.8,
         "y": 933,
@@ -180,16 +180,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15792
+        "glideStartMs": 15706
       },
       "id": 6,
-      "durationMs": 558
+      "durationMs": 613
     },
     {
       "kind": "range",
       "label": "aim-pitch",
-      "startMs": 18619,
-      "endMs": 21324,
+      "startMs": 18994,
+      "endMs": 21931,
       "point": {
         "x": 212.1,
         "y": 893,
@@ -214,13 +214,13 @@
         "value": 50
       },
       "id": 7,
-      "durationMs": 2705
+      "durationMs": 2937
     },
     {
       "kind": "range",
       "label": "aim-yaw",
-      "startMs": 21324,
-      "endMs": 23868,
+      "startMs": 21931,
+      "endMs": 24740,
       "point": {
         "x": 590.2,
         "y": 893,
@@ -245,13 +245,13 @@
         "value": 0
       },
       "id": 8,
-      "durationMs": 2544
+      "durationMs": 2809
     },
     {
       "kind": "range",
       "label": "aim-power",
-      "startMs": 23868,
-      "endMs": 26399,
+      "startMs": 24740,
+      "endMs": 27714,
       "point": {
         "x": 968.3,
         "y": 893,
@@ -276,13 +276,13 @@
         "value": 23
       },
       "id": 9,
-      "durationMs": 2531
+      "durationMs": 2974
     },
     {
       "kind": "click",
       "label": "btn-fire",
-      "startMs": 28736,
-      "endMs": 29045,
+      "startMs": 30444,
+      "endMs": 30829,
       "point": {
         "x": 1211.7,
         "y": 883.5,
@@ -307,27 +307,27 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26400
+        "glideStartMs": 27715
       },
       "id": 10,
-      "durationMs": 309
+      "durationMs": 385
     },
     {
       "kind": "key",
       "label": "Space",
-      "startMs": 30997,
-      "endMs": 31163,
+      "startMs": 32940,
+      "endMs": 33239,
       "data": {
         "key": "Space"
       },
       "id": 11,
-      "durationMs": 166
+      "durationMs": 299
     },
     {
       "kind": "screenshot",
       "label": "cluster-split",
-      "startMs": 35248,
-      "endMs": 35991,
+      "startMs": 37340,
+      "endMs": 38260,
       "data": {
         "slug": "cluster-split",
         "narrative": "Cluster Shot splits mid-flight into four spread mini-cannonballs across the timber bridge.",
@@ -335,13 +335,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 743
+      "durationMs": 920
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 35997,
-      "endMs": 43357,
+      "startMs": 38265,
+      "endMs": 45625,
       "durationMs": 7360,
       "data": {
         "cueIndex": 3,
@@ -354,8 +354,8 @@
     {
       "kind": "click",
       "label": "ANVIL",
-      "startMs": 38004,
-      "endMs": 38573,
+      "startMs": 40441,
+      "endMs": 40922,
       "point": {
         "x": 56.4,
         "y": 933,
@@ -379,16 +379,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36008
+        "glideStartMs": 38275
       },
       "id": 14,
-      "durationMs": 569
+      "durationMs": 481
     },
     {
       "kind": "range",
       "label": "aim-pitch",
-      "startMs": 38584,
-      "endMs": 40951,
+      "startMs": 40937,
+      "endMs": 43290,
       "point": {
         "x": 212.1,
         "y": 893,
@@ -413,13 +413,13 @@
         "value": 58
       },
       "id": 15,
-      "durationMs": 2367
+      "durationMs": 2353
     },
     {
       "kind": "range",
       "label": "aim-yaw",
-      "startMs": 40951,
-      "endMs": 43243,
+      "startMs": 43290,
+      "endMs": 45672,
       "point": {
         "x": 590.2,
         "y": 893,
@@ -444,13 +444,13 @@
         "value": 0
       },
       "id": 16,
-      "durationMs": 2292
+      "durationMs": 2382
     },
     {
       "kind": "range",
       "label": "aim-power",
-      "startMs": 43243,
-      "endMs": 45560,
+      "startMs": 45672,
+      "endMs": 48119,
       "point": {
         "x": 968.3,
         "y": 893,
@@ -475,13 +475,13 @@
         "value": 24
       },
       "id": 17,
-      "durationMs": 2317
+      "durationMs": 2447
     },
     {
       "kind": "click",
       "label": "btn-fire",
-      "startMs": 47597,
-      "endMs": 48033,
+      "startMs": 50311,
+      "endMs": 50745,
       "point": {
         "x": 1211.7,
         "y": 883.5,
@@ -506,41 +506,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45561
+        "glideStartMs": 48119
       },
       "id": 18,
-      "durationMs": 436
-    },
-    {
-      "kind": "key",
-      "label": "Space",
-      "startMs": 50991,
-      "endMs": 51126,
-      "data": {
-        "key": "Space"
-      },
-      "id": 19,
-      "durationMs": 135
+      "durationMs": 434
     },
     {
       "kind": "screenshot",
       "label": "anvil-slam",
-      "startMs": 52302,
-      "endMs": 52863,
+      "startMs": 56557,
+      "endMs": 57347,
       "data": {
         "slug": "anvil-slam",
         "narrative": "The Cartoon Anvil halts horizontal velocity above the target and slams straight down through the deck.",
         "imageRelPath": "screenshots/03-anvil-slam.png",
         "index": 3
       },
-      "id": 20,
-      "durationMs": 561
+      "id": 19,
+      "durationMs": 790
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 52863,
-      "endMs": 60303,
+      "startMs": 57347,
+      "endMs": 64787,
       "durationMs": 7440,
       "data": {
         "cueIndex": 4,
@@ -548,26 +537,26 @@
         "mode": "speakDuring",
         "provider": "elevenlabs"
       },
-      "id": 21
+      "id": 20
     },
     {
       "kind": "select",
       "label": "level-select",
-      "startMs": 52863,
-      "endMs": 55390,
+      "startMs": 57347,
+      "endMs": 59886,
       "point": {
-        "x": 272.3,
-        "y": 33,
-        "normX": 0.1891,
-        "normY": 0.033
+        "x": 122,
+        "y": 35,
+        "normX": 0.0847,
+        "normY": 0.035
       },
       "box": {
-        "x": 175.3,
-        "y": 19.5,
+        "x": 25,
+        "y": 21.5,
         "width": 194,
         "height": 27,
-        "normX": 0.1217,
-        "normY": 0.0195,
+        "normX": 0.0174,
+        "normY": 0.0215,
         "normWidth": 0.1347,
         "normHeight": 0.027
       },
@@ -581,14 +570,14 @@
       "data": {
         "value": "7"
       },
-      "id": 22,
-      "durationMs": 2527
+      "id": 21,
+      "durationMs": 2539
     },
     {
       "kind": "click",
       "label": "DRILL",
-      "startMs": 57607,
-      "endMs": 58096,
+      "startMs": 62281,
+      "endMs": 62827,
       "point": {
         "x": 55.3,
         "y": 933,
@@ -612,16 +601,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 55398
+        "glideStartMs": 59896
       },
-      "id": 23,
-      "durationMs": 489
+      "id": 22,
+      "durationMs": 546
     },
     {
       "kind": "range",
       "label": "aim-pitch",
-      "startMs": 58104,
-      "endMs": 60557,
+      "startMs": 62836,
+      "endMs": 65449,
       "point": {
         "x": 212.1,
         "y": 893,
@@ -645,14 +634,14 @@
       "data": {
         "value": 22
       },
-      "id": 24,
-      "durationMs": 2453
+      "id": 23,
+      "durationMs": 2613
     },
     {
       "kind": "range",
       "label": "aim-yaw",
-      "startMs": 60557,
-      "endMs": 63023,
+      "startMs": 65449,
+      "endMs": 67920,
       "point": {
         "x": 590.2,
         "y": 893,
@@ -676,14 +665,14 @@
       "data": {
         "value": 0
       },
-      "id": 25,
-      "durationMs": 2466
+      "id": 24,
+      "durationMs": 2471
     },
     {
       "kind": "range",
       "label": "aim-power",
-      "startMs": 63023,
-      "endMs": 65584,
+      "startMs": 67920,
+      "endMs": 70546,
       "point": {
         "x": 968.3,
         "y": 893,
@@ -707,14 +696,14 @@
       "data": {
         "value": 37
       },
-      "id": 26,
-      "durationMs": 2561
+      "id": 25,
+      "durationMs": 2626
     },
     {
       "kind": "click",
       "label": "btn-fire",
-      "startMs": 67901,
-      "endMs": 68283,
+      "startMs": 72955,
+      "endMs": 73371,
       "point": {
         "x": 1211.7,
         "y": 883.5,
@@ -739,30 +728,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 65584
+        "glideStartMs": 70546
       },
-      "id": 27,
-      "durationMs": 382
+      "id": 26,
+      "durationMs": 416
     },
     {
       "kind": "screenshot",
       "label": "bunker-drill",
-      "startMs": 70005,
-      "endMs": 70753,
+      "startMs": 75355,
+      "endMs": 76205,
       "data": {
         "slug": "bunker-drill",
         "narrative": "Level 8 — Steel Viaduct pierced by a high-velocity Bunker Drill shell.",
         "imageRelPath": "screenshots/04-bunker-drill.png",
         "index": 4
       },
-      "id": 28,
-      "durationMs": 748
+      "id": 27,
+      "durationMs": 850
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 70753,
-      "endMs": 78353,
+      "startMs": 76205,
+      "endMs": 83805,
       "durationMs": 7600,
       "data": {
         "cueIndex": 5,
@@ -770,13 +759,13 @@
         "mode": "say",
         "provider": "elevenlabs"
       },
-      "id": 29
+      "id": 28
     },
     {
       "kind": "splash_outro",
       "label": "Explore Angry Cannons · 3D Voxel Artillery",
-      "startMs": 78824,
-      "endMs": 82708,
+      "startMs": 84274,
+      "endMs": 88160,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -803,8 +792,8 @@
           "normHeight": 0.2788
         }
       },
-      "id": 30,
-      "durationMs": 3884
+      "id": 29,
+      "durationMs": 3886
     }
   ]
 }

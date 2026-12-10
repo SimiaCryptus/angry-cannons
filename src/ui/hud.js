@@ -11,7 +11,9 @@ export class HudController {
     this.cb = callbacks;
     this.el = {
       levelSelect: document.getElementById('level-select'),
+      classicBadge: document.getElementById('hud-classic-badge'),
       score: document.getElementById('hud-score'),
+      best: document.getElementById('hud-best'),
       combo: document.getElementById('hud-combo'),
       targets: document.getElementById('hud-targets'),
       wind: document.getElementById('hud-wind'),
@@ -25,18 +27,38 @@ export class HudController {
       fireBtn: document.getElementById('btn-fire'),
       specialBtn: document.getElementById('btn-special'),
       resetBtn: document.getElementById('btn-reset'),
+      pauseBtn: document.getElementById('btn-pause'),
+      classicBtn: document.getElementById('btn-classic-mode'),
       camBtn: document.getElementById('btn-cam'),
       stressBtn: document.getElementById('btn-stress'),
       editorBtn: document.getElementById('btn-editor'),
       shareBtn: document.getElementById('btn-share'),
       muteBtn: document.getElementById('btn-mute'),
       synthBtn: document.getElementById('btn-synth'),
+      helpBtn: document.getElementById('btn-help'),
       audioDrawer: document.getElementById('audio-drawer'),
       themeList: document.getElementById('theme-picker'),
       lockTheme: document.getElementById('lock-theme'),
+      welcomeOverlay: document.getElementById('welcome-overlay'),
+      welcomePlay: document.getElementById('btn-welcome-play'),
+      welcomeHelp: document.getElementById('btn-welcome-help'),
+      welcomeModeSig: document.getElementById('btn-mode-signature'),
+      welcomeModeClassic: document.getElementById('btn-mode-classic'),
+      welcomeModeDesc: document.getElementById('welcome-mode-desc'),
+      welcomeBest: document.getElementById('welcome-best'),
+      pauseOverlay: document.getElementById('pause-overlay'),
+      pauseSummary: document.getElementById('pause-summary'),
+      pauseResume: document.getElementById('btn-pause-resume'),
+      pauseRestart: document.getElementById('btn-pause-restart'),
+      pauseToggleClassic: document.getElementById('btn-pause-toggle-classic'),
+      pauseHelp: document.getElementById('btn-pause-help'),
+      pauseMenu: document.getElementById('btn-pause-menu'),
+      helpOverlay: document.getElementById('help-overlay'),
+      helpClose: document.getElementById('btn-help-close'),
       overlay: document.getElementById('result-overlay'),
       overlayTitle: document.getElementById('result-title'),
       overlayDesc: document.getElementById('result-desc'),
+      overlayBest: document.getElementById('result-best'),
       overlayStars: document.getElementById('result-stars'),
       overlayNext: document.getElementById('btn-next-level'),
       overlayRetry: document.getElementById('btn-retry-level'),
@@ -45,6 +67,7 @@ export class HudController {
     };
 
     this._toastTimer = null;
+    this._resultHandled = false;
     this._populateCampaign();
     this._bindEvents();
   }
@@ -103,6 +126,8 @@ export class HudController {
     this.el.fireBtn?.addEventListener('click', () => this.cb.onFire());
     this.el.specialBtn?.addEventListener('click', () => this.cb.onSpecial());
     this.el.resetBtn?.addEventListener('click', () => this.cb.onReset());
+    this.el.pauseBtn?.addEventListener('click', () => this.cb.onTogglePause?.());
+    this.el.classicBtn?.addEventListener('click', () => this.cb.onToggleClassic?.());
     this.el.camBtn?.addEventListener('click', () => this.cb.onResetCam());
     this.el.stressBtn?.addEventListener('click', () => this.cb.onToggleStress());
     this.el.editorBtn?.addEventListener('click', () => this.cb.onToggleEditor());
@@ -111,9 +136,39 @@ export class HudController {
     this.el.synthBtn?.addEventListener('click', () => {
       this.el.audioDrawer?.classList.toggle('open');
     });
+    this.el.helpBtn?.addEventListener('click', () => this.cb.onToggleHelp?.());
     this.el.lockTheme?.addEventListener('change', (e) => {
       this.cb.onToggleLockTheme(e.target.checked);
     });
+
+    // Welcome overlay controls
+    this.el.welcomePlay?.addEventListener('click', () => this.cb.onStartPlay?.());
+    this.el.welcomeHelp?.addEventListener('click', () => this.cb.onToggleHelp?.(true));
+    this.el.welcomeModeSig?.addEventListener('click', () => this.cb.onSetClassic?.(false));
+    this.el.welcomeModeClassic?.addEventListener('click', () => this.cb.onSetClassic?.(true));
+
+    // Pause overlay controls
+    this.el.pauseResume?.addEventListener('click', () => this.cb.onTogglePause?.(false));
+    this.el.pauseRestart?.addEventListener('click', () => {
+      this.cb.onTogglePause?.(false);
+      this.cb.onReset();
+    });
+    this.el.pauseToggleClassic?.addEventListener('click', () => {
+      this.cb.onToggleClassic?.();
+      this.cb.onTogglePause?.(false);
+    });
+    this.el.pauseHelp?.addEventListener('click', () => this.cb.onToggleHelp?.(true));
+    this.el.pauseMenu?.addEventListener('click', () => this.cb.onOpenWelcome?.());
+    this.el.pauseOverlay?.addEventListener('click', (e) => {
+      if (e.target === this.el.pauseOverlay) this.cb.onTogglePause?.(false);
+    });
+
+    // Help overlay controls
+    this.el.helpClose?.addEventListener('click', () => this.cb.onToggleHelp?.(false));
+    this.el.helpOverlay?.addEventListener('click', (e) => {
+      if (e.target === this.el.helpOverlay) this.cb.onToggleHelp?.(false);
+    });
+
     this.el.overlayNext?.addEventListener('click', () => this.cb.onNextLevel());
     this.el.overlayRetry?.addEventListener('click', () => this.cb.onReset());
   }
@@ -128,7 +183,95 @@ export class HudController {
     }, duration);
   }
 
+  syncClassicMode(isClassic, bestInfo = null) {
+    document.body.classList.toggle('classic-mode', isClassic);
+    if (this.el.classicBadge) {
+      this.el.classicBadge.hidden = !isClassic;
+    }
+    if (this.el.classicBtn) {
+      this.el.classicBtn.dataset.classic = isClassic ? 'true' : 'false';
+      this.el.classicBtn.setAttribute('aria-pressed', isClassic ? 'true' : 'false');
+      this.el.classicBtn.classList.toggle('btn-accent', isClassic);
+      this.el.classicBtn.textContent = isClassic ? 'Classic 2D' : '3D Mode';
+    }
+    if (this.el.welcomeModeSig && this.el.welcomeModeClassic) {
+      this.el.welcomeModeSig.classList.toggle('active', !isClassic);
+      this.el.welcomeModeSig.setAttribute('aria-pressed', !isClassic ? 'true' : 'false');
+      this.el.welcomeModeClassic.classList.toggle('active', isClassic);
+      this.el.welcomeModeClassic.setAttribute('aria-pressed', isClassic ? 'true' : 'false');
+    }
+    if (this.el.welcomeModeDesc) {
+      this.el.welcomeModeDesc.textContent = isClassic
+        ? 'Flat depth=1 side-view artillery, locked orthographic camera, and iron cannonballs only.'
+        : '3D fortresses, lateral yaw aiming, and trick cannonballs (Split, Anvil, Drill, Boing).';
+    }
+    if (this.el.pauseToggleClassic) {
+      this.el.pauseToggleClassic.textContent = isClassic ? 'Switch to Signature 3D' : 'Switch to Classic 2D';
+    }
+    this.syncBestScore(bestInfo, isClassic);
+  }
+
+  syncBestScore(bestInfo, isClassic = false) {
+    const bestScore = bestInfo?.score || 0;
+    if (this.el.best) {
+      this.el.best.textContent = bestScore > 0 ? String(bestScore) : '—';
+    }
+    if (this.el.welcomeBest) {
+      const label = isClassic ? 'Classic 2D' : 'Signature 3D';
+      this.el.welcomeBest.textContent =
+        bestScore > 0 ? `${label} Best: ${bestScore} (${'★'.repeat(bestInfo.stars || 0)})` : '';
+    }
+  }
+
+  setWelcomeOpen(open) {
+    if (!this.el.welcomeOverlay) return;
+    this.el.welcomeOverlay.classList.toggle('open', open);
+    if (open) {
+      setTimeout(() => this.el.welcomePlay?.focus(), 0);
+    }
+  }
+
+  setPauseOpen(open, summaryText = '') {
+    if (!this.el.pauseOverlay) return;
+    this.el.pauseOverlay.classList.toggle('open', open);
+    if (this.el.pauseSummary && summaryText) {
+      this.el.pauseSummary.textContent = summaryText;
+    }
+    if (open) {
+      setTimeout(() => this.el.pauseResume?.focus(), 0);
+    }
+  }
+
+  setHelpOpen(open) {
+    if (!this.el.helpOverlay) return;
+    this.el.helpOverlay.classList.toggle('open', open);
+    if (open) {
+      setTimeout(() => this.el.helpClose?.focus(), 0);
+    }
+  }
+
+  isWelcomeOpen() {
+    return Boolean(this.el.welcomeOverlay?.classList.contains('open'));
+  }
+
+  isPauseOpen() {
+    return Boolean(this.el.pauseOverlay?.classList.contains('open'));
+  }
+
+  isHelpOpen() {
+    return Boolean(this.el.helpOverlay?.classList.contains('open'));
+  }
+
+  isAudioDrawerOpen() {
+    return Boolean(this.el.audioDrawer?.classList.contains('open'));
+  }
+
+  closeAudioDrawer() {
+    this.el.audioDrawer?.classList.remove('open');
+  }
+
   syncLevelMeta(level) {
+    this._resultHandled = false;
     if (this.el.briefing) {
       this.el.briefing.textContent = level.description || level.name;
     }
@@ -198,19 +341,29 @@ export class HudController {
     }
 
     // Win / Loss overlay
-    if (sim.status !== 'playing' && this.el.overlay && !this.el.overlay.classList.contains('open')) {
+    if (sim.status !== 'playing' && this.el.overlay && !this._resultHandled) {
+      this._resultHandled = true;
       this.el.overlay.classList.add('open');
       if (sim.status === 'won') {
         const stars = sim.getStars();
-        this.el.overlayTitle.textContent = 'Range Cleared!';
+        const bestRes = this.cb.onRecordWin ? this.cb.onRecordWin(sim.score, stars) : null;
+        this.el.overlayTitle.textContent = bestRes?.isNewBest ? 'New Best! Range Cleared!' : 'Range Cleared!';
         this.el.overlayStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
         this.el.overlayDesc.textContent = `Final Score: ${sim.score} (${sim.shotsFired} shot${sim.shotsFired === 1 ? '' : 's'} fired)`;
+        if (this.el.overlayBest) {
+          this.el.overlayBest.textContent = bestRes?.best?.score
+            ? `${sim.classicMode ? 'Classic 2D' : 'Signature 3D'} Best: ${bestRes.best.score}`
+            : '';
+        }
         this.el.overlayNext.style.display = 'inline-flex';
+        setTimeout(() => this.el.overlayNext?.focus(), 0);
       } else {
         this.el.overlayTitle.textContent = 'Out of Cannonballs!';
         this.el.overlayStars.textContent = '☆☆☆';
-        this.el.overlayDesc.textContent = `${sim.getRemainingTargets()} bullseye target(s) still standing. Adjust your arc or try a different shell!`;
+        this.el.overlayDesc.textContent = `${sim.getRemainingTargets()} bullseye target(s) still standing. Adjust your arc or try a different shot!`;
+        if (this.el.overlayBest) this.el.overlayBest.textContent = '';
         this.el.overlayNext.style.display = 'none';
+        setTimeout(() => this.el.overlayRetry?.focus(), 0);
       }
     }
   }
