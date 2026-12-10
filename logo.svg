@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ac-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192138" />
+      <stop offset="62%" stop-color="#2e2547" />
+      <stop offset="100%" stop-color="#121826" />
+    </linearGradient>
+    <linearGradient id="ac-barrel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d7094" />
+      <stop offset="45%" stop-color="#2c374f" />
+      <stop offset="100%" stop-color="#182032" />
+    </linearGradient>
+    <linearGradient id="ac-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe066" />
+      <stop offset="55%" stop-color="#f0b429" />
+      <stop offset="100%" stop-color="#b87314" />
+    </linearGradient>
+    <linearGradient id="ac-blast" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff4b8" />
+      <stop offset="45%" stop-color="#ff9f1c" />
+      <stop offset="100%" stop-color="#f94144" />
+    </linearGradient>
+    <linearGradient id="ac-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c704b" />
+      <stop offset="100%" stop-color="#223e2c" />
+    </linearGradient>
+    <clipPath id="ac-clip">
+      <rect x="16" y="16" width="480" height="480" rx="108" />
+    </clipPath>
+  </defs>
+
+  <!-- Rounded-square badge backdrop -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#ac-sky)" />
+
+  <g clip-path="url(#ac-clip)">
+    <!-- Subtle warm sunset horizon glow -->
+    <ellipse cx="280" cy="400" rx="280" ry="130" fill="#ff7b54" fill-opacity="0.14" />
+
+    <!-- Ground terrain -->
+    <path d="M 16 392 Q 160 374 288 392 T 496 382 L 496 496 L 16 496 Z" fill="url(#ac-ground)" />
+    <path d="M 16 392 Q 160 374 288 392 T 496 382" fill="none" stroke="#56d364" stroke-opacity="0.48" stroke-width="5" />
+
+    <!-- Dashed parabolic shell trajectory -->
+    <path d="M 232 232 Q 282 104 366 158" fill="none" stroke="#ffe066" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 16" stroke-opacity="0.9" />
+
+    <!-- Flying Cannonball at apex of arc -->
+    <g transform="translate(286 126)">
+      <circle cx="0" cy="0" r="24" fill="#1e2738" stroke="#58a6ff" stroke-width="5" />
+      <circle cx="-7" cy="-7" r="7" fill="#b8e0ff" fill-opacity="0.9" />
+    </g>
+
+    <!-- Flying blasted voxel debris clear of the target -->
+    <g stroke="#141926" stroke-width="4" stroke-linejoin="round">
+      <rect x="424" y="114" width="28" height="28" rx="5" fill="#d98a3c" transform="rotate(26 438 128)" />
+      <rect x="444" y="256" width="24" height="24" rx="4" fill="#8b9ab5" transform="rotate(-22 456 268)" />
+    </g>
+
+    <!-- Archery Bullseye Target mounted cleanly on wooden post atop fortress -->
+    <rect x="366" y="246" width="18" height="40" fill="#a85e24" stroke="#141926" stroke-width="5" />
+    <g transform="translate(375 204)">
+      <circle cx="0" cy="0" r="54" fill="#e63946" stroke="#141926" stroke-width="6" />
+      <circle cx="0" cy="0" r="37" fill="#f6f8fa" />
+      <circle cx="0" cy="0" r="22" fill="#e63946" />
+      <circle cx="0" cy="0" r="10" fill="#ffe066" />
+    </g>
+
+    <!-- Voxel Fortress Stack on the right (with top bevel highlights for 3D voxel feel) -->
+    <g>
+      <!-- Bottom concrete/stone & TNT row -->
+      <rect x="296" y="336" width="52" height="52" rx="7" fill="#8b9ab5" stroke="#141926" stroke-width="5" />
+      <rect x="303" y="342" width="38" height="10" rx="3" fill="#ffffff" fill-opacity="0.28" />
+
+      <rect x="350" y="336" width="52" height="52" rx="7" fill="#e63946" stroke="#141926" stroke-width="5" />
+      <rect x="355" y="354" width="42" height="16" rx="2" fill="#ffe066" />
+
+      <rect x="404" y="336" width="52" height="52" rx="7" fill="#8b9ab5" stroke="#141926" stroke-width="5" />
+      <rect x="411" y="342" width="38" height="10" rx="3" fill="#ffffff" fill-opacity="0.28" />
+
+      <!-- Middle timber voxel row -->
+      <rect x="322" y="282" width="52" height="52" rx="7" fill="#d98a3c" stroke="#141926" stroke-width="5" />
+      <rect x="329" y="288" width="38" height="10" rx="3" fill="#ffe066" fill-opacity="0.32" />
+
+      <rect x="376" y="282" width="52" height="52" rx="7" fill="#c9762b" stroke="#141926" stroke-width="5" />
+      <rect x="383" y="288" width="38" height="10" rx="3" fill="#ffe066" fill-opacity="0.28" />
+    </g>
+
+    <!-- Cartoon Muzzle Blast Starburst -->
+    <polygon
+      points="222,250 248,206 252,236 290,222 262,252 284,276 248,266 238,292"
+      fill="url(#ac-blast)"
+      stroke="#141926"
+      stroke-width="4"
+      stroke-linejoin="round"
+    />
+
+    <!-- Chunky Looney-Tunes Cannon (left) -->
+    <g transform="translate(152 312)">
+      <!-- Angled barrel -->
+      <g transform="rotate(-32)">
+        <!-- Rear knob -->
+        <circle cx="-76" cy="0" r="15" fill="#2c374f" stroke="#141926" stroke-width="6" />
+        <!-- Tapered chunky barrel body -->
+        <path d="M -66 -35 L 66 -45 L 66 45 L -66 35 Z" fill="url(#ac-barrel)" stroke="#141926" stroke-width="7" stroke-linejoin="round" />
+        <!-- Top specular sheen on barrel -->
+        <path d="M -50 -22 L 46 -30 L 46 -14 L -50 -8 Z" fill="#ffffff" fill-opacity="0.24" />
+        <!-- Brass reinforcement band -->
+        <rect x="-24" y="-41" width="18" height="82" rx="6" fill="url(#ac-brass)" stroke="#141926" stroke-width="5" />
+        <!-- Flared brass muzzle lip -->
+        <rect x="54" y="-53" width="24" height="106" rx="10" fill="url(#ac-brass)" stroke="#141926" stroke-width="6" />
+      </g>
+
+      <!-- Wooden carriage base -->
+      <path d="M -52 30 L 56 30 L 42 72 L -64 72 Z" fill="#b86b28" stroke="#141926" stroke-width="6" stroke-linejoin="round" />
+
+      <!-- Chunky spoked wheel -->
+      <circle cx="-6" cy="52" r="45" fill="#c97b36" stroke="#141926" stroke-width="7" />
+      <circle cx="-6" cy="52" r="29" fill="#182032" stroke="#141926" stroke-width="4" />
+      <g stroke="#d98a3c" stroke-width="7" stroke-linecap="round">
+        <line x1="-6" y1="25" x2="-6" y2="79" />
+        <line x1="-33" y1="52" x2="21" y2="52" />
+        <line x1="-25" y1="33" x2="13" y2="71" />
+        <line x1="13" y1="33" x2="-25" y2="71" />
+      </g>
+      <circle cx="-6" cy="52" r="13" fill="url(#ac-brass)" stroke="#141926" stroke-width="5" />
+    </g>
+  </g>
+
+  <!-- Crisp rim border for dark/light card separation -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="none" stroke="#5a6a8f" stroke-opacity="0.78" stroke-width="4" />
+</svg>

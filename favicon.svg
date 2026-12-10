@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#182034" stroke="#5a6a8f" stroke-width="2" />
+  <!-- Bold Bullseye Target (upper-right) -->
+  <circle cx="46" cy="19" r="12.5" fill="#e63946" />
+  <circle cx="46" cy="19" r="8" fill="#f6f8fa" />
+  <circle cx="46" cy="19" r="3.8" fill="#ffe066" />
+  <!-- Crisp airborne blast/shell dot with clear separation -->
+  <circle cx="31" cy="27" r="4" fill="#ffbe0b" />
+  <!-- Chunky Angled Cannon Barrel (lower-left) -->
+  <g transform="translate(18 40) rotate(-36)">
+    <path d="M -11 -6.5 L 9 -8.5 L 9 8.5 L -11 6.5 Z" fill="#5d7094" />
+    <rect x="5" y="-10.5" width="5.5" height="21" rx="2.5" fill="#f0b429" />
+  </g>
+  <!-- Chunky Cannon Wheel -->
+  <circle cx="17" cy="48" r="8.5" fill="#d98a3c" stroke="#141926" stroke-width="2.5" />
+  <circle cx="17" cy="48" r="3" fill="#ffe066" />
+</svg>
