@@ -1,13 +1,22 @@
 {
-  "id": "angry-cannons",
-  "title": "Angry Cannons",
-  "category": "game",
-  "href": "index.html",
-  "readme": "README.md",
-  "video": "demo/demo.mp4",
-  "thumbnail": "logo.svg",
-  "section": "games",
-  "icon": "AC",
-  "launchLabel": "Play Angry Cannons",
-  "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link."
+    "id": "angry-cannons",
+    "title": "Angry Cannons",
+    "category": "game",
+    "href": "index.html",
+    "readme": "README.md",
+    "video": "demo/demo.mp4",
+    "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/01-cannon-basics/screenshots/03-first-impact.png",
+        "demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.png",
+        "demo/series/02-cartoon-ordnance/screenshots/03-anvil-slam.png",
+        "demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.png",
+        "demo/series/03-campaign-and-physics/screenshots/03-grand-acme-fortress.png",
+        "demo/series/01-cannon-basics/screenshots/02-stress-heatmap.png"
+    ],
+    "display": "catalog-display.js",
+    "section": "games",
+    "icon": "AC",
+    "launchLabel": "Play Angry Cannons",
+    "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link."
 }
