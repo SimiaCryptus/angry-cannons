@@ -194,7 +194,10 @@ export class Simulation {
         t.fallDistance += Math.abs(dy);
 
         const nextGy = Math.floor(t.pos.y - 0.35);
-        if (nextGy < 0 || (this.world.inBounds(gx, nextGy, gz) && this.world.isSolid(gx, nextGy, gz))) {
+        if (
+          nextGy < 0 ||
+          (this.world.inBounds(gx, nextGy, gz) && this.world.isSolid(gx, nextGy, gz))
+        ) {
           // Impact on landing
           if (t.fallDistance >= 1.8) {
             t.hp -= t.fallDistance * 22;
@@ -293,7 +296,8 @@ export class Simulation {
       } else if (ev.type === 'targetKill') {
         this._bumpCombo(1.0);
         const mult = 1 + Math.min(4, Math.floor(this.combo));
-        const bonus = ev.reason === 'crush' || ev.reason === 'fall' ? 750 : ev.reason === 'direct' ? 500 : 250;
+        const bonus =
+          ev.reason === 'crush' || ev.reason === 'fall' ? 750 : ev.reason === 'direct' ? 500 : 250;
         this.score += (ev.target.score + bonus) * mult;
       }
     }

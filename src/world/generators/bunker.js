@@ -3,7 +3,13 @@
  * Low-profile concrete & steel pillboxes shielded by slumping sand dunes.
  * Rewards high-arc mortars, Drill shells, Powder Kegs, and Rubber Boings.
  */
-import { mulberry32, hashParams, addGroundFills, addStableSandBerm, deriveAmmoBudget } from './util.js';
+import {
+  mulberry32,
+  hashParams,
+  addGroundFills,
+  addStableSandBerm,
+  deriveAmmoBudget,
+} from './util.js';
 
 const FLOOR_Y = 2;
 
@@ -47,13 +53,21 @@ function build(p) {
     // Thick concrete walls
     fills.push({ type: 'concrete', from: [x0, FLOOR_Y, z0], to: [x1, FLOOR_Y + wallH - 1, z1] });
     // Hollow interior chamber
-    fills.push({ type: 'air', from: [x0 + 1, FLOOR_Y, z0 + 1], to: [x1 - 1, FLOOR_Y + wallH - 1, z1 - 1] });
+    fills.push({
+      type: 'air',
+      from: [x0 + 1, FLOOR_Y, z0 + 1],
+      to: [x1 - 1, FLOOR_Y + wallH - 1, z1 - 1],
+    });
     // Narrow front firing slit
     fills.push({ type: 'air', from: [x0, FLOOR_Y + 1, midZ - 1], to: [x0, FLOOR_Y + 1, midZ + 1] });
 
     // Roof slab (if concrete, add interior central support so cantilever <= 2)
     if (roofMat === 'concrete') {
-      fills.push({ type: 'wood', from: [x0 + 2, FLOOR_Y, z0 + 2], to: [x0 + 2, FLOOR_Y + wallH - 1, z0 + 2] });
+      fills.push({
+        type: 'wood',
+        from: [x0 + 2, FLOOR_Y, z0 + 2],
+        to: [x0 + 2, FLOOR_Y + wallH - 1, z0 + 2],
+      });
     }
     fills.push({ type: roofMat, from: [x0, FLOOR_Y + wallH, z0], to: [x1, FLOOR_Y + wallH, z1] });
 

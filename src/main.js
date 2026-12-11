@@ -61,7 +61,9 @@ const BEST_SCORE_KEYS = {
 
 function readBestMap(isClassic) {
   try {
-    const raw = localStorage.getItem(isClassic ? BEST_SCORE_KEYS.classic : BEST_SCORE_KEYS.signature);
+    const raw = localStorage.getItem(
+      isClassic ? BEST_SCORE_KEYS.classic : BEST_SCORE_KEYS.signature
+    );
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === 'object' ? parsed : {};
@@ -85,7 +87,10 @@ function recordBestForLevel(levelKey, isClassic, score, stars) {
     : { score: prev.score, stars: Math.max(stars, prev.stars || 0) };
   map[k] = best;
   try {
-    localStorage.setItem(isClassic ? BEST_SCORE_KEYS.classic : BEST_SCORE_KEYS.signature, JSON.stringify(map));
+    localStorage.setItem(
+      isClassic ? BEST_SCORE_KEYS.classic : BEST_SCORE_KEYS.signature,
+      JSON.stringify(map)
+    );
   } catch {
     /* ignore storage quota errors */
   }
@@ -167,7 +172,9 @@ function syncMuteButton(muted) {
 }
 
 function getCurrentLevelBestKey() {
-  return currentLevel?.campaign ? `c${currentLevel.campaign.index}` : currentLevel?.name || 'custom';
+  return currentLevel?.campaign
+    ? `c${currentLevel.campaign.index}`
+    : currentLevel?.name || 'custom';
 }
 
 function setPaused(nextPaused) {
@@ -193,7 +200,12 @@ function applyClassicMode(enabled, { syncUrl = true, reload = true, showToast = 
     if (currentLevel?.campaign) {
       loadLevel(buildCampaignLevel(currentCampaignIdx, { classic: classicMode }), true);
     } else if (currentLevel) {
-      loadLevel(classicMode ? toClassicLevel(currentLevel) : buildCampaignLevel(currentCampaignIdx, { classic: false }), true);
+      loadLevel(
+        classicMode
+          ? toClassicLevel(currentLevel)
+          : buildCampaignLevel(currentCampaignIdx, { classic: false }),
+        true
+      );
     }
   }
   hud?.syncClassicMode(classicMode, getBestForLevel(getCurrentLevelBestKey(), classicMode));
@@ -393,7 +405,13 @@ canvas.addEventListener('contextmenu', (e) => {
 
 // 7. Keyboard Controls & Visibility Auto-Pause
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && !paused && !hud.isWelcomeOpen() && !editor.open && sim?.status === 'playing') {
+  if (
+    document.hidden &&
+    !paused &&
+    !hud.isWelcomeOpen() &&
+    !editor.open &&
+    sim?.status === 'playing'
+  ) {
     setPaused(true);
   }
 });
@@ -502,7 +520,8 @@ window.addEventListener('keydown', (e) => {
     sim.setAim(c.yaw, c.pitch, c.power - 1);
   } else if (e.code === 'Space') {
     e.preventDefault();
-    const hasSpecialAirborne = !classicMode && sim.projectiles.some((p) => p.alive && !p.specialUsed && p.def.special);
+    const hasSpecialAirborne =
+      !classicMode && sim.projectiles.some((p) => p.alive && !p.specialUsed && p.def.special);
     if (hasSpecialAirborne) {
       if (sim.triggerSpecial()) audio.sfx.playSpecial();
     } else {
@@ -536,7 +555,10 @@ try {
 } catch (err) {
   console.warn('Invalid shared level hash:', err);
 }
-loadLevel(initialLevel || buildCampaignLevel(initialSettings.level, { classic: classicMode }), true);
+loadLevel(
+  initialLevel || buildCampaignLevel(initialSettings.level, { classic: classicMode }),
+  true
+);
 if (initialSettings.editor) {
   toggleEditor(true, { syncUrl: false });
 }
@@ -554,7 +576,9 @@ if (!bypassWelcome) {
 urlSettings.onNavigate((next) => {
   applyStressMode(next.stress, { syncUrl: false });
   applyLockTheme(next.lockTheme, { syncUrl: false });
-  const navClassic = Boolean(next.classic || new URLSearchParams(location.search).get('mode') === 'classic');
+  const navClassic = Boolean(
+    next.classic || new URLSearchParams(location.search).get('mode') === 'classic'
+  );
   if (navClassic !== classicMode) {
     applyClassicMode(navClassic, { syncUrl: false, reload: true });
   } else if (!location.hash.includes('level=') && next.level !== currentCampaignIdx) {

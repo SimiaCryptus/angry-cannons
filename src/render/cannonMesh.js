@@ -92,7 +92,10 @@ export class CannonMesh {
     this.trimMat.color.copy(sceneTheme.colors.cannon);
     this.dotMat.color.copy(sceneTheme.colors.projectile);
 
-    const pts = showArc && sim.status === 'playing' && sim.ammoQueue.length > 0 ? sim.getTrajectoryPreview(22, 0.065) : [];
+    const pts =
+      showArc && sim.status === 'playing' && sim.ammoQueue.length > 0
+        ? sim.getTrajectoryPreview(22, 0.065)
+        : [];
     for (let i = 0; i < this.arcDots.length; i++) {
       const dot = this.arcDots[i];
       if (i < pts.length) {

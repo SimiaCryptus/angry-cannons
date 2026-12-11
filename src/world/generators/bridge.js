@@ -10,7 +10,15 @@ const FLOOR_Y = 2;
 const PARAMS = Object.freeze([
   { key: 'seed', label: 'Seed', type: 'int', min: 1, max: 999999, default: 303, layout: true },
   { key: 'spans', label: 'Bridge Spans', type: 'int', min: 2, max: 4, default: 3, layout: true },
-  { key: 'deckHeight', label: 'Deck Height', type: 'int', min: 4, max: 8, default: 5, layout: true },
+  {
+    key: 'deckHeight',
+    label: 'Deck Height',
+    type: 'int',
+    min: 4,
+    max: 8,
+    default: 5,
+    layout: true,
+  },
   {
     key: 'trussMaterial',
     label: 'Deck Material',
@@ -43,7 +51,11 @@ function build(p) {
   addGroundFills(fills, w, d, FLOOR_Y);
 
   // Carve shallow canyon under bridge (keeping y=0 earth floor so piers anchor cleanly)
-  fills.push({ type: 'air', from: [bridgeStart + 1, 1, 1], to: [bridgeEnd - 1, FLOOR_Y - 1, d - 2] });
+  fills.push({
+    type: 'air',
+    from: [bridgeStart + 1, 1, 1],
+    to: [bridgeEnd - 1, FLOOR_Y - 1, d - 2],
+  });
   fills.push({ type: 'earth', from: [2, FLOOR_Y, midZ - 1], to: [5, FLOOR_Y, midZ + 1] });
 
   const deckY = FLOOR_Y + p.deckHeight;
@@ -63,8 +75,16 @@ function build(p) {
   fills.push({ type: p.trussMaterial, from: [bridgeStart, deckY, z0], to: [bridgeEnd, deckY, z1] });
 
   // Side railings
-  fills.push({ type: p.trussMaterial, from: [bridgeStart, deckY + 1, z0], to: [bridgeEnd, deckY + 1, z0] });
-  fills.push({ type: p.trussMaterial, from: [bridgeStart, deckY + 1, z1], to: [bridgeEnd, deckY + 1, z1] });
+  fills.push({
+    type: p.trussMaterial,
+    from: [bridgeStart, deckY + 1, z0],
+    to: [bridgeEnd, deckY + 1, z0],
+  });
+  fills.push({
+    type: p.trussMaterial,
+    from: [bridgeStart, deckY + 1, z1],
+    to: [bridgeEnd, deckY + 1, z1],
+  });
 
   const targets = [];
   for (let i = 0; i < p.spans; i++) {
@@ -77,7 +97,11 @@ function build(p) {
     }
     // TNT on first pier
     if (i === 0) {
-      fills.push({ type: 'tnt', from: [bridgeStart + spanLen, deckY + 1, midZ - 1], to: [bridgeStart + spanLen, deckY + 1, midZ - 1] });
+      fills.push({
+        type: 'tnt',
+        from: [bridgeStart + spanLen, deckY + 1, midZ - 1],
+        to: [bridgeStart + spanLen, deckY + 1, midZ - 1],
+      });
     }
   }
 
@@ -106,7 +130,8 @@ function build(p) {
 export default Object.freeze({
   id: 'bridge',
   label: 'Bridge — Canyon Truss',
-  description: 'Multi-span concrete-and-truss canyon bridges with deck and hanging bullseye targets.',
+  description:
+    'Multi-span concrete-and-truss canyon bridges with deck and hanging bullseye targets.',
   params: PARAMS,
   autoParams,
   build,

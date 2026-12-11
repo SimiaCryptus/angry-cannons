@@ -29,7 +29,10 @@ export function normalizeLevel(raw) {
   const [w, h, d] = size;
 
   const cannonRaw = raw.cannon || {};
-  const cpos = Array.isArray(cannonRaw.pos) && cannonRaw.pos.length === 3 ? cannonRaw.pos : [4, 3, Math.floor(d / 2)];
+  const cpos =
+    Array.isArray(cannonRaw.pos) && cannonRaw.pos.length === 3
+      ? cannonRaw.pos
+      : [4, 3, Math.floor(d / 2)];
   const cannonZ =
     d <= 2
       ? Math.max(0, Math.min(d - 1, Math.round(cpos[2])))
@@ -77,7 +80,8 @@ export function normalizeLevel(raw) {
   if (raw.fills !== undefined) {
     if (!Array.isArray(raw.fills)) throw new Error('"fills" must be an array');
     for (const f of raw.fills) {
-      if (!f || typeof f.type !== 'string' || !Array.isArray(f.from) || !Array.isArray(f.to)) continue;
+      if (!f || typeof f.type !== 'string' || !Array.isArray(f.from) || !Array.isArray(f.to))
+        continue;
       if (VOXEL_BY_NAME[f.type] === undefined) {
         throw new Error(`Unknown voxel type "${f.type}" in level "${raw.name || 'Untitled'}"`);
       }

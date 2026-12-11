@@ -32,7 +32,9 @@ function validateLevel(level, label) {
     }
     if (t.kind === 'hanging') {
       if (!world.isSolid(x, y + 1, z)) {
-        errors.push(`Hanging target #${i + 1} at [${x},${y},${z}] has no solid ceiling voxel above it`);
+        errors.push(
+          `Hanging target #${i + 1} at [${x},${y},${z}] has no solid ceiling voxel above it`
+        );
       }
     } else if (y > 0 && !world.isSolid(x, y - 1, z)) {
       errors.push(`Target #${i + 1} at [${x},${y},${z}] is floating with no support beneath it`);
@@ -51,14 +53,25 @@ function validateLevel(level, label) {
   }
   const survivingTargets = sim.getRemainingTargets();
   if (survivingTargets < level.targets.length) {
-    errors.push(`Zero-shot instability: ${level.targets.length - survivingTargets} target(s) died before firing`);
+    errors.push(
+      `Zero-shot instability: ${level.targets.length - survivingTargets} target(s) died before firing`
+    );
   }
   const collapseRatio = initialSolid > 0 ? collapsedVoxels / initialSolid : 0;
   if (collapseRatio > 0.02) {
-    errors.push(`Zero-shot instability: ${collapsedVoxels} voxels collapsed before firing (${(collapseRatio * 100).toFixed(1)}%)`);
+    errors.push(
+      `Zero-shot instability: ${collapsedVoxels} voxels collapsed before firing (${(collapseRatio * 100).toFixed(1)}%)`
+    );
   }
 
-  return { label, ok: errors.length === 0, errors, warnings, targets: level.targets.length, ammo: level.ammo.length };
+  return {
+    label,
+    ok: errors.length === 0,
+    errors,
+    warnings,
+    targets: level.targets.length,
+    ammo: level.ammo.length,
+  };
 }
 
 const args = process.argv.slice(2);

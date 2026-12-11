@@ -61,7 +61,10 @@ const TOKEN_NAMES = [
 ];
 
 function camelToKebab(str) {
-  return str.replace(/([A-Z])/g, '-$1').replace(/(\d+)/g, '-$1').toLowerCase();
+  return str
+    .replace(/([A-Z])/g, '-$1')
+    .replace(/(\d+)/g, '-$1')
+    .toLowerCase();
 }
 
 export class ChromaticGraph {
@@ -90,7 +93,9 @@ export class ChromaticGraph {
     this.combo = 0;
     this.tension = 0;
     this.blastPulse = 0;
-    this.current = this._clonePalette(this.palettes.get('mainMenu') || [...this.palettes.values()][0]);
+    this.current = this._clonePalette(
+      this.palettes.get('mainMenu') || [...this.palettes.values()][0]
+    );
     this._lastCssSync = 0;
   }
 
@@ -191,10 +196,14 @@ export class ChromaticGraph {
     const ring = isLight ? LIGHT_RING : DARK_RING;
     const baseIdx = Math.max(0, ring.indexOf(this.baseThemeId));
     const nextIdx = (baseIdx + 1 + (this.biomeIndex % Math.max(1, ring.length - 1))) % ring.length;
-    const targetId = ring[nextIdx] === this.baseThemeId ? ring[(baseIdx + 1) % ring.length] : ring[nextIdx];
+    const targetId =
+      ring[nextIdx] === this.baseThemeId ? ring[(baseIdx + 1) % ring.length] : ring[nextIdx];
 
     // Smooth drift + combo boost along edge
-    const u = Math.max(0, Math.min(1, 0.5 - 0.5 * Math.cos(this.phase * Math.PI) * 0.65 + this.combo * 0.35));
+    const u = Math.max(
+      0,
+      Math.min(1, 0.5 - 0.5 * Math.cos(this.phase * Math.PI) * 0.65 + this.combo * 0.35)
+    );
     const blended = this._sampleEdge(this.baseThemeId, targetId, u);
 
     // Apply gameplay-reactive accents (blast pulse & last-shot tension)
@@ -205,7 +214,12 @@ export class ChromaticGraph {
       const dangerCol = blended.danger;
       blended.skyHorizon = lerpOklch(blended.skyHorizon, blastCol, pulse * 0.42);
       blended.skyHorizon = lerpOklch(blended.skyHorizon, dangerCol, tens * 0.25);
-      blended.accent = tweakOklab(blended.accent, pulse * 0.05, 1 + pulse * 0.12 + this.combo * 0.1, 0);
+      blended.accent = tweakOklab(
+        blended.accent,
+        pulse * 0.05,
+        1 + pulse * 0.12 + this.combo * 0.1,
+        0
+      );
       blended.border = lerpOklch(blended.border, dangerCol, tens * 0.45);
     }
 

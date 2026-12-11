@@ -36,9 +36,9 @@ export function createCluster(cells, initialVel = { x: 0, y: 0, z: 0 }) {
     vel: { x: initialVel.x, y: initialVel.y, z: initialVel.z },
     rot: { x: 0, y: 0, z: 0 },
     angVel: {
-      x: (Math.sin(cx * 3.1) * 0.6),
-      y: (Math.cos(cz * 2.7) * 0.35),
-      z: (Math.cos(cy * 2.3) * 0.65),
+      x: Math.sin(cx * 3.1) * 0.6,
+      y: Math.cos(cz * 2.7) * 0.35,
+      z: Math.cos(cy * 2.3) * 0.65,
     },
     mass,
     cells: localCells,
@@ -95,7 +95,14 @@ export function stepCluster(cluster, world, targets, dt, gravity, events) {
           if (t.hp <= 0) {
             t.alive = false;
             t.killReason = 'crush';
-            events.push({ type: 'targetKill', target: t, reason: 'crush', x: t.pos.x, y: t.pos.y, z: t.pos.z });
+            events.push({
+              type: 'targetKill',
+              target: t,
+              reason: 'crush',
+              x: t.pos.x,
+              y: t.pos.y,
+              z: t.pos.z,
+            });
           }
           break;
         }
@@ -135,7 +142,14 @@ export function stepCluster(cluster, world, targets, dt, gravity, events) {
     for (const h of hitCells) {
       const res = world.damage(h.wx, h.wy, h.wz, energy);
       if (res.destroyed) {
-        events.push({ type: 'voxelBreak', x: h.wx, y: h.wy, z: h.wz, id: res.id, speed: impactSpeed });
+        events.push({
+          type: 'voxelBreak',
+          x: h.wx,
+          y: h.wy,
+          z: h.wz,
+          id: res.id,
+          speed: impactSpeed,
+        });
       }
       // Also damage the falling cell
       h.cell.hp -= energy * 0.75;

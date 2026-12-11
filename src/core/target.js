@@ -2,9 +2,27 @@
  * Practice archery bullseye targets (standing, hanging, armored).
  */
 export const TARGET_KINDS = Object.freeze({
-  stand: Object.freeze({ kind: 'stand', label: 'Bullseye Stand', hp: 35, radius: 0.62, score: 1000 }),
-  hanging: Object.freeze({ kind: 'hanging', label: 'Hanging Bullseye', hp: 30, radius: 0.62, score: 1150 }),
-  armored: Object.freeze({ kind: 'armored', label: 'Armored Bullseye', hp: 95, radius: 0.68, score: 1500 }),
+  stand: Object.freeze({
+    kind: 'stand',
+    label: 'Bullseye Stand',
+    hp: 35,
+    radius: 0.62,
+    score: 1000,
+  }),
+  hanging: Object.freeze({
+    kind: 'hanging',
+    label: 'Hanging Bullseye',
+    hp: 30,
+    radius: 0.62,
+    score: 1150,
+  }),
+  armored: Object.freeze({
+    kind: 'armored',
+    label: 'Armored Bullseye',
+    hp: 95,
+    radius: 0.68,
+    score: 1500,
+  }),
 });
 
 export function createTarget(spec, index) {

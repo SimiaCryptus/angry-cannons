@@ -51,9 +51,12 @@ export class VoxelMesh {
 
           // Skip completely buried interior voxels (all 6 neighbors solid)
           if (
-            x > 0 && x < w - 1 &&
-            y > 0 && y < h - 1 &&
-            z > 0 && z < d - 1 &&
+            x > 0 &&
+            x < w - 1 &&
+            y > 0 &&
+            y < h - 1 &&
+            z > 0 &&
+            z < d - 1 &&
             world.get(x + 1, y, z) !== VOXEL.AIR &&
             world.get(x - 1, y, z) !== VOXEL.AIR &&
             world.get(x, y + 1, z) !== VOXEL.AIR &&
@@ -73,7 +76,9 @@ export class VoxelMesh {
 
           const strain = world.getStrain(x, y, z) / 255;
           if (this.stressMode) {
-            this._color.copy(sceneTheme.colors.stressLow).lerp(sceneTheme.colors.stressHigh, Math.min(1, strain * 1.15));
+            this._color
+              .copy(sceneTheme.colors.stressLow)
+              .lerp(sceneTheme.colors.stressHigh, Math.min(1, strain * 1.15));
           } else {
             const base = sceneTheme.colors[id] || sceneTheme.colors[VOXEL.WOOD];
             this._color.copy(base);

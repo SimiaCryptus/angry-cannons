@@ -94,7 +94,14 @@ export function applyBlast(world, targets, center, radius, baseDamage, events) {
       if (t.hp <= 0) {
         t.alive = false;
         t.killReason = 'blast';
-        events.push({ type: 'targetKill', target: t, reason: 'blast', x: t.pos.x, y: t.pos.y, z: t.pos.z });
+        events.push({
+          type: 'targetKill',
+          target: t,
+          reason: 'blast',
+          x: t.pos.x,
+          y: t.pos.y,
+          z: t.pos.z,
+        });
       }
     }
   }
@@ -112,7 +119,13 @@ export function applyBlast(world, targets, center, radius, baseDamage, events) {
 export function activateProjectileSpecial(proj, world, targets, events) {
   if (!proj.alive || proj.specialUsed || !proj.def.special) return [];
   proj.specialUsed = true;
-  events.push({ type: 'special', ammoId: proj.ammoId, x: proj.pos.x, y: proj.pos.y, z: proj.pos.z });
+  events.push({
+    type: 'special',
+    ammoId: proj.ammoId,
+    x: proj.pos.x,
+    y: proj.pos.y,
+    z: proj.pos.z,
+  });
 
   if (proj.def.special === 'split') {
     const children = [];
@@ -179,11 +192,14 @@ export function stepProjectile(proj, world, targets, dt, gravity, wind, events) 
   }
 
   // Record breadcrumb trail
-  if (proj.trail.length === 0 || Math.hypot(
-    proj.pos.x - proj.trail[proj.trail.length - 1].x,
-    proj.pos.y - proj.trail[proj.trail.length - 1].y,
-    proj.pos.z - proj.trail[proj.trail.length - 1].z
-  ) > 0.65) {
+  if (
+    proj.trail.length === 0 ||
+    Math.hypot(
+      proj.pos.x - proj.trail[proj.trail.length - 1].x,
+      proj.pos.y - proj.trail[proj.trail.length - 1].y,
+      proj.pos.z - proj.trail[proj.trail.length - 1].z
+    ) > 0.65
+  ) {
     proj.trail.push({ x: proj.pos.x, y: proj.pos.y, z: proj.pos.z });
     if (proj.trail.length > 64) proj.trail.shift();
   }
@@ -212,10 +228,24 @@ export function stepProjectile(proj, world, targets, dt, gravity, wind, events) 
         if (t.hp <= 0) {
           t.alive = false;
           t.killReason = 'direct';
-          events.push({ type: 'targetKill', target: t, reason: 'direct', x: t.pos.x, y: t.pos.y, z: t.pos.z });
+          events.push({
+            type: 'targetKill',
+            target: t,
+            reason: 'direct',
+            x: t.pos.x,
+            y: t.pos.y,
+            z: t.pos.z,
+          });
         }
         if (proj.def.blastRadius > 1.8) {
-          applyBlast(world, targets, { x: nx, y: ny, z: nz }, proj.def.blastRadius, proj.def.blastDamage, events);
+          applyBlast(
+            world,
+            targets,
+            { x: nx, y: ny, z: nz },
+            proj.def.blastRadius,
+            proj.def.blastDamage,
+            events
+          );
           proj.alive = false;
           return;
         }
@@ -228,7 +258,14 @@ export function stepProjectile(proj, world, targets, dt, gravity, wind, events) 
     const vz = Math.floor(nz);
 
     if (ny < 0) {
-      applyBlast(world, targets, { x: nx, y: 0.2, z: nz }, proj.def.blastRadius, proj.def.blastDamage, events);
+      applyBlast(
+        world,
+        targets,
+        { x: nx, y: 0.2, z: nz },
+        proj.def.blastRadius,
+        proj.def.blastDamage,
+        events
+      );
       proj.alive = false;
       return;
     }
@@ -288,11 +325,15 @@ export function stepProjectile(proj, world, targets, dt, gravity, wind, events) 
       // Glancing ricochet off steel or bouncy rubber ball
       const shouldBounce =
         proj.bouncesLeft > 0 &&
-        (proj.ammoId === 'boing' || (mat.ricochetAngle > 0 && incidence < mat.ricochetAngle && !res.destroyed));
+        (proj.ammoId === 'boing' ||
+          (mat.ricochetAngle > 0 && incidence < mat.ricochetAngle && !res.destroyed));
 
       if (shouldBounce) {
         proj.bouncesLeft--;
-        const rest = proj.ammoId === 'boing' ? proj.def.restitution : Math.max(proj.def.restitution, mat.restitution);
+        const rest =
+          proj.ammoId === 'boing'
+            ? proj.def.restitution
+            : Math.max(proj.def.restitution, mat.restitution);
         proj.vel.x = (proj.vel.x - 2 * vn * normX) * rest;
         proj.vel.y = (proj.vel.y - 2 * vn * normY) * rest;
         proj.vel.z = (proj.vel.z - 2 * vn * normZ) * rest;
@@ -301,7 +342,14 @@ export function stepProjectile(proj, world, targets, dt, gravity, wind, events) 
       }
 
       // Detonate / stop on impact
-      applyBlast(world, targets, { x: nx, y: ny, z: nz }, proj.def.blastRadius, proj.def.blastDamage, events);
+      applyBlast(
+        world,
+        targets,
+        { x: nx, y: ny, z: nz },
+        proj.def.blastRadius,
+        proj.def.blastDamage,
+        events
+      );
       proj.alive = false;
       return;
     }

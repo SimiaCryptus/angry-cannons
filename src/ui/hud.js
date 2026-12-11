@@ -206,7 +206,9 @@ export class HudController {
         : '3D fortresses, lateral yaw aiming, and trick cannonballs (Split, Anvil, Drill, Boing).';
     }
     if (this.el.pauseToggleClassic) {
-      this.el.pauseToggleClassic.textContent = isClassic ? 'Switch to Signature 3D' : 'Switch to Classic 2D';
+      this.el.pauseToggleClassic.textContent = isClassic
+        ? 'Switch to Signature 3D'
+        : 'Switch to Classic 2D';
     }
     this.syncBestScore(bestInfo, isClassic);
   }
@@ -293,7 +295,8 @@ export class HudController {
     }
     if (this.el.wind) {
       const wx = sim.wind[0] || 0;
-      this.el.wind.textContent = Math.abs(wx) < 0.1 ? 'Calm' : `${wx > 0 ? '→' : '←'} ${Math.abs(wx).toFixed(1)}`;
+      this.el.wind.textContent =
+        Math.abs(wx) < 0.1 ? 'Calm' : `${wx > 0 ? '→' : '←'} ${Math.abs(wx).toFixed(1)}`;
     }
 
     // Sync sliders with cannon state
@@ -347,7 +350,9 @@ export class HudController {
       if (sim.status === 'won') {
         const stars = sim.getStars();
         const bestRes = this.cb.onRecordWin ? this.cb.onRecordWin(sim.score, stars) : null;
-        this.el.overlayTitle.textContent = bestRes?.isNewBest ? 'New Best! Range Cleared!' : 'Range Cleared!';
+        this.el.overlayTitle.textContent = bestRes?.isNewBest
+          ? 'New Best! Range Cleared!'
+          : 'Range Cleared!';
         this.el.overlayStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
         this.el.overlayDesc.textContent = `Final Score: ${sim.score} (${sim.shotsFired} shot${sim.shotsFired === 1 ? '' : 's'} fired)`;
         if (this.el.overlayBest) {

@@ -9,7 +9,11 @@ export class TargetMeshPool {
     this.meshes = new Map();
 
     this.ringMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.08 });
-    this.whiteMat = new THREE.MeshStandardMaterial({ color: 0xf7f7f7, roughness: 0.5, metalness: 0.05 });
+    this.whiteMat = new THREE.MeshStandardMaterial({
+      color: 0xf7f7f7,
+      roughness: 0.5,
+      metalness: 0.05,
+    });
     this.coreMat = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.2 });
     this.standMat = new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0.05 });
     this.armorMat = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.72 });

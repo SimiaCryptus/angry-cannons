@@ -171,19 +171,48 @@ export class SfxEngine {
 
     if (materialId === VOXEL.SAND) {
       this._triggerVoice(
-        { s: 'noise', lpf: 950, hpf: 260, attack: 0.004, decay: 0.09, sustain: 0, pan, gain: gain * 0.7 },
+        {
+          s: 'noise',
+          lpf: 950,
+          hpf: 260,
+          attack: 0.004,
+          decay: 0.09,
+          sustain: 0,
+          pan,
+          gain: gain * 0.7,
+        },
         0.1
       );
     } else if (materialId === VOXEL.WOOD) {
       const midi = SCALE_NOTES[Math.min(SCALE_NOTES.length - 1, 3 + Math.floor(combo))];
       this._triggerVoice(
-        { note: midi, s: 'triangle', peak: 6, peakfreq: 850, peakq: 3, decay: 0.08, sustain: 0, pan, gain },
+        {
+          note: midi,
+          s: 'triangle',
+          peak: 6,
+          peakfreq: 850,
+          peakq: 3,
+          decay: 0.08,
+          sustain: 0,
+          pan,
+          gain,
+        },
         0.09
       );
     } else if (materialId === VOXEL.STEEL) {
       const midi = SCALE_NOTES[Math.min(SCALE_NOTES.length - 1, 7 + Math.floor(combo))];
       this._triggerVoice(
-        { note: midi, s: 'sine', fm: 2.8, fmh: 3.7, lpf: 3600, decay: 0.18, sustain: 0.02, pan, gain: gain * 0.9 },
+        {
+          note: midi,
+          s: 'sine',
+          fm: 2.8,
+          fmh: 3.7,
+          lpf: 3600,
+          decay: 0.18,
+          sustain: 0.02,
+          pan,
+          gain: gain * 0.9,
+        },
         0.2
       );
     } else {
@@ -199,13 +228,30 @@ export class SfxEngine {
     if (!this._canPlay('blast', true)) return;
     const pan = 0.12 + Math.max(0, Math.min(1, xNorm)) * 0.76;
     this._triggerVoice(
-      { note: 32, s: 'sine', fm: 2.2, fmh: 0.7, lpf: 420, decay: 0.34, sustain: 0, pan, gain: 0.55 },
+      {
+        note: 32,
+        s: 'sine',
+        fm: 2.2,
+        fmh: 0.7,
+        lpf: 420,
+        decay: 0.34,
+        sustain: 0,
+        pan,
+        gain: 0.55,
+      },
       0.38,
       0,
       true
     );
     this._triggerVoice(
-      { s: 'noise', lpf: Math.min(2200, 700 + radius * 280), decay: 0.28, sustain: 0, pan, gain: 0.4 },
+      {
+        s: 'noise',
+        lpf: Math.min(2200, 700 + radius * 280),
+        decay: 0.28,
+        sustain: 0,
+        pan,
+        gain: 0.4,
+      },
       0.32,
       0.01,
       true

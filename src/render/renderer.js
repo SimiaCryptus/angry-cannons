@@ -17,7 +17,11 @@ const MAX_CLUSTER_VOXELS = 4096;
 export class Renderer {
   constructor(canvas) {
     this.canvas = canvas;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -95,7 +99,12 @@ export class Renderer {
     // Editor hover cursor wireframe box
     this.cursorMesh = new THREE.Mesh(
       new THREE.BoxGeometry(1.03, 1.03, 1.03),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.85 })
+      new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.85,
+      })
     );
     this.cursorMesh.visible = false;
     this.scene.add(this.cursorMesh);
@@ -125,7 +134,10 @@ export class Renderer {
     this.perspCamera.updateProjectionMatrix();
 
     // Keep entire classic 2D range framed regardless of portrait or landscape aspect ratio
-    const halfH = Math.max(this._orthoFrustumHeight * 0.5, (this._orthoMinWidth || 48) / Math.max(0.5, 2 * aspect));
+    const halfH = Math.max(
+      this._orthoFrustumHeight * 0.5,
+      (this._orthoMinWidth || 48) / Math.max(0.5, 2 * aspect)
+    );
     const halfW = halfH * aspect;
     this.orthoCamera.left = -halfW;
     this.orthoCamera.right = halfW;
@@ -216,7 +228,14 @@ export class Renderer {
         this.effects.spawnBlast(ev.x, ev.y, ev.z, ev.radius, this.sceneTheme.colors.blast);
       } else if (ev.type === 'voxelBreak' || (ev.type === 'voxelHit' && ev.destroyed)) {
         const col = this.sceneTheme.colors[ev.id] || this.sceneTheme.colors.brand;
-        this.effects.spawnDebris(ev.x + 0.5, ev.y + 0.5, ev.z + 0.5, col, 4, Math.min(11, ev.speed || 6));
+        this.effects.spawnDebris(
+          ev.x + 0.5,
+          ev.y + 0.5,
+          ev.z + 0.5,
+          col,
+          4,
+          Math.min(11, ev.speed || 6)
+        );
       } else if (ev.type === 'targetKill') {
         this.effects.spawnDebris(ev.x, ev.y, ev.z, this.sceneTheme.colors.targetRing, 14, 9);
         this.effects.spawnDebris(ev.x, ev.y, ev.z, this.sceneTheme.colors.targetCore, 8, 10);
@@ -241,7 +260,11 @@ export class Renderer {
         const n = hit.face.normal;
         return {
           hitCell: cell,
-          placeCell: [cell[0] + Math.round(n.x), cell[1] + Math.round(n.y), cell[2] + Math.round(n.z)],
+          placeCell: [
+            cell[0] + Math.round(n.x),
+            cell[1] + Math.round(n.y),
+            cell[2] + Math.round(n.z),
+          ],
         };
       }
     }
@@ -280,12 +303,19 @@ export class Renderer {
       for (const c of cl.cells) {
         if (clCount >= MAX_CLUSTER_VOXELS) break;
         this._vec.set(c.dx, c.dy, c.dz).applyEuler(this._euler);
-        this._dummy.position.set(cl.pos.x + this._vec.x, cl.pos.y + this._vec.y, cl.pos.z + this._vec.z);
+        this._dummy.position.set(
+          cl.pos.x + this._vec.x,
+          cl.pos.y + this._vec.y,
+          cl.pos.z + this._vec.z
+        );
         this._dummy.rotation.copy(this._euler);
         this._dummy.scale.set(1, 1, 1);
         this._dummy.updateMatrix();
         this.clusterMesh.setMatrixAt(clCount, this._dummy.matrix);
-        this.clusterMesh.setColorAt(clCount, this.sceneTheme.colors[c.id] || this.sceneTheme.colors.brand);
+        this.clusterMesh.setColorAt(
+          clCount,
+          this.sceneTheme.colors[c.id] || this.sceneTheme.colors.brand
+        );
         clCount++;
       }
     }
@@ -316,7 +346,13 @@ export class Renderer {
 
     // 5. Update particle effects & optional follow-cam
     this.effects.update(dt);
-    if (this.followCam && !this.editorMode && !this.classicMode && !this.effects.reducedMotion && sim.projectiles.length > 0) {
+    if (
+      this.followCam &&
+      !this.editorMode &&
+      !this.classicMode &&
+      !this.effects.reducedMotion &&
+      sim.projectiles.length > 0
+    ) {
       const lead = sim.projectiles[0];
       const desired = new THREE.Vector3(lead.pos.x, Math.max(4, lead.pos.y), lead.pos.z);
       this.controls.target.lerp(desired, Math.min(1, dt * 4.2));

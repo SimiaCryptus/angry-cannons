@@ -43,7 +43,8 @@ function build(p) {
 
   const targets = [];
   const colMat = p.materialMix === 'steel' ? 'steel' : p.materialMix === 'mixed' ? 'wood' : 'wood';
-  const deckMat = p.materialMix === 'steel' ? 'steel' : p.materialMix === 'mixed' ? 'concrete' : 'wood';
+  const deckMat =
+    p.materialMix === 'steel' ? 'steel' : p.materialMix === 'mixed' ? 'concrete' : 'wood';
 
   for (let t = 0; t < p.towers; t++) {
     const x0 = 22 + t * 8;

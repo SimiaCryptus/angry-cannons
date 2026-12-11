@@ -6,7 +6,12 @@
 import { VOXEL } from '../world/voxel.js';
 import { MATERIALS } from '../core/materials.js';
 import { listGenerators, getGenerator, buildLevel, resolveParams } from '../world/level-builder.js';
-import { exportLevel, encodeLevelHash, normalizeLevel, stringifyLevel } from '../world/level-loader.js';
+import {
+  exportLevel,
+  encodeLevelHash,
+  normalizeLevel,
+  stringifyLevel,
+} from '../world/level-loader.js';
 import { computeStructuralStress } from '../core/structural.js';
 
 const SAVED_KEY = 'angry-cannons:custom-levels:v1';
@@ -139,7 +144,9 @@ export class EditorController {
     });
     document.getElementById('btn-undo')?.addEventListener('click', () => this.undo());
     document.getElementById('btn-redo')?.addEventListener('click', () => this.redo());
-    document.getElementById('btn-playtest')?.addEventListener('click', () => this.cb.onToggleEditor());
+    document
+      .getElementById('btn-playtest')
+      ?.addEventListener('click', () => this.cb.onToggleEditor());
 
     // Generator tab
     this.genSelect?.addEventListener('change', () => {
@@ -150,12 +157,18 @@ export class EditorController {
       if (seedInp) seedInp.value = String(Math.floor(1 + Math.random() * 99999));
       this._generateAndLoad();
     });
-    document.getElementById('btn-generate')?.addEventListener('click', () => this._generateAndLoad());
+    document
+      .getElementById('btn-generate')
+      ?.addEventListener('click', () => this._generateAndLoad());
 
     // Share / Save / Export / Import
     document.getElementById('btn-copy-link')?.addEventListener('click', () => this.copyShareLink());
-    document.getElementById('btn-save-local')?.addEventListener('click', () => this.saveLocalLevel());
-    document.getElementById('btn-export-json')?.addEventListener('click', () => this.exportJsonFile());
+    document
+      .getElementById('btn-save-local')
+      ?.addEventListener('click', () => this.saveLocalLevel());
+    document
+      .getElementById('btn-export-json')
+      ?.addEventListener('click', () => this.exportJsonFile());
     document.getElementById('btn-import-json')?.addEventListener('click', () => {
       document.getElementById('import-json-input')?.click();
     });
@@ -181,7 +194,8 @@ export class EditorController {
     for (const btn of document.querySelectorAll('[data-mat-id]')) {
       const id = Number(btn.dataset.matId);
       const isActive =
-        (this.tool === 'paint' && id === this.materialId) || (this.tool === 'erase' && id === VOXEL.AIR);
+        (this.tool === 'paint' && id === this.materialId) ||
+        (this.tool === 'erase' && id === VOXEL.AIR);
       btn.classList.toggle('active', isActive);
     }
     document.getElementById('tool-target')?.classList.toggle('active', this.tool === 'target');
@@ -281,7 +295,9 @@ export class EditorController {
     } else if (effectiveTool === 'erase') {
       // Also remove any target at this cell
       const before = sim.level.targets.length;
-      sim.level.targets = sim.level.targets.filter((t) => !(t.pos[0] === x && t.pos[1] === y && t.pos[2] === z));
+      sim.level.targets = sim.level.targets.filter(
+        (t) => !(t.pos[0] === x && t.pos[1] === y && t.pos[2] === z)
+      );
       if (sim.level.targets.length === before) {
         world.clear(x, y, z);
         if (this.mirrorZ) {
@@ -290,7 +306,9 @@ export class EditorController {
         }
       }
     } else if (effectiveTool === 'target') {
-      const exists = sim.level.targets.some((t) => t.pos[0] === x && t.pos[1] === y && t.pos[2] === z);
+      const exists = sim.level.targets.some(
+        (t) => t.pos[0] === x && t.pos[1] === y && t.pos[2] === z
+      );
       if (!exists) {
         sim.level.targets.push({ pos: [x, y, z], kind: this.targetKind });
       }

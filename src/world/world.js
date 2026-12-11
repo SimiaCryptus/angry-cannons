@@ -47,7 +47,12 @@ export class World {
     const mat = getMaterial(id);
     const prev = this.data[i];
     this.data[i] = id;
-    this.hp[i] = id === VOXEL.AIR ? 0 : customHp != null ? Math.max(1, customHp | 0) : mat.maxHp;
+    this.hp[i] =
+      id === VOXEL.AIR
+        ? 0
+        : customHp !== null && customHp !== undefined
+          ? Math.max(1, customHp | 0)
+          : mat.maxHp;
     this.strain[i] = 0;
     if (prev !== id) {
       this.version++;

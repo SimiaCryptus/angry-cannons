@@ -95,11 +95,7 @@ export function createCatalogDisplay({ THREE, group, accentColor }) {
       if (cycle < 1.6) {
         const u = cycle / 1.6;
         ball.visible = true;
-        ball.position.set(
-          -7.6 + u * 13.4,
-          1.0 + Math.sin(u * Math.PI) * 5.2 + u * 1.2,
-          Z_PLANE
-        );
+        ball.position.set(-7.6 + u * 13.4, 1.0 + Math.sin(u * Math.PI) * 5.2 + u * 1.2, Z_PLANE);
         blast.material.opacity = 0;
         for (const b of blocks) {
           b.position.set(b.userData.bx, b.userData.by, Z_PLANE);

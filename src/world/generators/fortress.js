@@ -3,14 +3,36 @@
  * Multi-tier mixed-material fortresses with optional sand berms, wood roofs,
  * concrete walls, steel lintels, TNT caches, and interior/parapet bullseye targets.
  */
-import { mulberry32, hashParams, addGroundFills, addStableSandBerm, deriveAmmoBudget } from './util.js';
+import {
+  mulberry32,
+  hashParams,
+  addGroundFills,
+  addStableSandBerm,
+  deriveAmmoBudget,
+} from './util.js';
 
 const FLOOR_Y = 2;
 
 const PARAMS = Object.freeze([
   { key: 'seed', label: 'Seed', type: 'int', min: 1, max: 999999, default: 101, layout: true },
-  { key: 'difficulty', label: 'Difficulty', type: 'int', min: 1, max: 10, default: 3, layout: true },
-  { key: 'sections', label: 'Fort Sections', type: 'int', min: 1, max: 3, default: 2, layout: true },
+  {
+    key: 'difficulty',
+    label: 'Difficulty',
+    type: 'int',
+    min: 1,
+    max: 10,
+    default: 3,
+    layout: true,
+  },
+  {
+    key: 'sections',
+    label: 'Fort Sections',
+    type: 'int',
+    min: 1,
+    max: 3,
+    default: 2,
+    layout: true,
+  },
   { key: 'berm', label: 'Sand Berm', type: 'boolean', default: true, layout: true },
   { key: 'wind', label: 'Crosswind', type: 'number', min: -5, max: 5, step: 0.5, auto: true },
 ]);
@@ -18,7 +40,7 @@ const PARAMS = Object.freeze([
 function autoParams(p) {
   const diff = p.difficulty || 3;
   return {
-    wind: diff >= 5 ? ((p.seed % 2 === 0 ? 1 : -1) * Math.min(4, (diff - 4) * 0.6)) : 0,
+    wind: diff >= 5 ? (p.seed % 2 === 0 ? 1 : -1) * Math.min(4, (diff - 4) * 0.6) : 0,
   };
 }
 
@@ -77,13 +99,21 @@ function build(p) {
     fills.push({ type: lowerMat, from: [x1, FLOOR_Y, z0], to: [x1, FLOOR_Y + wallH - 1, z1] });
 
     // Front wall with window slit
-    fills.push({ type: lowerMat, from: [x0, FLOOR_Y, z0 + 1], to: [x0, FLOOR_Y + wallH - 1, z1 - 1] });
+    fills.push({
+      type: lowerMat,
+      from: [x0, FLOOR_Y, z0 + 1],
+      to: [x0, FLOOR_Y + wallH - 1, z1 - 1],
+    });
     fills.push({ type: 'air', from: [x0, FLOOR_Y + 1, midZ - 1], to: [x0, FLOOR_Y + 2, midZ + 1] });
 
     // Roof slab (spanning from side walls — max 3 cells from wall, wood/steel hold easily;
     // for concrete roof, add central interior pillar so cantilever <= 2)
     if (roofMat === 'concrete') {
-      fills.push({ type: 'wood', from: [x0 + 2, FLOOR_Y, midZ], to: [x0 + 2, FLOOR_Y + wallH - 1, midZ] });
+      fills.push({
+        type: 'wood',
+        from: [x0 + 2, FLOOR_Y, midZ],
+        to: [x0 + 2, FLOOR_Y + wallH - 1, midZ],
+      });
       hasWood = true;
     }
     fills.push({ type: roofMat, from: [x0, FLOOR_Y + wallH, z0], to: [x1, FLOOR_Y + wallH, z1] });
@@ -133,7 +163,8 @@ function build(p) {
 export default Object.freeze({
   id: 'fortress',
   label: 'Fortress — Mixed-Material Fort',
-  description: 'Tiered fortresses combining sand berms, timber framing, concrete walls, and steel roofs.',
+  description:
+    'Tiered fortresses combining sand berms, timber framing, concrete walls, and steel roofs.',
   params: PARAMS,
   autoParams,
   build,
