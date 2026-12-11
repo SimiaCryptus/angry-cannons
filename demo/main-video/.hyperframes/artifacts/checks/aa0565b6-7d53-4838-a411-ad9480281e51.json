@@ -24,17 +24,7 @@
     "infoCount": 0,
     "findings": [],
     "duration": 73.5,
-    "samples": [
-      4.083,
-      12.25,
-      20.417,
-      28.583,
-      36.75,
-      44.917,
-      53.083,
-      61.25,
-      69.417
-    ],
+    "samples": [4.083, 12.25, 20.417, 28.583, 36.75, 44.917, 53.083, 61.25, 69.417],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
@@ -62,13 +52,7 @@
     "infoCount": 0,
     "findings": [],
     "enabled": true,
-    "samples": [
-      4.083,
-      20.417,
-      36.75,
-      53.083,
-      69.417
-    ],
+    "samples": [4.083, 20.417, 36.75, 53.083, 69.417],
     "checked": 2,
     "passed": 2
   },
@@ -199,12 +183,7 @@
           "height": 21
         },
         "time": 0.625,
-        "times": [
-          0.25,
-          0.625,
-          0.625,
-          0.625
-        ],
+        "times": [0.25, 0.625, 0.625, 0.625],
         "fontPx": 18,
         "floorPx": 28,
         "seconds": 2.5,
@@ -254,9 +233,7 @@
           "height": 19
         },
         "time": 3.5,
-        "times": [
-          3.5
-        ],
+        "times": [3.5],
         "fontPx": 15,
         "floorPx": 28,
         "seconds": 2.75,
@@ -285,9 +262,7 @@
           "height": 33.38
         },
         "time": 70.125,
-        "times": [
-          70.125
-        ],
+        "times": [70.125],
         "fontPx": 24.8,
         "floorPx": 28,
         "seconds": 3.375,

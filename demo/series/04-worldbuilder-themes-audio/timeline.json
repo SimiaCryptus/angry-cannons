@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "3D Worldbuilder, Themes & Adaptive Audio",
         "subtitle": "Sculpt custom voxel fortresses, share via URL, switch ThemeCAD palettes, and open Tartlet Synth.",
-        "commands": [
-          "Build (B)",
-          "Generate",
-          "Share (#level=)",
-          "ThemeCAD & Synth"
-        ],
+        "commands": ["Build (B)", "Generate", "Share (#level=)", "ThemeCAD & Synth"],
         "theme": "system"
       },
       "id": 1,

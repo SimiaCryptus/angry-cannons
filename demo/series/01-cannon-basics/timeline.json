@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "Cannon Basics & Structural Collapse",
         "subtitle": "Aim the 3D artillery, inspect live load paths, and topple Timber Range.",
-        "commands": [
-          "Pitch / Yaw / Power",
-          "Stress Heatmap",
-          "FIRE (Space)",
-          "Reset (R)"
-        ],
+        "commands": ["Pitch / Yaw / Power", "Stress Heatmap", "FIRE (Space)", "Reset (R)"],
         "theme": "system"
       },
       "id": 1,

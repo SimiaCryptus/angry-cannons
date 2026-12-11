@@ -1,6 +1,11 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
     .fx-ring {
       position: absolute;
       left: 1491px;
@@ -18,9 +23,14 @@
     <div id="fx-2-2-ring" class="fx-ring" data-layout-ignore></div>
   </div>
   <script>
-    const ring = document.getElementById("fx-2-2-ring");
+    const ring = document.getElementById('fx-2-2-ring');
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(ring, { opacity: 0.95, scale: 0.45 }, { opacity: 0, scale: 2.1, duration: 0.65, ease: "power2.out" }, 0.02);
-    window.__timelines["fx-2-2"] = tl;
+    tl.fromTo(
+      ring,
+      { opacity: 0.95, scale: 0.45 },
+      { opacity: 0, scale: 2.1, duration: 0.65, ease: 'power2.out' },
+      0.02
+    );
+    window.__timelines['fx-2-2'] = tl;
   </script>
 </template>

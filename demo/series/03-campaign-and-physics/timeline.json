@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Campaign Archetypes & Material Physics",
         "subtitle": "Blast sand berms, topple concrete towers, and brave crosswinds across 12 stages.",
-        "commands": [
-          "Sand Avalanches",
-          "Concrete Towers",
-          "Steel Citadel",
-          "Wind"
-        ],
+        "commands": ["Sand Avalanches", "Concrete Towers", "Steel Citadel", "Wind"],
         "theme": "system"
       },
       "id": 1,

@@ -32,7 +32,7 @@
   --color-warning: oklch(78% 0.14 80);
   --color-danger: oklch(75.836% 0.14423 24);
 }
-[data-theme="mainMenu"] {
+[data-theme='mainMenu'] {
   --color-sky-top: oklch(28% 0.08 264);
   --color-sky-horizon: oklch(52% 0.12 315);
   --color-ground: oklch(34% 0.07 152);
@@ -65,7 +65,7 @@
   --color-warning: oklch(78% 0.14 80);
   --color-danger: oklch(75.836% 0.14423 24);
 }
-[data-theme="newGame"] {
+[data-theme='newGame'] {
   --color-sky-top: oklch(72% 0.12 242);
   --color-sky-horizon: oklch(93% 0.05 90);
   --color-ground: oklch(66% 0.12 138);
@@ -98,7 +98,7 @@
   --color-warning: oklch(49.308% 0.10564 80);
   --color-danger: oklch(46% 0.15 24);
 }
-[data-theme="hardcoreMode"] {
+[data-theme='hardcoreMode'] {
   --color-sky-top: oklch(14% 0.02 260);
   --color-sky-horizon: oklch(24% 0.04 260);
   --color-ground: oklch(28% 0.05 140);
@@ -131,7 +131,7 @@
   --color-warning: oklch(84% 0.14 80);
   --color-danger: oklch(77.495% 0.13205 24);
 }
-[data-theme="synthwave"] {
+[data-theme='synthwave'] {
   --color-sky-top: oklch(24% 0.12 292);
   --color-sky-horizon: oklch(56% 0.19 342);
   --color-ground: oklch(32% 0.11 285);
@@ -164,7 +164,7 @@
   --color-warning: oklch(80% 0.14 80);
   --color-danger: oklch(76.375% 0.14023 24);
 }
-[data-theme="hydroZone"] {
+[data-theme='hydroZone'] {
   --color-sky-top: oklch(30% 0.1 242);
   --color-sky-horizon: oklch(62% 0.13 198);
   --color-ground: oklch(38% 0.09 212);
@@ -197,7 +197,7 @@
   --color-warning: oklch(80% 0.14 80);
   --color-danger: oklch(76.375% 0.14023 24);
 }
-[data-theme="jungleBiome"] {
+[data-theme='jungleBiome'] {
   --color-sky-top: oklch(32% 0.09 162);
   --color-sky-horizon: oklch(64% 0.14 126);
   --color-ground: oklch(36% 0.1 144);
@@ -230,7 +230,7 @@
   --color-warning: oklch(78% 0.14 80);
   --color-danger: oklch(75.836% 0.14423 24);
 }
-[data-theme="questLog"] {
+[data-theme='questLog'] {
   --color-sky-top: oklch(78% 0.09 78);
   --color-sky-horizon: oklch(93% 0.06 64);
   --color-ground: oklch(68% 0.1 68);
@@ -263,7 +263,7 @@
   --color-warning: oklch(49.308% 0.10564 80);
   --color-danger: oklch(46% 0.15 24);
 }
-[data-theme="powerUp"] {
+[data-theme='powerUp'] {
   --color-sky-top: oklch(78% 0.11 178);
   --color-sky-horizon: oklch(94% 0.05 148);
   --color-ground: oklch(70% 0.12 142);
@@ -296,7 +296,7 @@
   --color-warning: oklch(49.308% 0.10564 80);
   --color-danger: oklch(46% 0.15 24);
 }
-[data-theme="canyonPop"] {
+[data-theme='canyonPop'] {
   --color-sky-top: oklch(68% 0.16 244);
   --color-sky-horizon: oklch(86% 0.12 68);
   --color-ground: oklch(64% 0.15 48);
@@ -329,7 +329,7 @@
   --color-warning: oklch(49.308% 0.10564 80);
   --color-danger: oklch(46% 0.15 24);
 }
-[data-theme="acmeCarnival"] {
+[data-theme='acmeCarnival'] {
   --color-sky-top: oklch(24% 0.12 278);
   --color-sky-horizon: oklch(54% 0.16 30);
   --color-ground: oklch(34% 0.11 168);

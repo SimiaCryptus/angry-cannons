@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "Cartoon Ordnance & Mid-Air Specials",
         "subtitle": "Unleash Cluster Shots, Cartoon Anvils, and armor-piercing Bunker Drills.",
-        "commands": [
-          "SPLIT",
-          "ANVIL",
-          "DRILL",
-          "SPECIAL (Space)"
-        ],
+        "commands": ["SPLIT", "ANVIL", "DRILL", "SPECIAL (Space)"],
         "theme": "system"
       },
       "id": 1,
