@@ -592,7 +592,6 @@ let lastTime = performance.now();
 let accum = 0;
 
 function tick(now) {
-  requestAnimationFrame(tick);
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
@@ -649,6 +648,7 @@ function tick(now) {
     discreteKey: `${sim.status}|${currentLevel?.name || ''}`,
   });
 
+  if (xrSession) xrSession.update(dt);
   renderer.render(sim, palette, dt, now / 1000);
   hud.syncSim(sim);
 }
@@ -663,4 +663,70 @@ window.__angryCannons = {
   chromaticGraph,
 };
 
-requestAnimationFrame(tick);
+let xrSession = null;
+
+async function enterAngryCannonsXR(ctx = {}) {
+  const { CognotikXR } = await import('cognotik-xr');
+  paused = false;
+  if (editor.open) toggleEditor(false, { syncUrl: false });
+  const prevCam = renderer.camera;
+  renderer.camera = renderer.perspCamera;
+  renderer.xrActive = true;
+
+  xrSession = await CognotikXR.start({
+    renderer: renderer.renderer,
+    scene: renderer.scene,
+    camera: renderer.perspCamera,
+    controls: renderer.controls,
+    contentRoot: renderer.worldRoot,
+    tabletopSizeMeters: 0.92,
+    simulator: Boolean(ctx.simulator),
+    onSelect: () => {
+      const p = sim.fire();
+      if (p) audio.sfx.playCannonFire?.(sim.cannon?.power ?? 0.7);
+    },
+    hud: {
+      controls: [
+        {
+          id: 'fire',
+          label: 'Fire!',
+          onClick: () => {
+            const p = sim.fire();
+            if (p) audio.sfx.playCannonFire?.(sim.cannon?.power ?? 0.7);
+          },
+        },
+        {
+          id: 'reset',
+          label: 'Reset',
+          onClick: () => loadLevel(currentLevel, false),
+        },
+        {
+          id: 'next',
+          label: 'Next Stage',
+          onClick: () => {
+            currentCampaignIdx = (currentCampaignIdx + 1) % 8;
+            loadLevel(buildCampaignLevel(currentCampaignIdx, { classic: classicMode }), true);
+          },
+        },
+      ],
+    },
+    onSessionEnd: () => {
+      renderer.xrActive = false;
+      renderer.camera = prevCam;
+      xrSession = null;
+    },
+  });
+  return xrSession;
+}
+
+if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'function') {
+  window.CognotikGameBar.registerXR({
+    enter: enterAngryCannonsXR,
+    exit: () => xrSession && xrSession.end(),
+  });
+}
+document.addEventListener('cognotik:xrrequest', (ev) => {
+  enterAngryCannonsXR((ev && ev.detail) || {}).catch((err) => console.warn('[angry-cannons XR]', err));
+});
+
+renderer.renderer.setAnimationLoop(tick);

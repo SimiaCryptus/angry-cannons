@@ -23,5 +23,18 @@
   "section": "games",
   "icon": "AC",
   "launchLabel": "Play Angry Cannons",
-  "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link."
+  "pitch": "Aim a cartoon cannon at destructible 3D block fortresses where nothing is invincible. Blast sand, wood, concrete, and steel with trick shells, topple towers onto bullseye targets, and build custom stages to share by link.",
+  "xr": {
+    "tier": "native-xr",
+    "modes": [
+      "immersive-ar",
+      "immersive-vr"
+    ],
+    "inputs": [
+      "hand-tracking",
+      "controllers",
+      "gaze-pinch"
+    ],
+    "comfort": "comfortable"
+  }
 }

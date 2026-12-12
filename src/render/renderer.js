@@ -72,11 +72,15 @@ export class Renderer {
     this.dirLight.shadow.bias = -0.0005;
     this.scene.add(this.dirLight);
 
+    this.worldRoot = new THREE.Group();
+    this.worldRoot.name = 'angry-cannons-world';
+    this.scene.add(this.worldRoot);
+
     this.sceneTheme = new SceneTheme(this.scene, this.hemiLight, this.dirLight);
-    this.voxelMesh = new VoxelMesh(this.scene);
-    this.cannonMesh = new CannonMesh(this.scene);
-    this.targetPool = new TargetMeshPool(this.scene);
-    this.effects = new EffectsPool(this.scene);
+    this.voxelMesh = new VoxelMesh(this.worldRoot);
+    this.cannonMesh = new CannonMesh(this.worldRoot);
+    this.targetPool = new TargetMeshPool(this.worldRoot);
+    this.effects = new EffectsPool(this.worldRoot);
 
     // Dynamic detached voxel clusters mesh
     this.clusterMesh = new THREE.InstancedMesh(
@@ -88,7 +92,7 @@ export class Renderer {
     this.clusterMesh.receiveShadow = true;
     this.clusterMesh.count = 0;
     this.clusterMesh.frustumCulled = false;
-    this.scene.add(this.clusterMesh);
+    this.worldRoot.add(this.clusterMesh);
 
     // Projectiles group
     this.projMeshes = new Map();
@@ -107,7 +111,7 @@ export class Renderer {
       })
     );
     this.cursorMesh.visible = false;
-    this.scene.add(this.cursorMesh);
+    this.worldRoot.add(this.cursorMesh);
 
     this.followCam = true;
     this.editorMode = false;
@@ -215,7 +219,7 @@ export class Renderer {
     }
     m = new THREE.Mesh(geo, mat);
     m.castShadow = true;
-    this.scene.add(m);
+    this.worldRoot.add(m);
     this.projMeshes.set(p.id, m);
     return m;
   }
@@ -339,7 +343,7 @@ export class Renderer {
     }
     for (const [id, m] of this.projMeshes.entries()) {
       if (!activeProjIds.has(id)) {
-        this.scene.remove(m);
+        this.worldRoot.remove(m);
         this.projMeshes.delete(id);
       }
     }
@@ -347,6 +351,7 @@ export class Renderer {
     // 5. Update particle effects & optional follow-cam
     this.effects.update(dt);
     if (
+      !this.xrActive &&
       this.followCam &&
       !this.editorMode &&
       !this.classicMode &&
@@ -357,17 +362,21 @@ export class Renderer {
       const desired = new THREE.Vector3(lead.pos.x, Math.max(4, lead.pos.y), lead.pos.z);
       this.controls.target.lerp(desired, Math.min(1, dt * 4.2));
     }
-    this.controls.update();
+    if (!this.xrActive && this.controls.enabled) {
+      this.controls.update();
+    }
 
-    // Apply subtle screen shake
+    // Apply subtle screen shake (disabled in XR for comfort)
     const savedPos = this.camera.position.clone();
-    if (this.effects.shake > 0.01 && !this.effects.reducedMotion) {
+    if (!this.xrActive && this.effects.shake > 0.01 && !this.effects.reducedMotion) {
       const s = this.effects.shake * 0.45;
       this.camera.position.x += (Math.random() - 0.5) * s;
       this.camera.position.y += (Math.random() - 0.5) * s;
     }
 
     this.renderer.render(this.scene, this.camera);
-    this.camera.position.copy(savedPos);
+    if (!this.xrActive) {
+      this.camera.position.copy(savedPos);
+    }
   }
 }

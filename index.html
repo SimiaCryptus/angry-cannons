@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="cognotik-xr" content="native" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' blob: https://unpkg.com 'sha256-lptZYk4dz6PAHznY3GQsnQ4sXJ/9pioWhAeOv8ViXzI='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://unpkg.com; object-src 'none'; base-uri 'self'"
+      content="default-src 'self'; script-src 'self' blob: https://unpkg.com 'sha256-ABmhAVtPnFTkzzTi8Ta76I4NsgCKILsC+CEdMY0h5AE='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://unpkg.com; object-src 'none'; base-uri 'self'"
     />
     <title>Angry Cannons — Structural Voxel Artillery</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -17,8 +18,9 @@
     <script type="importmap">
       {
         "imports": {
-          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+          "three": "/lib/xr/vendor/three/three.module.js",
+          "three/addons/": "/lib/xr/vendor/three/addons/",
+          "cognotik-xr": "/lib/xr/cognotik-xr.js"
         }
       }
     </script>
