@@ -38,6 +38,7 @@
     <header class="hud-top">
       <div class="hud-group">
         <select id="level-select" class="hud-select" aria-label="Campaign Level"></select>
+        <select id="difficulty-select" class="hud-select" aria-label="Difficulty"></select>
         <span id="level-briefing" class="briefing-pill"></span>
       </div>
 
@@ -293,6 +294,10 @@
         <p id="welcome-mode-desc" class="muted-note mode-desc">
           3D fortresses, lateral yaw aiming, and trick cannonballs.
         </p>
+        <label class="welcome-diff-row">
+          <span>Difficulty</span>
+          <select id="welcome-difficulty-select" class="hud-select" aria-label="Difficulty"></select>
+        </label>
         <div id="welcome-best" class="welcome-best"></div>
 
         <button id="btn-welcome-play" type="button" class="btn-primary btn-play-cta">Play</button>

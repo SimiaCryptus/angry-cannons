@@ -7,12 +7,25 @@ import { getAmmo } from './ammo.js';
 
 let nextProjId = 1;
 
-export function createProjectile(ammoId, pos, vel) {
-  const def = getAmmo(ammoId);
+export function createProjectile(ammoId, pos, vel, difficulty = null) {
+  const baseDef = getAmmo(ammoId);
+  const damageScale = difficulty?.damageScale ?? 1;
+  const blastRadiusScale = difficulty?.blastRadiusScale ?? 1;
+  const def =
+    damageScale === 1 && blastRadiusScale === 1
+      ? baseDef
+      : {
+          ...baseDef,
+          damage: baseDef.damage * damageScale,
+          blastDamage: baseDef.blastDamage * damageScale,
+          blastRadius: baseDef.blastRadius * blastRadiusScale,
+        };
   return {
     id: nextProjId++,
     ammoId: def.id,
     def,
+    damageScale,
+    blastRadiusScale,
     pos: { x: pos.x, y: pos.y, z: pos.z },
     vel: { x: vel.x, y: vel.y, z: vel.z },
     radius: def.radius,
@@ -135,14 +148,24 @@ export function activateProjectileSpecial(proj, world, targets, events) {
       { dy: -1.8, dz: -1.6 },
       { dy: -2.6, dz: 1.8 },
     ];
+    const dmgScale = proj.damageScale ?? 1;
+    const radScale = proj.blastRadiusScale ?? 1;
     for (const sp of spreads) {
       const child = createProjectile('iron', proj.pos, {
         x: proj.vel.x * 1.04,
         y: proj.vel.y + sp.dy,
         z: proj.vel.z + sp.dz,
       });
+      child.damageScale = dmgScale;
+      child.blastRadiusScale = radScale;
       child.radius = 0.36;
-      child.def = { ...child.def, damage: 62, blastRadius: 1.35, blastDamage: 45, bounces: 0 };
+      child.def = {
+        ...child.def,
+        damage: 62 * dmgScale,
+        blastRadius: 1.35 * radScale,
+        blastDamage: 45 * dmgScale,
+        bounces: 0,
+      };
       child.bouncesLeft = 0;
       children.push(child);
     }

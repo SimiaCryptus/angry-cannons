@@ -11,6 +11,8 @@ export class HudController {
     this.cb = callbacks;
     this.el = {
       levelSelect: document.getElementById('level-select'),
+      difficultySelect: document.getElementById('difficulty-select'),
+      welcomeDifficultySelect: document.getElementById('welcome-difficulty-select'),
       classicBadge: document.getElementById('hud-classic-badge'),
       score: document.getElementById('hud-score'),
       best: document.getElementById('hud-best'),
@@ -112,6 +114,11 @@ export class HudController {
     this.el.levelSelect?.addEventListener('change', (e) => {
       this.cb.onSelectCampaign(Number(e.target.value));
     });
+    const onDiffChange = (e) => {
+      this.cb.onSelectDifficulty?.(e.target.value);
+    };
+    this.el.difficultySelect?.addEventListener('change', onDiffChange);
+    this.el.welcomeDifficultySelect?.addEventListener('change', onDiffChange);
     const emitAim = () => {
       this.cb.onAimChange(
         Number(this.el.yawSlider.value),
@@ -171,6 +178,26 @@ export class HudController {
 
     this.el.overlayNext?.addEventListener('click', () => this.cb.onNextLevel());
     this.el.overlayRetry?.addEventListener('click', () => this.cb.onReset());
+  }
+
+  populateDifficultyControls(difficultySync) {
+    if (!difficultySync) return;
+    if (this.el.difficultySelect) difficultySync.populateSelect(this.el.difficultySelect);
+    if (this.el.welcomeDifficultySelect) {
+      difficultySync.populateSelect(this.el.welcomeDifficultySelect);
+    }
+  }
+
+  syncDifficulty(difficultyId) {
+    if (this.el.difficultySelect && this.el.difficultySelect.value !== difficultyId) {
+      this.el.difficultySelect.value = difficultyId;
+    }
+    if (
+      this.el.welcomeDifficultySelect &&
+      this.el.welcomeDifficultySelect.value !== difficultyId
+    ) {
+      this.el.welcomeDifficultySelect.value = difficultyId;
+    }
   }
 
   toast(msg, duration = 2600) {

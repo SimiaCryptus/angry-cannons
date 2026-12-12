@@ -15,6 +15,12 @@ import { decodeLevelHash, exportLevel } from './world/level-loader.js';
 import { HudController } from './ui/hud.js';
 import { EditorController } from './ui/editor.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import {
+  createDifficultySync,
+  DEFAULT_DIFFICULTY,
+  normalizeDifficulty,
+} from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 
 const canvas = document.getElementById('game-canvas');
 const tartletPlayer = document.getElementById('tartlet-player');
@@ -128,6 +134,12 @@ const urlSettings = createUrlSettings({
       parse: parsers.bool,
       serialize: (v) => (v ? '1' : null),
     },
+    difficulty: {
+      key: 'difficulty',
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+      serialize: (v) => (v === DEFAULT_DIFFICULTY ? null : v),
+    },
   },
 });
 
@@ -137,6 +149,32 @@ let paused = false;
 let currentLevel = null;
 let sim = null;
 let editorSnapshotLevel = null;
+let currentDifficultyConfig = getDifficultyConfig(DEFAULT_DIFFICULTY);
+
+const difficultySync = createDifficultySync({
+  onApply(info, { source }) {
+    currentDifficultyConfig = getDifficultyConfig(info.id);
+    hud?.syncDifficulty(info.id);
+
+    if (source === 'game' || source === 'bar' || source === 'storage') {
+      urlSettings.write({ difficulty: info.id });
+    }
+
+    if (!sim || !currentLevel) return;
+
+    if (!editor.open && (sim.shotsFired === 0 || hud?.isWelcomeOpen())) {
+      loadLevel(currentLevel, false);
+      if ((source === 'game' || source === 'bar') && !hud?.isWelcomeOpen()) {
+        hud?.toast(`Difficulty: ${info.label}`, 1800);
+      }
+    } else if (sim.status === 'playing') {
+      sim.setDifficulty(currentDifficultyConfig);
+      if (source === 'game' || source === 'bar' || source === 'storage') {
+        hud?.toast(`Difficulty: ${info.label} (full ammo/wind on reset)`, 2600);
+      }
+    }
+  },
+});
 
 function clearCustomLevelHash() {
   if (location.hash && location.hash.includes('level=')) {
@@ -219,7 +257,7 @@ function loadLevel(level, frameCam = true) {
   if (level.campaign && Number.isInteger(level.campaign.index)) {
     currentCampaignIdx = level.campaign.index;
   }
-  sim = new Simulation(level, 1337 + (level.biomeIndex || 0) * 31);
+  sim = new Simulation(level, 1337 + (level.biomeIndex || 0) * 31, currentDifficultyConfig);
   chromaticGraph.setBiomeIndex(level.biomeIndex || 0);
   if (frameCam) renderer.frameLevel(level);
   hud?.syncLevelMeta(level);
@@ -254,6 +292,10 @@ hud = new HudController({
     clearCustomLevelHash();
     urlSettings.write({ level: idx });
     loadLevel(buildCampaignLevel(idx, { classic: classicMode }), true);
+  },
+  onSelectDifficulty: (nextId) => {
+    audio.sfx.playUiClick();
+    difficultySync.set(nextId);
   },
   onAimChange: (yaw, pitch, power) => {
     sim.setAim(yaw, pitch, power);
@@ -347,6 +389,7 @@ hud.buildThemePicker(themes, themeSync.getTheme(), (id) => {
   audio.sfx.playUiClick();
   themeSync.select(id);
 });
+hud.populateDifficultyControls(difficultySync);
 
 function toggleEditor(forceState = null, { syncUrl = true } = {}) {
   const next = forceState !== null ? forceState : !editor.open;
@@ -584,6 +627,9 @@ urlSettings.onNavigate((next) => {
   } else if (!location.hash.includes('level=') && next.level !== currentCampaignIdx) {
     loadLevel(buildCampaignLevel(next.level, { classic: classicMode }), true);
   }
+  if (next.difficulty !== difficultySync.get()) {
+    difficultySync.set(next.difficulty);
+  }
   toggleEditor(next.editor, { syncUrl: false });
 });
 
@@ -661,6 +707,8 @@ window.__angryCannons = {
   hud,
   audio,
   chromaticGraph,
+  difficultySync,
+  getDifficultyConfig: () => currentDifficultyConfig,
 };
 
 let xrSession = null;

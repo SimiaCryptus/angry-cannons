@@ -3,7 +3,6 @@
  * Manages cannon firing, projectiles, granular sand, structural integrity,
  * detached clusters, bullseye targets, scoring, combos, and win/loss state.
  */
-import { VOXEL } from '../world/voxel.js';
 import { getMaterial } from './materials.js';
 import { buildWorld } from '../world/level-loader.js';
 import { mulberry32 } from './rng.js';
@@ -12,13 +11,15 @@ import { solveStructuralIntegrity, computeStructuralStress } from './structural.
 import { createCluster, stepCluster } from './cluster.js';
 import { createProjectile, stepProjectile, activateProjectileSpecial } from './projectile.js';
 import { createTarget } from './target.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 
 export const GRAVITY = -22.0;
 export const FIXED_DT = 1 / 60;
 
 export class Simulation {
-  constructor(level, seed = 1337) {
+  constructor(level, seed = 1337, difficultyConfig = null) {
     this.level = level;
+    this.difficulty = difficultyConfig || getDifficultyConfig('grade-10');
     this.classicMode = Boolean(level.classic || (level.size && level.size[2] === 1));
     this.rng = mulberry32(seed);
     this.world = buildWorld(level);
@@ -37,12 +38,38 @@ export class Simulation {
       recoil: 0,
     };
 
-    this.ammoQueue = [...level.ammo];
+    const baseAmmo = [...level.ammo];
+    const ammoDelta = this.difficulty.ammoDelta || 0;
+    if (ammoDelta > 0) {
+      for (let i = 0; i < ammoDelta; i++) {
+        baseAmmo.push('iron');
+      }
+    } else if (ammoDelta < 0) {
+      const minAmmo = Math.min(
+        baseAmmo.length,
+        Math.max(3, Math.ceil(level.targets.length * 0.75))
+      );
+      const nextLen = Math.max(minAmmo, baseAmmo.length + ammoDelta);
+      baseAmmo.length = nextLen;
+    }
+    this.ammoQueue = baseAmmo;
     this.selectedAmmoIndex = 0;
-    this.targets = level.targets.map((spec, i) => createTarget(spec, i));
+
+    const hpScale = this.difficulty.targetHpScale ?? 1;
+    this.targets = level.targets.map((spec, i) => {
+      const t = createTarget(spec, i);
+      if (hpScale !== 1) {
+        const scaledHp = Math.max(10, Math.round(t.maxHp * hpScale));
+        t.hp = scaledHp;
+        t.maxHp = scaledHp;
+      }
+      return t;
+    });
     this.projectiles = [];
     this.clusters = [];
-    this.wind = [...(level.wind || [0, 0])];
+    const baseWind = level.wind || [0, 0];
+    const windScale = this.difficulty.windScale ?? 1;
+    this.wind = [baseWind[0] * windScale || 0, baseWind[1] * windScale || 0];
 
     this.score = 0;
     this.combo = 0;
@@ -103,10 +130,15 @@ export class Simulation {
     };
   }
 
+  setDifficulty(difficultyConfig) {
+    this.difficulty = difficultyConfig || getDifficultyConfig('grade-10');
+  }
+
   /**
    * Computes parabolic trajectory preview points for the HUD / 3D aim arc.
    */
-  getTrajectoryPreview(steps = 22, stepDt = 0.065) {
+  getTrajectoryPreview(steps = this.difficulty?.trajectorySteps ?? 22, stepDt = 0.065) {
+    if (steps <= 0) return [];
     const pts = [];
     const pos = this.getMuzzlePos();
     const vel = this.getMuzzleVelocity();
@@ -140,7 +172,7 @@ export class Simulation {
 
     const pos = this.getMuzzlePos();
     const vel = this.getMuzzleVelocity();
-    const proj = createProjectile(ammoId, pos, vel);
+    const proj = createProjectile(ammoId, pos, vel, this.difficulty);
     this.projectiles.push(proj);
     this.cannon.recoil = 1.0;
     this.shotsFired++;
@@ -287,18 +319,19 @@ export class Simulation {
     this._stepTargets(dt);
 
     // 6. Process scoring from events
+    const scoreMult = this.difficulty?.scoreMultiplier ?? 1;
     for (const ev of this.events) {
       if (ev.type === 'voxelBreak' || (ev.type === 'voxelHit' && ev.destroyed)) {
         const mat = getMaterial(ev.id);
         const mult = 1 + Math.min(4, Math.floor(this.combo));
-        this.score += mat.scoreValue * mult;
+        this.score += Math.round(mat.scoreValue * mult * scoreMult);
         this._bumpCombo(0.15);
       } else if (ev.type === 'targetKill') {
         this._bumpCombo(1.0);
         const mult = 1 + Math.min(4, Math.floor(this.combo));
         const bonus =
           ev.reason === 'crush' || ev.reason === 'fall' ? 750 : ev.reason === 'direct' ? 500 : 250;
-        this.score += (ev.target.score + bonus) * mult;
+        this.score += Math.round((ev.target.score + bonus) * mult * scoreMult);
       }
     }
 
@@ -316,7 +349,8 @@ export class Simulation {
           this.settleTimer += dt;
           if (this.settleTimer >= 0.75) {
             // Award unused shot bonus
-            this.score += this.ammoQueue.length * 1500;
+            const scoreMult = this.difficulty?.scoreMultiplier ?? 1;
+            this.score += Math.round(this.ammoQueue.length * 1500 * scoreMult);
             this.status = 'won';
             this.events.push({ type: 'levelWon', score: this.score, stars: this.getStars() });
           }

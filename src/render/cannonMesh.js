@@ -61,11 +61,11 @@ export class CannonMesh {
 
     scene.add(this.root);
 
-    // Parabolic aim trajectory dots
+    // Parabolic aim trajectory dots (up to 40 for Grade 3 full-arc preview)
     this.arcDots = [];
     const dotGeo = new THREE.SphereGeometry(0.16, 8, 8);
     this.dotMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.85 });
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 40; i++) {
       const dot = new THREE.Mesh(dotGeo, this.dotMat);
       dot.visible = false;
       scene.add(dot);
@@ -92,9 +92,10 @@ export class CannonMesh {
     this.trimMat.color.copy(sceneTheme.colors.cannon);
     this.dotMat.color.copy(sceneTheme.colors.projectile);
 
+    const steps = sim.difficulty?.trajectorySteps ?? 22;
     const pts =
-      showArc && sim.status === 'playing' && sim.ammoQueue.length > 0
-        ? sim.getTrajectoryPreview(22, 0.065)
+      showArc && sim.status === 'playing' && sim.ammoQueue.length > 0 && steps > 0
+        ? sim.getTrajectoryPreview(steps, 0.065)
         : [];
     for (let i = 0; i < this.arcDots.length; i++) {
       const dot = this.arcDots[i];

@@ -599,6 +599,25 @@ input:focus-visible {
   min-height: 2.2em;
 }
 
+.welcome-diff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--color-surface-2);
+  border: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.welcome-diff-row .hud-select {
+  flex: 1 1 auto;
+  max-width: 220px;
+}
+
 .welcome-best {
   font-size: 0.78rem;
   font-weight: 700;
