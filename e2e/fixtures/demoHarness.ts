@@ -97,6 +97,11 @@ export async function waitForGameReady(page: Page): Promise<void> {
     },
     { timeout: 20_000 },
   );
+  const welcomePlay = page.locator("#welcome-overlay.open #btn-welcome-play");
+  if (await welcomePlay.isVisible().catch(() => false)) {
+    await welcomePlay.click();
+    await page.locator("#welcome-overlay.open").waitFor({ state: "hidden", timeout: 5_000 }).catch(() => {});
+  }
   await page.evaluate(
     () =>
       new Promise<void>((resolve) =>

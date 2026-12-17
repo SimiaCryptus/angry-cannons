@@ -102,6 +102,10 @@ function writeInstancedScene(templateFile, instanceId, templateId, tokens = {}) 
   )
     .replaceAll(`data-composition-id="${templateId}"`, `data-composition-id="${instanceId}"`)
     .replaceAll(`window.__timelines["${templateId}"]`, `window.__timelines["${instanceId}"]`)
+    .replaceAll(
+      `window.__timelines['${templateId}']`,
+      `window.__timelines['${instanceId}']`,
+    )
     .replaceAll(`__COMP_ID__`, instanceId);
   for (const [k, v] of Object.entries(tokens)) {
     instanced = instanced.replaceAll(`__${k}__`, String(v));
