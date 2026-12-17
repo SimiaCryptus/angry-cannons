@@ -3,8 +3,8 @@
   "slug": "01-cannon-basics",
   "title": "Episode 1 — Cannon Basics & Structural Collapse",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-17T10:29:38.796Z",
-  "clockOriginEpochMs": 1797503270286,
+  "generatedAt": "2026-12-17T12:53:11.573Z",
+  "clockOriginEpochMs": 1797511891034,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 100760,
-    "rawVideoDurationMs": 100240
+    "durationMs": 93720,
+    "rawVideoDurationMs": 93200
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2536,
-      "durationMs": 2526,
+      "startMs": 9,
+      "endMs": 2551,
+      "durationMs": 2542,
       "label": "Cannon Basics & Structural Collapse"
     },
     "gameplay": {
-      "startMs": 2536,
-      "endMs": 95752,
-      "durationMs": 93216,
+      "startMs": 2551,
+      "endMs": 88459,
+      "durationMs": 85908,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 95752,
-      "endMs": 100179,
-      "durationMs": 4427,
+      "startMs": 88459,
+      "endMs": 92864,
+      "durationMs": 4405,
       "label": "Explore Angry Cannons · 3D Voxel Artillery"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Cannon basics, stress heatmap, and structural collapse",
         "status": "passed",
         "startMs": 0,
-        "endMs": 100181,
-        "durationMs": 100224
+        "endMs": 92866,
+        "durationMs": 92984
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Cannon Basics & Structural Collapse",
-      "startMs": 10,
-      "endMs": 2536,
+      "startMs": 9,
+      "endMs": 2551,
       "box": {
-        "x": 164.3,
-        "y": 323.9,
-        "width": 1111.5,
-        "height": 370.4,
-        "normX": 0.1141,
-        "normY": 0.3239,
-        "normWidth": 0.7719,
-        "normHeight": 0.3704
+        "x": 168.4,
+        "y": 334.2,
+        "width": 1103.2,
+        "height": 367.6,
+        "normX": 0.1169,
+        "normY": 0.3342,
+        "normWidth": 0.7661,
+        "normHeight": 0.3676
       },
       "data": {
         "badge": "Episode 1",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2526
+      "durationMs": 2542
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 6498,
-      "endMs": 15138,
+      "startMs": 5768,
+      "endMs": 14408,
       "durationMs": 8640,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "opening",
-      "startMs": 15617,
-      "endMs": 18003,
+      "startMs": 14891,
+      "endMs": 15947,
       "data": {
         "slug": "opening",
         "narrative": "Timber Range opening view with the chunky cartoon cannon, parabolic aim controls, and destructible voxel fortress.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 2386
+      "durationMs": 1056
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 18003,
-      "endMs": 25203,
+      "startMs": 15947,
+      "endMs": 23147,
       "durationMs": 7200,
       "data": {
         "cueIndex": 2,
@@ -121,20 +121,20 @@
     {
       "kind": "click",
       "label": "btn-stress",
-      "startMs": 20650,
-      "endMs": 21314,
+      "startMs": 19041,
+      "endMs": 19835,
       "point": {
-        "x": 283,
+        "x": 282.5,
         "y": 71,
-        "normX": 0.1965,
+        "normX": 0.1962,
         "normY": 0.071
       },
       "box": {
-        "x": 251.8,
+        "x": 251.2,
         "y": 55,
         "width": 62.5,
         "height": 32,
-        "normX": 0.1748,
+        "normX": 0.1745,
         "normY": 0.055,
         "normWidth": 0.0434,
         "normHeight": 0.032
@@ -147,16 +147,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18004
+        "glideStartMs": 15947
       },
       "id": 5,
-      "durationMs": 664
+      "durationMs": 794
     },
     {
       "kind": "screenshot",
       "label": "stress-heatmap",
-      "startMs": 25676,
-      "endMs": 28419,
+      "startMs": 23619,
+      "endMs": 24722,
       "data": {
         "slug": "stress-heatmap",
         "narrative": "Live structural stress heatmap visualizing compressive load paths and cantilever strain across the timber structure.",
@@ -164,25 +164,25 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 2743
+      "durationMs": 1103
     },
     {
       "kind": "click",
       "label": "btn-stress",
-      "startMs": 31038,
-      "endMs": 31579,
+      "startMs": 27442,
+      "endMs": 28073,
       "point": {
-        "x": 283,
+        "x": 282.5,
         "y": 71,
-        "normX": 0.1965,
+        "normX": 0.1962,
         "normY": 0.071
       },
       "box": {
-        "x": 251.8,
+        "x": 251.2,
         "y": 55,
         "width": 62.5,
         "height": 32,
-        "normX": 0.1748,
+        "normX": 0.1745,
         "normY": 0.055,
         "normWidth": 0.0434,
         "normHeight": 0.032
@@ -195,28 +195,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28419
+        "glideStartMs": 24722
       },
       "id": 7,
-      "durationMs": 541
+      "durationMs": 631
     },
     {
       "kind": "click",
       "label": "btn-cam",
-      "startMs": 34421,
-      "endMs": 34994,
+      "startMs": 30907,
+      "endMs": 31525,
       "point": {
-        "x": 348.5,
+        "x": 347.9,
         "y": 71,
-        "normX": 0.242,
+        "normX": 0.2416,
         "normY": 0.071
       },
       "box": {
-        "x": 322.2,
+        "x": 321.7,
         "y": 55,
         "width": 52.5,
         "height": 32,
-        "normX": 0.2238,
+        "normX": 0.2234,
         "normY": 0.055,
         "normWidth": 0.0364,
         "normHeight": 0.032
@@ -229,16 +229,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31579
+        "glideStartMs": 28073
       },
       "id": 8,
-      "durationMs": 573
+      "durationMs": 618
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 34994,
-      "endMs": 42034,
+      "startMs": 31525,
+      "endMs": 38565,
       "durationMs": 7040,
       "data": {
         "cueIndex": 3,
@@ -251,8 +251,8 @@
     {
       "kind": "click",
       "label": "IRON",
-      "startMs": 38031,
-      "endMs": 38699,
+      "startMs": 34275,
+      "endMs": 34850,
       "point": {
         "x": 113.8,
         "y": 933,
@@ -276,16 +276,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35018
+        "glideStartMs": 31547
       },
       "id": 10,
-      "durationMs": 668
+      "durationMs": 575
     },
     {
       "kind": "range",
       "label": "aim-pitch",
-      "startMs": 38723,
-      "endMs": 41674,
+      "startMs": 34876,
+      "endMs": 37799,
       "point": {
         "x": 212.1,
         "y": 893,
@@ -310,13 +310,13 @@
         "value": 24
       },
       "id": 11,
-      "durationMs": 2951
+      "durationMs": 2923
     },
     {
       "kind": "range",
       "label": "aim-yaw",
-      "startMs": 41674,
-      "endMs": 44557,
+      "startMs": 37799,
+      "endMs": 40653,
       "point": {
         "x": 590.2,
         "y": 893,
@@ -341,13 +341,13 @@
         "value": 0
       },
       "id": 12,
-      "durationMs": 2883
+      "durationMs": 2854
     },
     {
       "kind": "range",
       "label": "aim-power",
-      "startMs": 44557,
-      "endMs": 47526,
+      "startMs": 40653,
+      "endMs": 43500,
       "point": {
         "x": 968.3,
         "y": 893,
@@ -372,13 +372,13 @@
         "value": 22
       },
       "id": 13,
-      "durationMs": 2969
+      "durationMs": 2847
     },
     {
       "kind": "click",
       "label": "btn-fire",
-      "startMs": 50176,
-      "endMs": 50784,
+      "startMs": 46233,
+      "endMs": 46818,
       "point": {
         "x": 1211.7,
         "y": 883.5,
@@ -403,16 +403,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47526
+        "glideStartMs": 43500
       },
       "id": 14,
-      "durationMs": 608
+      "durationMs": 585
     },
     {
       "kind": "screenshot",
       "label": "first-impact",
-      "startMs": 54434,
-      "endMs": 57254,
+      "startMs": 50455,
+      "endMs": 51469,
       "data": {
         "slug": "first-impact",
         "narrative": "Timber beams splinter and collapse under the kinetic punch of an Iron Ball.",
@@ -420,13 +420,13 @@
         "index": 3
       },
       "id": 15,
-      "durationMs": 2820
+      "durationMs": 1014
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 57271,
-      "endMs": 64871,
+      "startMs": 51479,
+      "endMs": 59079,
       "durationMs": 7600,
       "data": {
         "cueIndex": 4,
@@ -439,8 +439,8 @@
     {
       "kind": "click",
       "label": "BOOM",
-      "startMs": 59547,
-      "endMs": 60233,
+      "startMs": 53881,
+      "endMs": 54442,
       "point": {
         "x": 176.5,
         "y": 933,
@@ -464,16 +464,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57288
+        "glideStartMs": 51490
       },
       "id": 17,
-      "durationMs": 686
+      "durationMs": 561
     },
     {
       "kind": "range",
       "label": "aim-pitch",
-      "startMs": 60247,
-      "endMs": 62689,
+      "startMs": 54457,
+      "endMs": 57105,
       "point": {
         "x": 212.1,
         "y": 893,
@@ -498,13 +498,13 @@
         "value": 48
       },
       "id": 18,
-      "durationMs": 2442
+      "durationMs": 2648
     },
     {
       "kind": "range",
       "label": "aim-yaw",
-      "startMs": 62689,
-      "endMs": 65273,
+      "startMs": 57105,
+      "endMs": 59748,
       "point": {
         "x": 590.2,
         "y": 893,
@@ -529,13 +529,13 @@
         "value": -3
       },
       "id": 19,
-      "durationMs": 2584
+      "durationMs": 2643
     },
     {
       "kind": "range",
       "label": "aim-power",
-      "startMs": 65273,
-      "endMs": 68400,
+      "startMs": 59748,
+      "endMs": 62433,
       "point": {
         "x": 968.3,
         "y": 893,
@@ -560,13 +560,13 @@
         "value": 22
       },
       "id": 20,
-      "durationMs": 3127
+      "durationMs": 2685
     },
     {
       "kind": "click",
       "label": "btn-fire",
-      "startMs": 70839,
-      "endMs": 71202,
+      "startMs": 64848,
+      "endMs": 65250,
       "point": {
         "x": 1211.7,
         "y": 883.5,
@@ -591,16 +591,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 68400
+        "glideStartMs": 62433
       },
       "id": 21,
-      "durationMs": 363
+      "durationMs": 402
     },
     {
       "kind": "screenshot",
       "label": "range-cleared",
-      "startMs": 75375,
-      "endMs": 78030,
+      "startMs": 69691,
+      "endMs": 70605,
       "data": {
         "slug": "range-cleared",
         "narrative": "After the Powder Keg shockwave, debris settles and the score, combo, and target counters update in real time.",
@@ -608,13 +608,13 @@
         "index": 4
       },
       "id": 22,
-      "durationMs": 2655
+      "durationMs": 914
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 78031,
-      "endMs": 85951,
+      "startMs": 70606,
+      "endMs": 78526,
       "durationMs": 7920,
       "data": {
         "cueIndex": 5,
@@ -627,8 +627,8 @@
     {
       "kind": "click",
       "label": "btn-retry-level",
-      "startMs": 89166,
-      "endMs": 89989,
+      "startMs": 81940,
+      "endMs": 82704,
       "point": {
         "x": 640,
         "y": 597,
@@ -653,16 +653,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 86425
+        "glideStartMs": 78999
       },
       "id": 24,
-      "durationMs": 823
+      "durationMs": 764
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 89989,
-      "endMs": 95269,
+      "startMs": 82704,
+      "endMs": 87984,
       "durationMs": 5280,
       "data": {
         "cueIndex": 6,
@@ -675,8 +675,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Angry Cannons · 3D Voxel Artillery",
-      "startMs": 95752,
-      "endMs": 100179,
+      "startMs": 88459,
+      "endMs": 92864,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -704,7 +704,7 @@
         }
       },
       "id": 26,
-      "durationMs": 4427
+      "durationMs": 4405
     }
   ]
 }

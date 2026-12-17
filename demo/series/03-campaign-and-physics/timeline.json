@@ -3,36 +3,45 @@
   "slug": "03-campaign-and-physics",
   "title": "Episode 3 — Campaign Archetypes & Material Physics",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-17T03:04:10.228Z",
-  "clockOriginEpochMs": 1797476319854,
+  "generatedAt": "2026-12-17T12:56:48.605Z",
+  "clockOriginEpochMs": 1797512087586,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 330374
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 114280,
+    "rawVideoDurationMs": 113760
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2532,
-      "durationMs": 2523,
+      "startMs": 1,
+      "endMs": 2497,
+      "durationMs": 2496,
       "label": "Campaign Archetypes & Material Physics"
     },
     "gameplay": {
-      "startMs": 2532,
-      "endMs": 330374,
-      "durationMs": 327842,
+      "startMs": 2497,
+      "endMs": 108200,
+      "durationMs": 105703,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 108200,
+      "endMs": 112083,
+      "durationMs": 3883,
+      "label": "Explore Angry Cannons · 3D Voxel Artillery"
+    },
     "sections": [
       {
         "title": "Episode 3: Sand avalanches, concrete collapses, and wind-compensated fortresses",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299920,
-        "durationMs": 300030
+        "endMs": 112085,
+        "durationMs": 112149
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Campaign Archetypes & Material Physics",
-      "startMs": 9,
-      "endMs": 2532,
+      "startMs": 1,
+      "endMs": 2497,
       "box": {
-        "x": 168.4,
-        "y": 285.8,
-        "width": 1103.2,
-        "height": 464.4,
-        "normX": 0.1169,
-        "normY": 0.2858,
-        "normWidth": 0.7661,
-        "normHeight": 0.4644
+        "x": 166.1,
+        "y": 280,
+        "width": 1107.8,
+        "height": 466.3,
+        "normX": 0.1154,
+        "normY": 0.28,
+        "normWidth": 0.7693,
+        "normHeight": 0.4663
       },
       "data": {
         "badge": "Episode 3",
@@ -65,7 +74,803 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2523
+      "durationMs": 2496
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4617,
+      "endMs": 14617,
+      "durationMs": 10000,
+      "data": {
+        "cueIndex": 1,
+        "text": "The twelve-stage campaign spans four architectural archetypes — fortresses, towers, bridges, and bunkers — each combining distinct voxel materials.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "select",
+      "label": "level-select",
+      "startMs": 4617,
+      "endMs": 7938,
+      "point": {
+        "x": 211,
+        "y": 33,
+        "normX": 0.1465,
+        "normY": 0.033
+      },
+      "box": {
+        "x": 114,
+        "y": 19.5,
+        "width": 194,
+        "height": 27,
+        "normX": 0.0792,
+        "normY": 0.0195,
+        "normWidth": 0.1347,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "level-select",
+        "className": "hud-select",
+        "ariaLabel": "Campaign Level",
+        "text": "1. Timber Range 2. Jenga Outpost 3. Sand Berm Bastion 4. Timber Trestle 5. Twin "
+      },
+      "data": {
+        "value": "2"
+      },
+      "id": 3,
+      "durationMs": 3321
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 15077,
+      "endMs": 23797,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 2,
+        "text": "On Sand Berm Bastion, a Powder Keg carves a crater straight into the granular sand berm, sending dunes avalanching at forty-five degrees.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "BOOM",
+      "startMs": 17986,
+      "endMs": 18589,
+      "point": {
+        "x": 57,
+        "y": 933,
+        "normX": 0.0396,
+        "normY": 0.933
+      },
+      "box": {
+        "x": 27,
+        "y": 920,
+        "width": 59.9,
+        "height": 26,
+        "normX": 0.0188,
+        "normY": 0.92,
+        "normWidth": 0.0416,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "ammo-chip active",
+        "text": "BOOM"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15092
+      },
+      "id": 5,
+      "durationMs": 603
+    },
+    {
+      "kind": "range",
+      "label": "aim-pitch",
+      "startMs": 18616,
+      "endMs": 21567,
+      "point": {
+        "x": 212.1,
+        "y": 893,
+        "normX": 0.1473,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 29,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.0201,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-pitch"
+      },
+      "data": {
+        "value": 30
+      },
+      "id": 6,
+      "durationMs": 2951
+    },
+    {
+      "kind": "range",
+      "label": "aim-yaw",
+      "startMs": 21567,
+      "endMs": 24434,
+      "point": {
+        "x": 590.2,
+        "y": 893,
+        "normX": 0.4099,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 407.1,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.2827,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-yaw"
+      },
+      "data": {
+        "value": -2
+      },
+      "id": 7,
+      "durationMs": 2867
+    },
+    {
+      "kind": "range",
+      "label": "aim-power",
+      "startMs": 24434,
+      "endMs": 27349,
+      "point": {
+        "x": 968.3,
+        "y": 893,
+        "normX": 0.6725,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 785.3,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.5453,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-power"
+      },
+      "data": {
+        "value": 20
+      },
+      "id": 8,
+      "durationMs": 2915
+    },
+    {
+      "kind": "click",
+      "label": "btn-fire",
+      "startMs": 30146,
+      "endMs": 30754,
+      "point": {
+        "x": 1211.7,
+        "y": 883.5,
+        "normX": 0.8415,
+        "normY": 0.8835
+      },
+      "box": {
+        "x": 1161.4,
+        "y": 867.5,
+        "width": 100.6,
+        "height": 32,
+        "normX": 0.8065,
+        "normY": 0.8675,
+        "normWidth": 0.0699,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-fire",
+        "className": "btn-primary",
+        "text": "FIRE (Space)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27349
+      },
+      "id": 9,
+      "durationMs": 608
+    },
+    {
+      "kind": "screenshot",
+      "label": "sand-berm-blast",
+      "startMs": 34679,
+      "endMs": 35815,
+      "data": {
+        "slug": "sand-berm-blast",
+        "narrative": "Level 3 — Sand Berm Bastion after a Powder Keg craters the granular sand barrier.",
+        "imageRelPath": "screenshots/01-sand-berm-blast.png",
+        "index": 1
+      },
+      "id": 10,
+      "durationMs": 1136
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 35815,
+      "endMs": 46455,
+      "durationMs": 10640,
+      "data": {
+        "cueIndex": 3,
+        "text": "Twin Concrete Stacks pairs heavy, brittle concrete slabs with timber supports. Undermine a base column and watch the upper floors detach and crush everything below.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "select",
+      "label": "level-select",
+      "startMs": 35815,
+      "endMs": 38639,
+      "point": {
+        "x": 211,
+        "y": 33,
+        "normX": 0.1465,
+        "normY": 0.033
+      },
+      "box": {
+        "x": 114,
+        "y": 19.5,
+        "width": 194,
+        "height": 27,
+        "normX": 0.0792,
+        "normY": 0.0195,
+        "normWidth": 0.1347,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "level-select",
+        "className": "hud-select",
+        "ariaLabel": "Campaign Level",
+        "text": "1. Timber Range 2. Jenga Outpost 3. Sand Berm Bastion 4. Timber Trestle 5. Twin "
+      },
+      "data": {
+        "value": "4"
+      },
+      "id": 12,
+      "durationMs": 2824
+    },
+    {
+      "kind": "click",
+      "label": "btn-stress",
+      "startMs": 41183,
+      "endMs": 41763,
+      "point": {
+        "x": 282.5,
+        "y": 71,
+        "normX": 0.1962,
+        "normY": 0.071
+      },
+      "box": {
+        "x": 251.2,
+        "y": 55,
+        "width": 62.5,
+        "height": 32,
+        "normX": 0.1745,
+        "normY": 0.055,
+        "normWidth": 0.0434,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-stress",
+        "className": "btn-secondary hide-sm",
+        "text": "Stress"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38639
+      },
+      "id": 13,
+      "durationMs": 580
+    },
+    {
+      "kind": "click",
+      "label": "BOOM",
+      "startMs": 44189,
+      "endMs": 44766,
+      "point": {
+        "x": 250,
+        "y": 933,
+        "normX": 0.1736,
+        "normY": 0.933
+      },
+      "box": {
+        "x": 220,
+        "y": 920,
+        "width": 59.9,
+        "height": 26,
+        "normX": 0.1528,
+        "normY": 0.92,
+        "normWidth": 0.0416,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "ammo-chip",
+        "text": "BOOM"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41775
+      },
+      "id": 14,
+      "durationMs": 577
+    },
+    {
+      "kind": "range",
+      "label": "aim-pitch",
+      "startMs": 44779,
+      "endMs": 47524,
+      "point": {
+        "x": 212.1,
+        "y": 893,
+        "normX": 0.1473,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 29,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.0201,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-pitch"
+      },
+      "data": {
+        "value": 28
+      },
+      "id": 15,
+      "durationMs": 2745
+    },
+    {
+      "kind": "range",
+      "label": "aim-yaw",
+      "startMs": 47524,
+      "endMs": 50268,
+      "point": {
+        "x": 590.2,
+        "y": 893,
+        "normX": 0.4099,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 407.1,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.2827,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-yaw"
+      },
+      "data": {
+        "value": 0
+      },
+      "id": 16,
+      "durationMs": 2744
+    },
+    {
+      "kind": "range",
+      "label": "aim-power",
+      "startMs": 50268,
+      "endMs": 52890,
+      "point": {
+        "x": 968.3,
+        "y": 893,
+        "normX": 0.6725,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 785.3,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.5453,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-power"
+      },
+      "data": {
+        "value": 19
+      },
+      "id": 17,
+      "durationMs": 2622
+    },
+    {
+      "kind": "click",
+      "label": "btn-fire",
+      "startMs": 55406,
+      "endMs": 55871,
+      "point": {
+        "x": 1211.7,
+        "y": 883.5,
+        "normX": 0.8415,
+        "normY": 0.8835
+      },
+      "box": {
+        "x": 1161.4,
+        "y": 867.5,
+        "width": 100.6,
+        "height": 32,
+        "normX": 0.8065,
+        "normY": 0.8675,
+        "normWidth": 0.0699,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-fire",
+        "className": "btn-primary",
+        "text": "FIRE (Space)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 52891
+      },
+      "id": 18,
+      "durationMs": 465
+    },
+    {
+      "kind": "screenshot",
+      "label": "concrete-collapse",
+      "startMs": 66226,
+      "endMs": 67033,
+      "data": {
+        "slug": "concrete-collapse",
+        "narrative": "Level 5 — Twin Concrete Stacks with live stress visualization showing detached slabs toppling.",
+        "imageRelPath": "screenshots/02-concrete-collapse.png",
+        "index": 2
+      },
+      "id": 19,
+      "durationMs": 807
+    },
+    {
+      "kind": "click",
+      "label": "btn-stress",
+      "startMs": 69390,
+      "endMs": 69840,
+      "point": {
+        "x": 282.5,
+        "y": 71,
+        "normX": 0.1962,
+        "normY": 0.071
+      },
+      "box": {
+        "x": 251.2,
+        "y": 55,
+        "width": 62.5,
+        "height": 32,
+        "normX": 0.1745,
+        "normY": 0.055,
+        "normWidth": 0.0434,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-stress",
+        "className": "btn-secondary hide-sm btn-accent",
+        "text": "Stress"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 67033
+      },
+      "id": 20,
+      "durationMs": 450
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 69840,
+      "endMs": 78320,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 4,
+        "text": "By stage twelve, Grand Acme Fortress adds a fierce headwind and layered steel-and-concrete walls that demand full ballistic compensation.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 21
+    },
+    {
+      "kind": "select",
+      "label": "level-select",
+      "startMs": 69840,
+      "endMs": 72676,
+      "point": {
+        "x": 211,
+        "y": 33,
+        "normX": 0.1465,
+        "normY": 0.033
+      },
+      "box": {
+        "x": 114,
+        "y": 19.5,
+        "width": 194,
+        "height": 27,
+        "normX": 0.0792,
+        "normY": 0.0195,
+        "normWidth": 0.1347,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "level-select",
+        "className": "hud-select",
+        "ariaLabel": "Campaign Level",
+        "text": "1. Timber Range 2. Jenga Outpost 3. Sand Berm Bastion 4. Timber Trestle 5. Twin "
+      },
+      "data": {
+        "value": "11"
+      },
+      "id": 22,
+      "durationMs": 2836
+    },
+    {
+      "kind": "click",
+      "label": "DRILL",
+      "startMs": 79978,
+      "endMs": 80666,
+      "point": {
+        "x": 55.3,
+        "y": 933,
+        "normX": 0.0384,
+        "normY": 0.933
+      },
+      "box": {
+        "x": 27,
+        "y": 920,
+        "width": 56.5,
+        "height": 26,
+        "normX": 0.0188,
+        "normY": 0.92,
+        "normWidth": 0.0393,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "ammo-chip active",
+        "text": "DRILL"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 77135
+      },
+      "id": 23,
+      "durationMs": 688
+    },
+    {
+      "kind": "range",
+      "label": "aim-pitch",
+      "startMs": 80684,
+      "endMs": 83649,
+      "point": {
+        "x": 212.1,
+        "y": 893,
+        "normX": 0.1473,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 29,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.0201,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-pitch"
+      },
+      "data": {
+        "value": 30
+      },
+      "id": 24,
+      "durationMs": 2965
+    },
+    {
+      "kind": "range",
+      "label": "aim-yaw",
+      "startMs": 83649,
+      "endMs": 86667,
+      "point": {
+        "x": 590.2,
+        "y": 893,
+        "normX": 0.4099,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 407.1,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.2827,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-yaw"
+      },
+      "data": {
+        "value": 0
+      },
+      "id": 25,
+      "durationMs": 3018
+    },
+    {
+      "kind": "range",
+      "label": "aim-power",
+      "startMs": 86667,
+      "endMs": 89744,
+      "point": {
+        "x": 968.3,
+        "y": 893,
+        "normX": 0.6725,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 785.3,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.5453,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-power"
+      },
+      "data": {
+        "value": 21
+      },
+      "id": 26,
+      "durationMs": 3077
+    },
+    {
+      "kind": "click",
+      "label": "btn-fire",
+      "startMs": 92538,
+      "endMs": 93104,
+      "point": {
+        "x": 1211.7,
+        "y": 883.5,
+        "normX": 0.8415,
+        "normY": 0.8835
+      },
+      "box": {
+        "x": 1161.4,
+        "y": 867.5,
+        "width": 100.6,
+        "height": 32,
+        "normX": 0.8065,
+        "normY": 0.8675,
+        "normWidth": 0.0699,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-fire",
+        "className": "btn-primary",
+        "text": "FIRE (Space)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 89744
+      },
+      "id": 27,
+      "durationMs": 566
+    },
+    {
+      "kind": "screenshot",
+      "label": "grand-acme-fortress",
+      "startMs": 97520,
+      "endMs": 98449,
+      "data": {
+        "slug": "grand-acme-fortress",
+        "narrative": "Level 12 — Grand Acme Fortress under headwind conditions after a wind-compensated Bunker Drill strike.",
+        "imageRelPath": "screenshots/03-grand-acme-fortress.png",
+        "index": 3
+      },
+      "id": 28,
+      "durationMs": 929
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 98449,
+      "endMs": 107729,
+      "durationMs": 9280,
+      "data": {
+        "cueIndex": 5,
+        "text": "Nothing in the range is invincible. In our final episode, we open the three-D Worldbuilder, ThemeCAD palettes, and Tartlet adaptive synth.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 29
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Angry Cannons · 3D Voxel Artillery",
+      "startMs": 108200,
+      "endMs": 112083,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Angry Cannons · 3D Voxel Artillery",
+        "repoUrl": "https://games.cognotik.com/games/angry-cannons/",
+        "installCmd": "npx serve games/angry-cannons",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 30,
+      "durationMs": 3883
     }
   ]
 }

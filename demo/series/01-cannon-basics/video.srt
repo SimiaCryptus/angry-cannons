@@ -1,24 +1,24 @@
 1
-00:00:06,498 --> 00:00:15,138
+00:00:05,768 --> 00:00:14,408
 Welcome to Angry Cannons — a three-D voxel artillery game where every single block, including the ground, obeys real structural physics.
 
 2
-00:00:18,003 --> 00:00:25,203
+00:00:15,947 --> 00:00:23,147
 Toggle the Stress heatmap at any time to inspect live compressive load paths and cantilever strain across the fortress.
 
 3
-00:00:34,994 --> 00:00:42,034
+00:00:31,525 --> 00:00:38,565
 Line up pitch, yaw, and power on the timber frame, select an iron cannonball, and fire into the support beams.
 
 4
-00:00:57,271 --> 00:01:04,871
+00:00:51,479 --> 00:00:59,079
 When a bullseye still stands, load a Powder Keg for a wide, material-occluded shockwave that brings the rest of the range down.
 
 5
-00:01:18,031 --> 00:01:25,951
+00:01:10,606 --> 00:01:18,526
 Clearing every bullseye awards up to three stars based on shots saved — and you can replay or advance straight to the next stage.
 
 6
-00:01:29,989 --> 00:01:35,269
+00:01:22,704 --> 00:01:27,984
 Next up, we unleash the full cartoon arsenal and its mid-air special abilities.
 

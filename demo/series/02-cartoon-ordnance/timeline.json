@@ -3,36 +3,45 @@
   "slug": "02-cartoon-ordnance",
   "title": "Episode 2 — Cartoon Ordnance & Mid-Air Specials",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-17T02:58:38.160Z",
-  "clockOriginEpochMs": 1797475987716,
+  "generatedAt": "2026-12-17T12:54:47.481Z",
+  "clockOriginEpochMs": 1797511991691,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 330444
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 90080,
+    "rawVideoDurationMs": 89560
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2525,
-      "durationMs": 2516,
+      "startMs": 2,
+      "endMs": 2503,
+      "durationMs": 2501,
       "label": "Cartoon Ordnance & Mid-Air Specials"
     },
     "gameplay": {
-      "startMs": 2525,
-      "endMs": 330444,
-      "durationMs": 327919,
+      "startMs": 2503,
+      "endMs": 84736,
+      "durationMs": 82233,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 84736,
+      "endMs": 88642,
+      "durationMs": 3906,
+      "label": "Explore Angry Cannons · 3D Voxel Artillery"
+    },
     "sections": [
       {
         "title": "Episode 2: Cluster Shot, Cartoon Anvil, and Bunker Drill specials",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299891,
-        "durationMs": 300003
+        "endMs": 88644,
+        "durationMs": 88712
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Cartoon Ordnance & Mid-Air Specials",
-      "startMs": 9,
-      "endMs": 2525,
+      "startMs": 2,
+      "endMs": 2503,
       "box": {
-        "x": 168.4,
-        "y": 303.3,
-        "width": 1103.2,
-        "height": 429.4,
-        "normX": 0.1169,
-        "normY": 0.3033,
-        "normWidth": 0.7661,
-        "normHeight": 0.4294
+        "x": 164.3,
+        "y": 292.8,
+        "width": 1111.5,
+        "height": 432.6,
+        "normX": 0.1141,
+        "normY": 0.2928,
+        "normWidth": 0.7718,
+        "normHeight": 0.4326
       },
       "data": {
         "badge": "Episode 2",
@@ -65,7 +74,726 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2516
+      "durationMs": 2501
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4820,
+      "endMs": 12420,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 1,
+        "text": "Angry Cannons packs six distinct cartoon shells, most with a mid-air special ability you trigger by pressing Space in flight.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "select",
+      "label": "level-select",
+      "startMs": 4821,
+      "endMs": 8151,
+      "point": {
+        "x": 211,
+        "y": 33,
+        "normX": 0.1465,
+        "normY": 0.033
+      },
+      "box": {
+        "x": 114,
+        "y": 19.5,
+        "width": 194,
+        "height": 27,
+        "normX": 0.0792,
+        "normY": 0.0195,
+        "normWidth": 0.1347,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "level-select",
+        "className": "hud-select",
+        "ariaLabel": "Campaign Level",
+        "text": "1. Timber Range 2. Jenga Outpost 3. Sand Berm Bastion 4. Timber Trestle 5. Twin "
+      },
+      "data": {
+        "value": "3"
+      },
+      "id": 3,
+      "durationMs": 3330
+    },
+    {
+      "kind": "screenshot",
+      "label": "timber-trestle",
+      "startMs": 15477,
+      "endMs": 16497,
+      "data": {
+        "slug": "timber-trestle",
+        "narrative": "Level 4 — Timber Trestle with a multi-span wooden bridge and four bullseye targets.",
+        "imageRelPath": "screenshots/01-timber-trestle.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 1020
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 16497,
+      "endMs": 24337,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 2,
+        "text": "Load the Cluster Shot on Timber Trestle, arc it over the bridge deck, and tap Space mid-air to burst into four mini-cannonballs.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "click",
+      "label": "SPLIT",
+      "startMs": 19099,
+      "endMs": 19630,
+      "point": {
+        "x": 118.8,
+        "y": 933,
+        "normX": 0.0825,
+        "normY": 0.933
+      },
+      "box": {
+        "x": 91.8,
+        "y": 920,
+        "width": 54.1,
+        "height": 26,
+        "normX": 0.0637,
+        "normY": 0.92,
+        "normWidth": 0.0376,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "ammo-chip",
+        "text": "SPLIT"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16511
+      },
+      "id": 6,
+      "durationMs": 531
+    },
+    {
+      "kind": "range",
+      "label": "aim-pitch",
+      "startMs": 19647,
+      "endMs": 22501,
+      "point": {
+        "x": 212.1,
+        "y": 893,
+        "normX": 0.1473,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 29,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.0201,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-pitch"
+      },
+      "data": {
+        "value": 50
+      },
+      "id": 7,
+      "durationMs": 2854
+    },
+    {
+      "kind": "range",
+      "label": "aim-yaw",
+      "startMs": 22501,
+      "endMs": 25460,
+      "point": {
+        "x": 590.2,
+        "y": 893,
+        "normX": 0.4099,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 407.1,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.2827,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-yaw"
+      },
+      "data": {
+        "value": 0
+      },
+      "id": 8,
+      "durationMs": 2959
+    },
+    {
+      "kind": "range",
+      "label": "aim-power",
+      "startMs": 25460,
+      "endMs": 28400,
+      "point": {
+        "x": 968.3,
+        "y": 893,
+        "normX": 0.6725,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 785.3,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.5453,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-power"
+      },
+      "data": {
+        "value": 23
+      },
+      "id": 9,
+      "durationMs": 2940
+    },
+    {
+      "kind": "click",
+      "label": "btn-fire",
+      "startMs": 31086,
+      "endMs": 31455,
+      "point": {
+        "x": 1211.7,
+        "y": 883.5,
+        "normX": 0.8415,
+        "normY": 0.8835
+      },
+      "box": {
+        "x": 1161.4,
+        "y": 867.5,
+        "width": 100.6,
+        "height": 32,
+        "normX": 0.8065,
+        "normY": 0.8675,
+        "normWidth": 0.0699,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-fire",
+        "className": "btn-primary",
+        "text": "FIRE (Space)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28400
+      },
+      "id": 10,
+      "durationMs": 369
+    },
+    {
+      "kind": "key",
+      "label": "Space",
+      "startMs": 33581,
+      "endMs": 33887,
+      "data": {
+        "key": "Space"
+      },
+      "id": 11,
+      "durationMs": 306
+    },
+    {
+      "kind": "screenshot",
+      "label": "cluster-split",
+      "startMs": 38050,
+      "endMs": 38981,
+      "data": {
+        "slug": "cluster-split",
+        "narrative": "Cluster Shot splits mid-flight into four spread mini-cannonballs across the timber bridge.",
+        "imageRelPath": "screenshots/02-cluster-split.png",
+        "index": 2
+      },
+      "id": 12,
+      "durationMs": 931
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 38992,
+      "endMs": 46352,
+      "durationMs": 7360,
+      "data": {
+        "cueIndex": 3,
+        "text": "Next, the Cartoon Anvil halts all forward momentum on cue and slams straight down with crushing vertical weight.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
+    },
+    {
+      "kind": "click",
+      "label": "ANVIL",
+      "startMs": 41349,
+      "endMs": 41880,
+      "point": {
+        "x": 56.4,
+        "y": 933,
+        "normX": 0.0392,
+        "normY": 0.933
+      },
+      "box": {
+        "x": 27,
+        "y": 920,
+        "width": 58.8,
+        "height": 26,
+        "normX": 0.0188,
+        "normY": 0.92,
+        "normWidth": 0.0408,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "ammo-chip",
+        "text": "ANVIL"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 39005
+      },
+      "id": 14,
+      "durationMs": 531
+    },
+    {
+      "kind": "range",
+      "label": "aim-pitch",
+      "startMs": 41896,
+      "endMs": 44346,
+      "point": {
+        "x": 212.1,
+        "y": 893,
+        "normX": 0.1473,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 29,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.0201,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-pitch"
+      },
+      "data": {
+        "value": 58
+      },
+      "id": 15,
+      "durationMs": 2450
+    },
+    {
+      "kind": "range",
+      "label": "aim-yaw",
+      "startMs": 44346,
+      "endMs": 46687,
+      "point": {
+        "x": 590.2,
+        "y": 893,
+        "normX": 0.4099,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 407.1,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.2827,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-yaw"
+      },
+      "data": {
+        "value": 0
+      },
+      "id": 16,
+      "durationMs": 2341
+    },
+    {
+      "kind": "range",
+      "label": "aim-power",
+      "startMs": 46687,
+      "endMs": 48999,
+      "point": {
+        "x": 968.3,
+        "y": 893,
+        "normX": 0.6725,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 785.3,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.5453,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-power"
+      },
+      "data": {
+        "value": 24
+      },
+      "id": 17,
+      "durationMs": 2312
+    },
+    {
+      "kind": "click",
+      "label": "btn-fire",
+      "startMs": 51083,
+      "endMs": 51491,
+      "point": {
+        "x": 1211.7,
+        "y": 883.5,
+        "normX": 0.8415,
+        "normY": 0.8835
+      },
+      "box": {
+        "x": 1161.4,
+        "y": 867.5,
+        "width": 100.6,
+        "height": 32,
+        "normX": 0.8065,
+        "normY": 0.8675,
+        "normWidth": 0.0699,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-fire",
+        "className": "btn-primary",
+        "text": "FIRE (Space)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 48999
+      },
+      "id": 18,
+      "durationMs": 408
+    },
+    {
+      "kind": "screenshot",
+      "label": "anvil-slam",
+      "startMs": 57089,
+      "endMs": 57848,
+      "data": {
+        "slug": "anvil-slam",
+        "narrative": "The Cartoon Anvil halts horizontal velocity above the target and slams straight down through the deck.",
+        "imageRelPath": "screenshots/03-anvil-slam.png",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 759
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 57848,
+      "endMs": 65288,
+      "durationMs": 7440,
+      "data": {
+        "cueIndex": 4,
+        "text": "On the Steel Viaduct, standard balls glance off steel piers — so switch to the Bunker Drill to bore straight through armor.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "select",
+      "label": "level-select",
+      "startMs": 57848,
+      "endMs": 60325,
+      "point": {
+        "x": 211,
+        "y": 33,
+        "normX": 0.1465,
+        "normY": 0.033
+      },
+      "box": {
+        "x": 114,
+        "y": 19.5,
+        "width": 194,
+        "height": 27,
+        "normX": 0.0792,
+        "normY": 0.0195,
+        "normWidth": 0.1347,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "level-select",
+        "className": "hud-select",
+        "ariaLabel": "Campaign Level",
+        "text": "1. Timber Range 2. Jenga Outpost 3. Sand Berm Bastion 4. Timber Trestle 5. Twin "
+      },
+      "data": {
+        "value": "7"
+      },
+      "id": 21,
+      "durationMs": 2477
+    },
+    {
+      "kind": "click",
+      "label": "DRILL",
+      "startMs": 62783,
+      "endMs": 63306,
+      "point": {
+        "x": 55.3,
+        "y": 933,
+        "normX": 0.0384,
+        "normY": 0.933
+      },
+      "box": {
+        "x": 27,
+        "y": 920,
+        "width": 56.5,
+        "height": 26,
+        "normX": 0.0188,
+        "normY": 0.92,
+        "normWidth": 0.0393,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "className": "ammo-chip active",
+        "text": "DRILL"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 60336
+      },
+      "id": 22,
+      "durationMs": 523
+    },
+    {
+      "kind": "range",
+      "label": "aim-pitch",
+      "startMs": 63325,
+      "endMs": 65879,
+      "point": {
+        "x": 212.1,
+        "y": 893,
+        "normX": 0.1473,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 29,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.0201,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-pitch"
+      },
+      "data": {
+        "value": 22
+      },
+      "id": 23,
+      "durationMs": 2554
+    },
+    {
+      "kind": "range",
+      "label": "aim-yaw",
+      "startMs": 65879,
+      "endMs": 68434,
+      "point": {
+        "x": 590.2,
+        "y": 893,
+        "normX": 0.4099,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 407.1,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.2827,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-yaw"
+      },
+      "data": {
+        "value": 0
+      },
+      "id": 24,
+      "durationMs": 2555
+    },
+    {
+      "kind": "range",
+      "label": "aim-power",
+      "startMs": 68434,
+      "endMs": 71079,
+      "point": {
+        "x": 968.3,
+        "y": 893,
+        "normX": 0.6725,
+        "normY": 0.893
+      },
+      "box": {
+        "x": 785.3,
+        "y": 885,
+        "width": 366.1,
+        "height": 16,
+        "normX": 0.5453,
+        "normY": 0.885,
+        "normWidth": 0.2543,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "aim-power"
+      },
+      "data": {
+        "value": 37
+      },
+      "id": 25,
+      "durationMs": 2645
+    },
+    {
+      "kind": "click",
+      "label": "btn-fire",
+      "startMs": 73425,
+      "endMs": 73838,
+      "point": {
+        "x": 1211.7,
+        "y": 883.5,
+        "normX": 0.8415,
+        "normY": 0.8835
+      },
+      "box": {
+        "x": 1161.4,
+        "y": 867.5,
+        "width": 100.6,
+        "height": 32,
+        "normX": 0.8065,
+        "normY": 0.8675,
+        "normWidth": 0.0699,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-fire",
+        "className": "btn-primary",
+        "text": "FIRE (Space)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 71079
+      },
+      "id": 26,
+      "durationMs": 413
+    },
+    {
+      "kind": "screenshot",
+      "label": "bunker-drill",
+      "startMs": 75864,
+      "endMs": 76665,
+      "data": {
+        "slug": "bunker-drill",
+        "narrative": "Level 8 — Steel Viaduct pierced by a high-velocity Bunker Drill shell.",
+        "imageRelPath": "screenshots/04-bunker-drill.png",
+        "index": 4
+      },
+      "id": 27,
+      "durationMs": 801
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 76665,
+      "endMs": 84265,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 5,
+        "text": "Every shell rewards timing and structural intuition. Next, we tour the twelve-stage campaign and material physics.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 28
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Angry Cannons · 3D Voxel Artillery",
+      "startMs": 84736,
+      "endMs": 88642,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Angry Cannons · 3D Voxel Artillery",
+        "repoUrl": "https://games.cognotik.com/games/angry-cannons/",
+        "installCmd": "npx serve games/angry-cannons",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 29,
+      "durationMs": 3906
     }
   ]
 }

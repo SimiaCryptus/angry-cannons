@@ -3,36 +3,45 @@
   "slug": "04-worldbuilder-themes-audio",
   "title": "Episode 4 — 3D Worldbuilder, Themes & Adaptive Audio",
   "projectName": "Angry Cannons",
-  "generatedAt": "2026-12-17T03:09:42.486Z",
-  "clockOriginEpochMs": 1797476651918,
+  "generatedAt": "2026-12-17T12:58:46.136Z",
+  "clockOriginEpochMs": 1797512208719,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 330568
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 107240,
+    "rawVideoDurationMs": 106720
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2527,
-      "durationMs": 2518,
+      "startMs": 24,
+      "endMs": 2522,
+      "durationMs": 2498,
       "label": "3D Worldbuilder, Themes & Adaptive Audio"
     },
     "gameplay": {
-      "startMs": 2527,
-      "endMs": 330568,
-      "durationMs": 328041,
+      "startMs": 2522,
+      "endMs": 102916,
+      "durationMs": 100394,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 102916,
+      "endMs": 106811,
+      "durationMs": 3895,
+      "label": "Explore Angry Cannons · 3D Voxel Artillery"
+    },
     "sections": [
       {
         "title": "Episode 4: 3D Worldbuilder, URL sharing, ThemeCAD palettes, and Tartlet Synth",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299893,
-        "durationMs": 300004
+        "endMs": 106812,
+        "durationMs": 106882
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "3D Worldbuilder, Themes & Adaptive Audio",
-      "startMs": 9,
-      "endMs": 2527,
+      "startMs": 24,
+      "endMs": 2522,
       "box": {
-        "x": 168.4,
-        "y": 285.8,
-        "width": 1103.2,
-        "height": 464.4,
-        "normX": 0.1169,
-        "normY": 0.2858,
-        "normWidth": 0.7661,
-        "normHeight": 0.4644
+        "x": 165.1,
+        "y": 277.4,
+        "width": 1109.7,
+        "height": 467.1,
+        "normX": 0.1147,
+        "normY": 0.2774,
+        "normWidth": 0.7706,
+        "normHeight": 0.4671
       },
       "data": {
         "badge": "Episode 4",
@@ -65,7 +74,890 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2518
+      "durationMs": 2498
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4827,
+      "endMs": 14667,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 1,
+        "text": "Press B or click Build at any time to open the three-D Voxel Worldbuilder — complete with Z-mirror symmetry, undo and redo, and instant playtesting.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "btn-editor",
+      "startMs": 7920,
+      "endMs": 8589,
+      "point": {
+        "x": 410.6,
+        "y": 71,
+        "normX": 0.2851,
+        "normY": 0.071
+      },
+      "box": {
+        "x": 382.1,
+        "y": 55,
+        "width": 56.9,
+        "height": 32,
+        "normX": 0.2654,
+        "normY": 0.055,
+        "normWidth": 0.0395,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-editor",
+        "className": "btn-secondary hide-sm",
+        "text": "Build"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 4827
+      },
+      "id": 3,
+      "durationMs": 669
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 15127,
+      "endMs": 24327,
+      "durationMs": 9200,
+      "data": {
+        "cueIndex": 2,
+        "text": "Select TNT, enable mirror symmetry, and click directly on the fortress in three-D space to place explosive charges on both sides at once.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "TNT",
+      "startMs": 18014,
+      "endMs": 18661,
+      "point": {
+        "x": 1371.3,
+        "y": 257,
+        "normX": 0.9523,
+        "normY": 0.257
+      },
+      "box": {
+        "x": 1327.7,
+        "y": 241,
+        "width": 87.3,
+        "height": 32,
+        "normX": 0.922,
+        "normY": 0.241,
+        "normWidth": 0.0607,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "tool-btn",
+        "text": "TNT"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15127
+      },
+      "id": 5,
+      "durationMs": 647
+    },
+    {
+      "kind": "click",
+      "label": "editor-mirror",
+      "startMs": 21549,
+      "endMs": 22208,
+      "point": {
+        "x": 1151.5,
+        "y": 330.5,
+        "normX": 0.7997,
+        "normY": 0.3305
+      },
+      "box": {
+        "x": 1145,
+        "y": 324,
+        "width": 13,
+        "height": 13,
+        "normX": 0.7951,
+        "normY": 0.324,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "editor-mirror"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18661
+      },
+      "id": 6,
+      "durationMs": 659
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 24634,
+      "endMs": 25023,
+      "point": {
+        "x": 806,
+        "y": 480,
+        "normX": 0.5597,
+        "normY": 0.48
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22234
+      },
+      "id": 7,
+      "durationMs": 389
+    },
+    {
+      "kind": "click",
+      "label": "btn-undo",
+      "startMs": 27915,
+      "endMs": 28577,
+      "point": {
+        "x": 1207.5,
+        "y": 366,
+        "normX": 0.8385,
+        "normY": 0.366
+      },
+      "box": {
+        "x": 1141,
+        "y": 350,
+        "width": 133,
+        "height": 32,
+        "normX": 0.7924,
+        "normY": 0.35,
+        "normWidth": 0.0924,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-undo",
+        "className": "btn-secondary",
+        "text": "Undo"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25023
+      },
+      "id": 8,
+      "durationMs": 662
+    },
+    {
+      "kind": "click",
+      "label": "btn-redo",
+      "startMs": 31535,
+      "endMs": 32183,
+      "point": {
+        "x": 1348.5,
+        "y": 366,
+        "normX": 0.9365,
+        "normY": 0.366
+      },
+      "box": {
+        "x": 1282,
+        "y": 350,
+        "width": 133,
+        "height": 32,
+        "normX": 0.8903,
+        "normY": 0.35,
+        "normWidth": 0.0924,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-redo",
+        "className": "btn-secondary",
+        "text": "Redo"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28577
+      },
+      "id": 9,
+      "durationMs": 648
+    },
+    {
+      "kind": "screenshot",
+      "label": "worldbuilder-paint",
+      "startMs": 32204,
+      "endMs": 33326,
+      "data": {
+        "slug": "worldbuilder-paint",
+        "narrative": "3D Voxel Worldbuilder Paint tab with TNT selected, Z-mirror symmetry enabled, and Undo/Redo controls.",
+        "imageRelPath": "screenshots/01-worldbuilder-paint.png",
+        "index": 1
+      },
+      "id": 10,
+      "durationMs": 1122
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 33327,
+      "endMs": 40047,
+      "durationMs": 6720,
+      "data": {
+        "cueIndex": 3,
+        "text": "Switch to the Generate tab to dial in procedural towers, bridges, or bunkers with any deterministic seed.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "Generate",
+      "startMs": 36177,
+      "endMs": 36834,
+      "point": {
+        "x": 1278,
+        "y": 136,
+        "normX": 0.8875,
+        "normY": 0.136
+      },
+      "box": {
+        "x": 1233.7,
+        "y": 121,
+        "width": 88.7,
+        "height": 30,
+        "normX": 0.8567,
+        "normY": 0.121,
+        "normWidth": 0.0616,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "editor-tab-btn",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33327
+      },
+      "id": 12,
+      "durationMs": 657
+    },
+    {
+      "kind": "select",
+      "label": "gen-select",
+      "startMs": 36834,
+      "endMs": 40061,
+      "point": {
+        "x": 1350,
+        "y": 174,
+        "normX": 0.9375,
+        "normY": 0.174
+      },
+      "box": {
+        "x": 1285,
+        "y": 161,
+        "width": 130,
+        "height": 26,
+        "normX": 0.8924,
+        "normY": 0.161,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "select",
+        "id": "gen-select",
+        "text": "Fortress — Mixed-Material Fort Tower — Jenga Skyscrapers Bridge — Canyon Truss B"
+      },
+      "data": {
+        "value": "tower"
+      },
+      "id": 13,
+      "durationMs": 3227
+    },
+    {
+      "kind": "click",
+      "label": "btn-generate",
+      "startMs": 43019,
+      "endMs": 43851,
+      "point": {
+        "x": 1348.5,
+        "y": 419,
+        "normX": 0.9365,
+        "normY": 0.419
+      },
+      "box": {
+        "x": 1282,
+        "y": 403,
+        "width": 133,
+        "height": 32,
+        "normX": 0.8903,
+        "normY": 0.403,
+        "normWidth": 0.0924,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-generate",
+        "className": "btn-primary",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40061
+      },
+      "id": 14,
+      "durationMs": 832
+    },
+    {
+      "kind": "screenshot",
+      "label": "worldbuilder-generate",
+      "startMs": 43863,
+      "endMs": 44907,
+      "data": {
+        "slug": "worldbuilder-generate",
+        "narrative": "Procedural generator form inside the Worldbuilder creating a fresh multi-story voxel tower.",
+        "imageRelPath": "screenshots/02-worldbuilder-generate.png",
+        "index": 2
+      },
+      "id": 15,
+      "durationMs": 1044
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 44907,
+      "endMs": 53627,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 4,
+        "text": "Under Share, name your custom range, save it to your local library, or encode the entire voxel world into a zero-backend URL hash.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "Share",
+      "startMs": 47440,
+      "endMs": 48090,
+      "point": {
+        "x": 1370.7,
+        "y": 136,
+        "normX": 0.9518,
+        "normY": 0.136
+      },
+      "box": {
+        "x": 1326.3,
+        "y": 121,
+        "width": 88.7,
+        "height": 30,
+        "normX": 0.9211,
+        "normY": 0.121,
+        "normWidth": 0.0616,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "editor-tab-btn",
+        "text": "Share"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44907
+      },
+      "id": 17,
+      "durationMs": 650
+    },
+    {
+      "kind": "click",
+      "label": "editor-level-name",
+      "startMs": 50908,
+      "endMs": 51390,
+      "point": {
+        "x": 1350,
+        "y": 173,
+        "normX": 0.9375,
+        "normY": 0.173
+      },
+      "box": {
+        "x": 1285,
+        "y": 161,
+        "width": 130,
+        "height": 24,
+        "normX": 0.8924,
+        "normY": 0.161,
+        "normWidth": 0.0903,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "input",
+        "id": "editor-level-name"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 48120
+      },
+      "id": 18,
+      "durationMs": 482
+    },
+    {
+      "kind": "type",
+      "label": "editor-level-name",
+      "startMs": 51390,
+      "endMs": 51898,
+      "point": {
+        "x": 1350,
+        "y": 173,
+        "normX": 0.9375,
+        "normY": 0.173
+      },
+      "box": {
+        "x": 1285,
+        "y": 161,
+        "width": 130,
+        "height": 24,
+        "normX": 0.8924,
+        "normY": 0.161,
+        "normWidth": 0.0903,
+        "normHeight": 0.024
+      },
+      "target": {
+        "tag": "input",
+        "id": "editor-level-name"
+      },
+      "data": {
+        "text": "Demo Citadel"
+      },
+      "id": 19,
+      "durationMs": 508
+    },
+    {
+      "kind": "click",
+      "label": "btn-save-local",
+      "startMs": 55015,
+      "endMs": 55826,
+      "point": {
+        "x": 1278,
+        "y": 251,
+        "normX": 0.8875,
+        "normY": 0.251
+      },
+      "box": {
+        "x": 1141,
+        "y": 235,
+        "width": 274,
+        "height": 32,
+        "normX": 0.7924,
+        "normY": 0.235,
+        "normWidth": 0.1903,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-save-local",
+        "className": "btn-secondary",
+        "text": "Save to My Levels"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 51898
+      },
+      "id": 20,
+      "durationMs": 811
+    },
+    {
+      "kind": "click",
+      "label": "btn-copy-link",
+      "startMs": 58659,
+      "endMs": 59409,
+      "point": {
+        "x": 1278,
+        "y": 211,
+        "normX": 0.8875,
+        "normY": 0.211
+      },
+      "box": {
+        "x": 1141,
+        "y": 195,
+        "width": 274,
+        "height": 32,
+        "normX": 0.7924,
+        "normY": 0.195,
+        "normWidth": 0.1903,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-copy-link",
+        "className": "btn-primary",
+        "text": "Copy Share Link (#level=...)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 55838
+      },
+      "id": 21,
+      "durationMs": 750
+    },
+    {
+      "kind": "screenshot",
+      "label": "worldbuilder-share",
+      "startMs": 59418,
+      "endMs": 60313,
+      "data": {
+        "slug": "worldbuilder-share",
+        "narrative": "Zero-backend sharing tab with local saved levels and #level= URL hash export.",
+        "imageRelPath": "screenshots/03-worldbuilder-share.png",
+        "index": 3
+      },
+      "id": 22,
+      "durationMs": 895
+    },
+    {
+      "kind": "click",
+      "label": "btn-playtest",
+      "startMs": 63048,
+      "endMs": 63860,
+      "point": {
+        "x": 1389.5,
+        "y": 95,
+        "normX": 0.9649,
+        "normY": 0.095
+      },
+      "box": {
+        "x": 1364,
+        "y": 79,
+        "width": 51,
+        "height": 32,
+        "normX": 0.9473,
+        "normY": 0.079,
+        "normWidth": 0.0354,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-playtest",
+        "className": "btn-primary",
+        "text": "Play"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 60313
+      },
+      "id": 23,
+      "durationMs": 812
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 63874,
+      "endMs": 73314,
+      "durationMs": 9440,
+      "data": {
+        "cueIndex": 5,
+        "text": "Angry Cannons also ships with ten perceptual ThemeCAD palettes — including Canyon Pop, Synthwave, and Acme Carnival — plus a Lock Theme toggle.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 24
+    },
+    {
+      "kind": "click",
+      "label": "canyonPop",
+      "startMs": 66806,
+      "endMs": 67815,
+      "point": {
+        "x": 1082.8,
+        "y": 967.5,
+        "normX": 0.7519,
+        "normY": 0.9675
+      },
+      "box": {
+        "x": 1028.3,
+        "y": 956,
+        "width": 108.8,
+        "height": 23,
+        "normX": 0.7141,
+        "normY": 0.956,
+        "normWidth": 0.0756,
+        "normHeight": 0.023
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "text": "canyonPop"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 63874
+      },
+      "id": 25,
+      "durationMs": 1009
+    },
+    {
+      "kind": "click",
+      "label": "synthwave",
+      "startMs": 70839,
+      "endMs": 71746,
+      "point": {
+        "x": 531.8,
+        "y": 967.5,
+        "normX": 0.3693,
+        "normY": 0.9675
+      },
+      "box": {
+        "x": 477.7,
+        "y": 956,
+        "width": 108.1,
+        "height": 23,
+        "normX": 0.3317,
+        "normY": 0.956,
+        "normWidth": 0.0751,
+        "normHeight": 0.023
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "text": "synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 67848
+      },
+      "id": 26,
+      "durationMs": 907
+    },
+    {
+      "kind": "click",
+      "label": "acmeCarnival",
+      "startMs": 74684,
+      "endMs": 75619,
+      "point": {
+        "x": 1202.8,
+        "y": 967.5,
+        "normX": 0.8353,
+        "normY": 0.9675
+      },
+      "box": {
+        "x": 1141.2,
+        "y": 956,
+        "width": 123.2,
+        "height": 23,
+        "normX": 0.7925,
+        "normY": 0.956,
+        "normWidth": 0.0856,
+        "normHeight": 0.023
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "text": "acmeCarnival"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 71761
+      },
+      "id": 27,
+      "durationMs": 935
+    },
+    {
+      "kind": "click",
+      "label": "lock-theme",
+      "startMs": 78520,
+      "endMs": 79169,
+      "point": {
+        "x": 37.5,
+        "y": 967.5,
+        "normX": 0.026,
+        "normY": 0.9675
+      },
+      "box": {
+        "x": 31,
+        "y": 961,
+        "width": 13,
+        "height": 13,
+        "normX": 0.0215,
+        "normY": 0.961,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "lock-theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 75644
+      },
+      "id": 28,
+      "durationMs": 649
+    },
+    {
+      "kind": "screenshot",
+      "label": "themecad-palettes",
+      "startMs": 79177,
+      "endMs": 79821,
+      "data": {
+        "slug": "themecad-palettes",
+        "narrative": "ThemeCAD perceptual palette switcher active on Acme Carnival with Lock Theme enabled.",
+        "imageRelPath": "screenshots/04-themecad-palettes.png",
+        "index": 4
+      },
+      "id": 29,
+      "durationMs": 644
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 79821,
+      "endMs": 88621,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 6,
+        "text": "Finally, open the Tartlet Synth drawer to inspect the live adaptive procedural soundtrack that responds to combos, blasts, and last-shot tension.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 30
+    },
+    {
+      "kind": "click",
+      "label": "btn-synth",
+      "startMs": 82164,
+      "endMs": 82962,
+      "point": {
+        "x": 643.2,
+        "y": 71,
+        "normX": 0.4467,
+        "normY": 0.071
+      },
+      "box": {
+        "x": 612.8,
+        "y": 55,
+        "width": 60.7,
+        "height": 32,
+        "normX": 0.4256,
+        "normY": 0.055,
+        "normWidth": 0.0422,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-synth",
+        "className": "btn-secondary hide-sm",
+        "text": "Synth"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 79822
+      },
+      "id": 31,
+      "durationMs": 798
+    },
+    {
+      "kind": "screenshot",
+      "label": "tartlet-synth-drawer",
+      "startMs": 89100,
+      "endMs": 89991,
+      "data": {
+        "slug": "tartlet-synth-drawer",
+        "narrative": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player.",
+        "imageRelPath": "screenshots/05-tartlet-synth-drawer.png",
+        "index": 5
+      },
+      "id": 32,
+      "durationMs": 891
+    },
+    {
+      "kind": "click",
+      "label": "btn-synth",
+      "startMs": 92442,
+      "endMs": 92998,
+      "point": {
+        "x": 643.2,
+        "y": 71,
+        "normX": 0.4467,
+        "normY": 0.071
+      },
+      "box": {
+        "x": 612.8,
+        "y": 55,
+        "width": 60.7,
+        "height": 32,
+        "normX": 0.4256,
+        "normY": 0.055,
+        "normWidth": 0.0422,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-synth",
+        "className": "btn-secondary hide-sm",
+        "text": "Synth"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 89991
+      },
+      "id": 33,
+      "durationMs": 556
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 92998,
+      "endMs": 102438,
+      "durationMs": 9440,
+      "data": {
+        "cueIndex": 7,
+        "text": "That is Angry Cannons — structural voxel physics, cartoon ordnance, custom worlds, and procedural audio in one zero-dependency browser game.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 34
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Angry Cannons · 3D Voxel Artillery",
+      "startMs": 102916,
+      "endMs": 106811,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Angry Cannons · 3D Voxel Artillery",
+        "repoUrl": "https://games.cognotik.com/games/angry-cannons/",
+        "installCmd": "npx serve games/angry-cannons",
+        "theme": "acmeCarnival",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 35,
+      "durationMs": 3895
     }
   ]
 }
