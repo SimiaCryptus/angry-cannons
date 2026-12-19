@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Level 4 — Timber Trestle with a multi-span wooden bridge and four bullseye targets.",
-          "imageRelPath": "screenshots/01-timber-trestle.png",
+          "imageRelPath": "screenshots/01-timber-trestle.webp",
           "alt": "Level 4 — Timber Trestle with a multi-span wooden bridge and four bullseye targets."
         },
         {
           "kind": "screenshot",
           "text": "Cluster Shot splits mid-flight into four spread mini-cannonballs across the timber bridge.",
-          "imageRelPath": "screenshots/02-cluster-split.png",
+          "imageRelPath": "screenshots/02-cluster-split.webp",
           "alt": "Cluster Shot splits mid-flight into four spread mini-cannonballs across the timber bridge."
         },
         {
           "kind": "screenshot",
           "text": "The Cartoon Anvil halts horizontal velocity above the target and slams straight down through the deck.",
-          "imageRelPath": "screenshots/03-anvil-slam.png",
+          "imageRelPath": "screenshots/03-anvil-slam.webp",
           "alt": "The Cartoon Anvil halts horizontal velocity above the target and slams straight down through the deck."
         },
         {
           "kind": "screenshot",
           "text": "Level 8 — Steel Viaduct pierced by a high-velocity Bunker Drill shell.",
-          "imageRelPath": "screenshots/04-bunker-drill.png",
+          "imageRelPath": "screenshots/04-bunker-drill.webp",
           "alt": "Level 8 — Steel Viaduct pierced by a high-velocity Bunker Drill shell."
         }
       ],

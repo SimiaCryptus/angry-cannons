@@ -7,7 +7,7 @@
 
 > **Aim a cartoon cannon at destructible 3D voxel fortresses where nothing is invincible — blast sand, wood, concrete, and steel with trick shells and topple towers onto bullseye targets.**
 
-![Angry Cannons screenshot](demo/series/01-cannon-basics/screenshots/03-first-impact.png)
+![Angry Cannons screenshot](demo/series/01-cannon-basics/screenshots/03-first-impact.webp)
 
 ## Play Online
 

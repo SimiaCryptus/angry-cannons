@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "3D Voxel Worldbuilder Paint tab with TNT selected, Z-mirror symmetry enabled, and Undo/Redo controls.",
-          "imageRelPath": "screenshots/01-worldbuilder-paint.png",
+          "imageRelPath": "screenshots/01-worldbuilder-paint.webp",
           "alt": "3D Voxel Worldbuilder Paint tab with TNT selected, Z-mirror symmetry enabled, and Undo/Redo controls."
         },
         {
           "kind": "screenshot",
           "text": "Procedural generator form inside the Worldbuilder creating a fresh multi-story voxel tower.",
-          "imageRelPath": "screenshots/02-worldbuilder-generate.png",
+          "imageRelPath": "screenshots/02-worldbuilder-generate.webp",
           "alt": "Procedural generator form inside the Worldbuilder creating a fresh multi-story voxel tower."
         },
         {
           "kind": "screenshot",
           "text": "Zero-backend sharing tab with local saved levels and #level= URL hash export.",
-          "imageRelPath": "screenshots/03-worldbuilder-share.png",
+          "imageRelPath": "screenshots/03-worldbuilder-share.webp",
           "alt": "Zero-backend sharing tab with local saved levels and #level= URL hash export."
         },
         {
           "kind": "screenshot",
           "text": "ThemeCAD perceptual palette switcher active on Acme Carnival with Lock Theme enabled.",
-          "imageRelPath": "screenshots/04-themecad-palettes.png",
+          "imageRelPath": "screenshots/04-themecad-palettes.webp",
           "alt": "ThemeCAD perceptual palette switcher active on Acme Carnival with Lock Theme enabled."
         },
         {
           "kind": "screenshot",
           "text": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player.",
-          "imageRelPath": "screenshots/05-tartlet-synth-drawer.png",
+          "imageRelPath": "screenshots/05-tartlet-synth-drawer.webp",
           "alt": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player."
         }
       ],

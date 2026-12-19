@@ -297,7 +297,7 @@
       "data": {
         "slug": "worldbuilder-paint",
         "narrative": "3D Voxel Worldbuilder Paint tab with TNT selected, Z-mirror symmetry enabled, and Undo/Redo controls.",
-        "imageRelPath": "screenshots/01-worldbuilder-paint.png",
+        "imageRelPath": "screenshots/01-worldbuilder-paint.webp",
         "index": 1
       },
       "id": 10,
@@ -424,7 +424,7 @@
       "data": {
         "slug": "worldbuilder-generate",
         "narrative": "Procedural generator form inside the Worldbuilder creating a fresh multi-story voxel tower.",
-        "imageRelPath": "screenshots/02-worldbuilder-generate.png",
+        "imageRelPath": "screenshots/02-worldbuilder-generate.webp",
         "index": 2
       },
       "id": 15,
@@ -616,7 +616,7 @@
       "data": {
         "slug": "worldbuilder-share",
         "narrative": "Zero-backend sharing tab with local saved levels and #level= URL hash export.",
-        "imageRelPath": "screenshots/03-worldbuilder-share.png",
+        "imageRelPath": "screenshots/03-worldbuilder-share.webp",
         "index": 3
       },
       "id": 22,
@@ -809,7 +809,7 @@
       "data": {
         "slug": "themecad-palettes",
         "narrative": "ThemeCAD perceptual palette switcher active on Acme Carnival with Lock Theme enabled.",
-        "imageRelPath": "screenshots/04-themecad-palettes.png",
+        "imageRelPath": "screenshots/04-themecad-palettes.webp",
         "index": 4
       },
       "id": 29,
@@ -871,7 +871,7 @@
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Collapsible Tartlet procedural audio synth drawer showing the adaptive soundtrack player.",
-        "imageRelPath": "screenshots/05-tartlet-synth-drawer.png",
+        "imageRelPath": "screenshots/05-tartlet-synth-drawer.webp",
         "index": 5
       },
       "id": 32,

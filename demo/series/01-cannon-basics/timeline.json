@@ -98,7 +98,7 @@
       "data": {
         "slug": "opening",
         "narrative": "Timber Range opening view with the chunky cartoon cannon, parabolic aim controls, and destructible voxel fortress.",
-        "imageRelPath": "screenshots/01-opening.png",
+        "imageRelPath": "screenshots/01-opening.webp",
         "index": 1
       },
       "id": 3,
@@ -160,7 +160,7 @@
       "data": {
         "slug": "stress-heatmap",
         "narrative": "Live structural stress heatmap visualizing compressive load paths and cantilever strain across the timber structure.",
-        "imageRelPath": "screenshots/02-stress-heatmap.png",
+        "imageRelPath": "screenshots/02-stress-heatmap.webp",
         "index": 2
       },
       "id": 6,
@@ -416,7 +416,7 @@
       "data": {
         "slug": "first-impact",
         "narrative": "Timber beams splinter and collapse under the kinetic punch of an Iron Ball.",
-        "imageRelPath": "screenshots/03-first-impact.png",
+        "imageRelPath": "screenshots/03-first-impact.webp",
         "index": 3
       },
       "id": 15,
@@ -604,7 +604,7 @@
       "data": {
         "slug": "range-cleared",
         "narrative": "After the Powder Keg shockwave, debris settles and the score, combo, and target counters update in real time.",
-        "imageRelPath": "screenshots/04-range-cleared.png",
+        "imageRelPath": "screenshots/04-range-cleared.webp",
         "index": 4
       },
       "id": 22,

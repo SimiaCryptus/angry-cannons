@@ -12,12 +12,12 @@
   "video": "demo/demo.mp4",
   "thumbnail": "logo.svg",
   "screenshots": [
-    "demo/series/01-cannon-basics/screenshots/03-first-impact.png",
-    "demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.png",
-    "demo/series/02-cartoon-ordnance/screenshots/03-anvil-slam.png",
-    "demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.png",
-    "demo/series/03-campaign-and-physics/screenshots/03-grand-acme-fortress.png",
-    "demo/series/01-cannon-basics/screenshots/02-stress-heatmap.png"
+    "demo/series/01-cannon-basics/screenshots/03-first-impact.webp",
+    "demo/series/02-cartoon-ordnance/screenshots/02-cluster-split.webp",
+    "demo/series/02-cartoon-ordnance/screenshots/03-anvil-slam.webp",
+    "demo/series/03-campaign-and-physics/screenshots/02-concrete-collapse.webp",
+    "demo/series/03-campaign-and-physics/screenshots/03-grand-acme-fortress.webp",
+    "demo/series/01-cannon-basics/screenshots/02-stress-heatmap.webp"
   ],
   "display": "catalog-display.js",
   "section": "games",

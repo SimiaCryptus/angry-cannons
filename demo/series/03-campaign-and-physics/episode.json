@@ -30,19 +30,19 @@
         {
           "kind": "screenshot",
           "text": "Level 3 — Sand Berm Bastion after a Powder Keg craters the granular sand barrier.",
-          "imageRelPath": "screenshots/01-sand-berm-blast.png",
+          "imageRelPath": "screenshots/01-sand-berm-blast.webp",
           "alt": "Level 3 — Sand Berm Bastion after a Powder Keg craters the granular sand barrier."
         },
         {
           "kind": "screenshot",
           "text": "Level 5 — Twin Concrete Stacks with live stress visualization showing detached slabs toppling.",
-          "imageRelPath": "screenshots/02-concrete-collapse.png",
+          "imageRelPath": "screenshots/02-concrete-collapse.webp",
           "alt": "Level 5 — Twin Concrete Stacks with live stress visualization showing detached slabs toppling."
         },
         {
           "kind": "screenshot",
           "text": "Level 12 — Grand Acme Fortress under headwind conditions after a wind-compensated Bunker Drill strike.",
-          "imageRelPath": "screenshots/03-grand-acme-fortress.png",
+          "imageRelPath": "screenshots/03-grand-acme-fortress.webp",
           "alt": "Level 12 — Grand Acme Fortress under headwind conditions after a wind-compensated Bunker Drill strike."
         }
       ],
