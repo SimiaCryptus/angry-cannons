@@ -7,11 +7,7 @@
  *   trajectorySteps = 22, damageScale = 1.0, blastRadiusScale = 1.0,
  *   targetHpScale = 1.0, windScale = 1.0, ammoDelta = 0, scoreMultiplier = 1.0.
  */
-import {
-  describeDifficulty,
-  interpolateDifficulty,
-  pickDifficultyTier,
-} from './difficultySync.js';
+import { describeDifficulty, interpolateDifficulty, pickDifficultyTier } from './difficultySync.js';
 
 const TRAJECTORY_STEPS_BY_TIER = Object.freeze({
   'grade-3': 40, // Full arc preview all the way across the range

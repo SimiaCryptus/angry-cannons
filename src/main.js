@@ -15,11 +15,7 @@ import { decodeLevelHash, exportLevel } from './world/level-loader.js';
 import { HudController } from './ui/hud.js';
 import { EditorController } from './ui/editor.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
-import {
-  createDifficultySync,
-  DEFAULT_DIFFICULTY,
-  normalizeDifficulty,
-} from './difficultySync.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
 import { getDifficultyConfig } from './difficultyConfig.js';
 
 const canvas = document.getElementById('game-canvas');
@@ -774,7 +770,9 @@ if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'func
   });
 }
 document.addEventListener('cognotik:xrrequest', (ev) => {
-  enterAngryCannonsXR((ev && ev.detail) || {}).catch((err) => console.warn('[angry-cannons XR]', err));
+  enterAngryCannonsXR((ev && ev.detail) || {}).catch((err) =>
+    console.warn('[angry-cannons XR]', err)
+  );
 });
 
 renderer.renderer.setAnimationLoop(tick);

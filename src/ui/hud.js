@@ -192,10 +192,7 @@ export class HudController {
     if (this.el.difficultySelect && this.el.difficultySelect.value !== difficultyId) {
       this.el.difficultySelect.value = difficultyId;
     }
-    if (
-      this.el.welcomeDifficultySelect &&
-      this.el.welcomeDifficultySelect.value !== difficultyId
-    ) {
+    if (this.el.welcomeDifficultySelect && this.el.welcomeDifficultySelect.value !== difficultyId) {
       this.el.welcomeDifficultySelect.value = difficultyId;
     }
   }
