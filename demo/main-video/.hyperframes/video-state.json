@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "d0d246f2-edf3-4908-9212-db1377f025b2",
-  "currentRevision": "ababa05f-181b-49f9-bc70-992bad420147",
+  "currentRevision": "fedc89a2-1f92-46a4-ba48-4792c947d606",
   "pendingChanges": false,
   "files": {
     "build-composition.mjs": {
@@ -57,12 +57,12 @@
       "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/14/1430466fa2706d3880bcd772894fdf209f4a0de11bdc348d8a92d82970a14400"
     },
     "compositions/generated/fx-4-1.html": {
-      "hash": "46ee31427c0993da0435624b16a79318bd2cecb71481ab8663658fcc844810d5",
-      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/46/46ee31427c0993da0435624b16a79318bd2cecb71481ab8663658fcc844810d5"
+      "hash": "ca6c825b819080011cae67777496ef5f379689bd29b02a9db9b46454f1e69b34",
+      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/ca/ca6c825b819080011cae67777496ef5f379689bd29b02a9db9b46454f1e69b34"
     },
     "compositions/generated/fx-4-2.html": {
-      "hash": "37bacbef2db4ae6f8d30336005d82a33bca8f82dabb75c75342c7969cef966ce",
-      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/37/37bacbef2db4ae6f8d30336005d82a33bca8f82dabb75c75342c7969cef966ce"
+      "hash": "70c909a5c8420ab8e04a5aeb434730c012f22af164539c32ca79239f278c6ffc",
+      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/70/70c909a5c8420ab8e04a5aeb434730c012f22af164539c32ca79239f278c6ffc"
     },
     "compositions/intro.html": {
       "hash": "8179732c3a92f7b3da366bd09331a62d1737fd486aa636c36f7e4f6a90207b07",
@@ -73,8 +73,8 @@
       "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/a8/a8caee627127f382a7150973fe961678ff8246eafb63853c6311e3504c932ef1"
     },
     "index.html": {
-      "hash": "a8853c3bab5a2088283f10dde146d8f741033f12bf0fb43236f9c90c97597303",
-      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/a8/a8853c3bab5a2088283f10dde146d8f741033f12bf0fb43236f9c90c97597303"
+      "hash": "437825da25dd5863908d3ae6e192aa6a41599810ca0ca26d60d4af0a9746fd83",
+      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/43/437825da25dd5863908d3ae6e192aa6a41599810ca0ca26d60d4af0a9746fd83"
     },
     "render.sh": {
       "hash": "cf11979c68eedffd8db6c96bf31e6d705b4e26a89cd553c4f06002eb9bc092da",
@@ -85,20 +85,20 @@
       "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/7f/7f4a93b5681427b05131692e56d23e1c0a0d11e6d9f8900b387abfb9decfa22a"
     },
     "assets/clips/01-cannon-basics.mp4": {
-      "hash": "91346f3c5b2d12b7ec98b573dad5c7525afd764972e796f0e280404d8c78640c",
-      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/91/91346f3c5b2d12b7ec98b573dad5c7525afd764972e796f0e280404d8c78640c"
+      "hash": "6cee58781bd09502b474ab3ac5a67da0f476371432bd5a827df2faf85d863edc",
+      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/6c/6cee58781bd09502b474ab3ac5a67da0f476371432bd5a827df2faf85d863edc"
     },
     "assets/clips/02-cartoon-ordnance.mp4": {
-      "hash": "206fa362a5ef75105f93022a61ba2d4b5352c1f0fde565c9a987e3dcce1c1575",
-      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/20/206fa362a5ef75105f93022a61ba2d4b5352c1f0fde565c9a987e3dcce1c1575"
+      "hash": "11deb62055963141946cc2fd3c6f0b9f8a4463422bf0ed210764dc50f1ed607b",
+      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/11/11deb62055963141946cc2fd3c6f0b9f8a4463422bf0ed210764dc50f1ed607b"
     },
     "assets/clips/03-campaign-and-physics.mp4": {
-      "hash": "5ea4b1480576b765bfcf57a3bd3e70ac73f3b29c96a2df131d61038a8bce5a0c",
-      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/5e/5ea4b1480576b765bfcf57a3bd3e70ac73f3b29c96a2df131d61038a8bce5a0c"
+      "hash": "e0801259373afd0f62f9ffda1bf30e263fff1aa665ec69410dc4dbf5d63d64ab",
+      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/e0/e0801259373afd0f62f9ffda1bf30e263fff1aa665ec69410dc4dbf5d63d64ab"
     },
     "assets/clips/04-worldbuilder-themes-audio.mp4": {
-      "hash": "0455470e6d59da93e8481521238228bdf339b247bb7fb0f9cae7f7939c17ac88",
-      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/04/0455470e6d59da93e8481521238228bdf339b247bb7fb0f9cae7f7939c17ac88"
+      "hash": "d2294327b38ddee63ca48b7118867f5e456d327b19373bc46487b91b09c9256e",
+      "content": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/d2/d2294327b38ddee63ca48b7118867f5e456d327b19373bc46487b91b09c9256e"
     }
   },
   "revisions": {
@@ -140,12 +140,51 @@
           "after": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/a8/a8853c3bab5a2088283f10dde146d8f741033f12bf0fb43236f9c90c97597303"
         }
       }
+    },
+    "fedc89a2-1f92-46a4-ba48-4792c947d606": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798173074054,
+      "endedAt": 1798173074472,
+      "files": {
+        "assets/clips/01-cannon-basics.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/91/91346f3c5b2d12b7ec98b573dad5c7525afd764972e796f0e280404d8c78640c",
+          "after": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/6c/6cee58781bd09502b474ab3ac5a67da0f476371432bd5a827df2faf85d863edc"
+        },
+        "assets/clips/02-cartoon-ordnance.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/20/206fa362a5ef75105f93022a61ba2d4b5352c1f0fde565c9a987e3dcce1c1575",
+          "after": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/11/11deb62055963141946cc2fd3c6f0b9f8a4463422bf0ed210764dc50f1ed607b"
+        },
+        "assets/clips/03-campaign-and-physics.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/5e/5ea4b1480576b765bfcf57a3bd3e70ac73f3b29c96a2df131d61038a8bce5a0c",
+          "after": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/e0/e0801259373afd0f62f9ffda1bf30e263fff1aa665ec69410dc4dbf5d63d64ab"
+        },
+        "assets/clips/04-worldbuilder-themes-audio.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/04/0455470e6d59da93e8481521238228bdf339b247bb7fb0f9cae7f7939c17ac88",
+          "after": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/d2/d2294327b38ddee63ca48b7118867f5e456d327b19373bc46487b91b09c9256e"
+        },
+        "compositions/generated/fx-4-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/46/46ee31427c0993da0435624b16a79318bd2cecb71481ab8663658fcc844810d5",
+          "after": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/ca/ca6c825b819080011cae67777496ef5f379689bd29b02a9db9b46454f1e69b34"
+        },
+        "compositions/generated/fx-4-2.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/37/37bacbef2db4ae6f8d30336005d82a33bca8f82dabb75c75342c7969cef966ce",
+          "after": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/70/70c909a5c8420ab8e04a5aeb434730c012f22af164539c32ca79239f278c6ffc"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/a8/a8853c3bab5a2088283f10dde146d8f741033f12bf0fb43236f9c90c97597303",
+          "after": "/home/andrew/.cache/hyperframes/history/d0d246f2-edf3-4908-9212-db1377f025b2/blobs/43/437825da25dd5863908d3ae6e192aa6a41599810ca0ca26d60d4af0a9746fd83"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "ababa05f-181b-49f9-bc70-992bad420147",
-      "id": "a4a0e3d2-b2ba-4d5c-b939-c90e0f1f50ce"
+      "revision": "fedc89a2-1f92-46a4-ba48-4792c947d606",
+      "id": "0b8aa0f7-eed5-47e7-baa0-7b67b8f96a2b"
     },
     "revisions": {
       "ababa05f-181b-49f9-bc70-992bad420147": [
@@ -181,6 +220,43 @@
           "contentHash": "60d19b8cd6c3eb37abf1940da082501ada20a3e3cc750db92447870f8f6f2142",
           "revision": "ababa05f-181b-49f9-bc70-992bad420147",
           "inputFingerprint": "3dfb3ff3ddb4204606f5ebf296ad84bbef1db0fad7e71d8ebc6890bb74e819aa",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "fedc89a2-1f92-46a4-ba48-4792c947d606": [
+        {
+          "id": "0b8aa0f7-eed5-47e7-baa0-7b67b8f96a2b",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/angry-cannons/demo/main-video/.hyperframes/artifacts/checks/0b8aa0f7-eed5-47e7-baa0-7b67b8f96a2b.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798173081487,
+          "contentHash": "0000d0d8d29731da6244443896b30ff433e6466f49db5b8b391da7c9018bc958",
+          "revision": "fedc89a2-1f92-46a4-ba48-4792c947d606",
+          "inputFingerprint": "9fe997cbb0fe1e65551548ba159dbf4f093527702c07ebdfb3646faa7a181f7b",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -231,15 +307,15 @@
   },
   "renders": {
     "latest": {
-      "id": "16e7e7a2-01ce-48fd-96e9-25169c2f198e",
-      "completedAt": 1797512381676,
+      "id": "0cd809c0-9b9f-4cc7-b8d5-ce53c89eb0ab",
+      "completedAt": 1798173132259,
       "output": "/home/andrew/code/cognotik-sites/Games/games/angry-cannons/demo/demo.mp4",
       "status": "completed",
-      "revision": "ababa05f-181b-49f9-bc70-992bad420147"
+      "revision": "fedc89a2-1f92-46a4-ba48-4792c947d606"
     },
     "retainedRevisions": [
-      "ababa05f-181b-49f9-bc70-992bad420147",
-      "3cadbe3c-7ff5-468b-ad37-df246d774afa"
+      "fedc89a2-1f92-46a4-ba48-4792c947d606",
+      "ababa05f-181b-49f9-bc70-992bad420147"
     ]
   },
   "pendingArtifactCleanup": []
