@@ -707,6 +707,104 @@ window.__angryCannons = {
   getDifficultyConfig: () => currentDifficultyConfig,
 };
 
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'angry-cannons',
+  getConfig() {
+    const diffId = currentDifficultyConfig?.id || difficultySync.get();
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (classicMode) params.set('classic', '1');
+    if (currentCampaignIdx) params.set('level', String(currentCampaignIdx));
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    const cfg = currentDifficultyConfig || {};
+    return {
+      difficultyId: diffId,
+      levelOrMode: classicMode ? `classic-L${currentCampaignIdx}` : `L${currentCampaignIdx}`,
+      seed: seed || undefined,
+      params: {
+        trajectorySteps: cfg.trajectorySteps,
+        ammoDelta: cfg.ammoDelta,
+        damageScale: cfg.damageScale,
+        blastRadiusScale: cfg.blastRadiusScale,
+        targetHpScale: cfg.targetHpScale,
+        windScale: cfg.windScale,
+        scoreMultiplier: cfg.scoreMultiplier,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (hud?.isWelcomeOpen()) return 'title';
+    if (paused) return 'paused';
+    if (!sim) return 'title';
+    if (sim.status === 'won') return 'won';
+    if (sim.status === 'lost') return 'lost';
+    return 'playing';
+  },
+  getMetrics() {
+    if (!sim) {
+      return { score: 0, elapsedMs: 0, lives: 0, moves: 0, progress: 0, mistakes: 0 };
+    }
+    const totalTargets = sim.targets.length;
+    const remaining = sim.getRemainingTargets();
+    const killed = Math.max(0, totalTargets - remaining);
+    const progress = totalTargets > 0 ? killed / totalTargets : 0;
+    return {
+      score: sim.score,
+      elapsedMs: Math.round((sim.elapsed || 0) * 1000),
+      lives: sim.ammoQueue.length,
+      moves: sim.shotsFired,
+      progress: Math.max(0, Math.min(1, progress)),
+      mistakes: Math.max(0, sim.shotsFired - killed),
+      custom: {
+        level: currentCampaignIdx,
+        targetsRemaining: remaining,
+        ammoLeft: sim.ammoQueue.length,
+        combo: sim.combo,
+      },
+    };
+  },
+  getVisibleState() {
+    const rect = canvas.getBoundingClientRect();
+    if (!sim) {
+      return {
+        canvasRect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+        cannon: null,
+        wind: [0, 0],
+        targets: [],
+        ammoLeft: 0,
+        inFlight: false,
+        trajectorySteps: currentDifficultyConfig?.trajectorySteps ?? 22,
+      };
+    }
+    return {
+      canvasRect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      worldSize: { w: sim.world.w, h: sim.world.h, d: sim.world.d },
+      cannon: {
+        x: sim.cannon.pos.x,
+        y: sim.cannon.pos.y,
+        z: sim.cannon.pos.z,
+        yaw: sim.cannon.yaw,
+        pitch: sim.cannon.pitch,
+        power: sim.cannon.power,
+        maxPower: sim.cannon.maxPower,
+      },
+      wind: [sim.wind?.[0] || 0, sim.wind?.[1] || 0],
+      targets: sim.targets
+        .filter((t) => t.alive)
+        .map((t) => ({ x: t.pos.x, y: t.pos.y, z: t.pos.z, hp: t.hp, maxHp: t.maxHp })),
+      activeAmmo: sim.getActiveAmmo(),
+      ammoLeft: sim.ammoQueue.length,
+      inFlight: sim.projectiles.length > 0 || sim.clusters.length > 0,
+      trajectorySteps: currentDifficultyConfig?.trajectorySteps ?? 22,
+    };
+  },
+});
+
 let xrSession = null;
 
 async function enterAngryCannonsXR(ctx = {}) {

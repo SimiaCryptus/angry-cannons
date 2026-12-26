@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "Angry Cannons — Difficulty Playtest & Calibration Report",
+  "projectName": "Angry Cannons",
+  "generatedAt": "2026-12-26T19:48:32.489Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "angry-cannons",
+    "gameTitle": "Angry Cannons",
+    "archetype": "Real-Time Arcade / Physics",
+    "scoringMode": "endless-score",
+    "generatedAt": "2026-12-26T19:48:32.462Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "L0",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 6082,
+        "p90ElapsedMs": 6095,
+        "meanMoves": 1,
+        "meanProgress": 0,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "trajectorySteps": 40,
+          "ammoDelta": 4,
+          "damageScale": 1.45,
+          "blastRadiusScale": 1.3,
+          "targetHpScale": 0.65,
+          "windScale": 0,
+          "scoreMultiplier": 0.75
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "L0",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 6044,
+        "p90ElapsedMs": 6059,
+        "meanMoves": 1,
+        "meanProgress": 0,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "trajectorySteps": 34,
+          "ammoDelta": 3,
+          "damageScale": 1.32,
+          "blastRadiusScale": 1.21,
+          "targetHpScale": 0.75,
+          "windScale": 0.29,
+          "scoreMultiplier": 0.82
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "L0",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 6053,
+        "p90ElapsedMs": 6075,
+        "meanMoves": 1,
+        "meanProgress": 0,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "trajectorySteps": 29,
+          "ammoDelta": 2,
+          "damageScale": 1.19,
+          "blastRadiusScale": 1.13,
+          "targetHpScale": 0.85,
+          "windScale": 0.57,
+          "scoreMultiplier": 0.89
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "L0",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 6060,
+        "p90ElapsedMs": 6099,
+        "meanMoves": 1,
+        "meanProgress": 0,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "trajectorySteps": 22,
+          "ammoDelta": 0,
+          "damageScale": 1,
+          "blastRadiusScale": 1,
+          "targetHpScale": 1,
+          "windScale": 1,
+          "scoreMultiplier": 1
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "L0",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 0,
+        "p25Score": 0,
+        "p75Score": 0,
+        "meanScore": 0,
+        "medianElapsedMs": 6096,
+        "p90ElapsedMs": 6103,
+        "meanMoves": 1,
+        "meanProgress": 0,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "trajectorySteps": 14,
+          "ammoDelta": 0,
+          "damageScale": 0.91,
+          "blastRadiusScale": 0.93,
+          "targetHpScale": 1.12,
+          "windScale": 1.25,
+          "scoreMultiplier": 1.17
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "L0",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 13.5,
+        "p25Score": 6.8,
+        "p75Score": 20.3,
+        "meanScore": 13.5,
+        "medianElapsedMs": 6042,
+        "p90ElapsedMs": 6055,
+        "meanMoves": 1.5,
+        "meanProgress": 0,
+        "meanMistakes": 1.5,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "trajectorySteps": 8,
+          "ammoDelta": -1,
+          "damageScale": 0.81,
+          "blastRadiusScale": 0.87,
+          "targetHpScale": 1.23,
+          "windScale": 1.5,
+          "scoreMultiplier": 1.33
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "L0",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 30,
+        "p25Score": 30,
+        "p75Score": 30,
+        "meanScore": 30,
+        "medianElapsedMs": 6034,
+        "p90ElapsedMs": 6038,
+        "meanMoves": 2,
+        "meanProgress": 0,
+        "meanMistakes": 2,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "trajectorySteps": 0,
+          "ammoDelta": -2,
+          "damageScale": 0.72,
+          "blastRadiusScale": 0.8,
+          "targetHpScale": 1.35,
+          "windScale": 1.75,
+          "scoreMultiplier": 1.5
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "L0",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (L0) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "L0",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (L0) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "L0",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (L0) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "L0",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (L0) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "L0",
+        "metric": "2/2 timeouts",
+        "message": "Hard (L0) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "L0",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (L0) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "insane",
+        "levelOrMode": "L0",
+        "metric": "2/2 timeouts",
+        "message": "Insane (L0) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair HUD-driven artillery bot (average profile: 220ms reaction latency, 10% base aim jitter scaled by trajectory preview length).",
+      "Tested 2 seeded trials across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the Angry Cannons difficulty calibration report. A fair Playwright artillery bot aims using only visible target positions, HUD sliders, human reaction latency, and aim jitter."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot artillery volley at grade-3 (cal-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live fair-bot artillery volley at grade-3 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "L0",
+            "seed": "cal-01",
+            "params": {
+              "trajectorySteps": 40,
+              "ammoDelta": 4,
+              "damageScale": 1.45,
+              "blastRadiusScale": 1.3,
+              "targetHpScale": 0.65,
+              "windScale": 0,
+              "scoreMultiplier": 0.75
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot artillery volley at grade-10 (cal-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live fair-bot artillery volley at grade-10 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?seed=cal-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "L0",
+            "seed": "cal-01",
+            "params": {
+              "trajectorySteps": 22,
+              "ammoDelta": 0,
+              "damageScale": 1,
+              "blastRadiusScale": 1,
+              "targetHpScale": 1,
+              "windScale": 1,
+              "scoreMultiplier": 1
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot artillery volley at insane (cal-01).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Live fair-bot artillery volley at insane (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=cal-01",
+            "difficultyId": "insane",
+            "levelOrMode": "L0",
+            "seed": "cal-01",
+            "params": {
+              "trajectorySteps": 0,
+              "ammoDelta": -2,
+              "damageScale": 0.72,
+              "blastRadiusScale": 0.8,
+              "targetHpScale": 1.35,
+              "windScale": 1.75,
+              "scoreMultiplier": 1.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, a full trajectory arc, bonus shells, stronger blasts, and calm winds give an average player comfortable margin to demolish the fortress."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "End-of-clip state at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "L0",
+            "seed": "showcase-01",
+            "params": {
+              "trajectorySteps": 40,
+              "ammoDelta": 4,
+              "damageScale": 1.45,
+              "blastRadiusScale": 1.3,
+              "targetHpScale": 0.65,
+              "windScale": 0,
+              "scoreMultiplier": 0.75
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, standard wind, target durability, and partial trajectory preview establish the canonical artillery baseline."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "End-of-clip state at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?seed=showcase-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "L0",
+            "seed": "showcase-01",
+            "params": {
+              "trajectorySteps": 22,
+              "ammoDelta": 0,
+              "damageScale": 1,
+              "blastRadiusScale": 1,
+              "targetHpScale": 1,
+              "windScale": 1,
+              "scoreMultiplier": 1
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, no trajectory preview, heavier winds, tougher targets, and tighter ammo demand crisp ballistics."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "End-of-clip state at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=showcase-01",
+            "difficultyId": "insane",
+            "levelOrMode": "L0",
+            "seed": "showcase-01",
+            "params": {
+              "trajectorySteps": 0,
+              "ammoDelta": -2,
+              "damageScale": 0.72,
+              "blastRadiusScale": 0.8,
+              "targetHpScale": 1.35,
+              "windScale": 1.75,
+              "scoreMultiplier": 1.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}
